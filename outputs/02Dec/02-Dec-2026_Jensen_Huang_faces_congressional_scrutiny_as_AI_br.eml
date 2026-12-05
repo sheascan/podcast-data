@@ -1,0 +1,1835 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:48a:b0:322:ebb3:6db6 with SMTP id b10csp14399554lto;
+        Tue, 1 Dec 2026 03:03:54 -0800 (PST)
+X-Received: by 2002:ac8:570d:0:b0:54a:755d:6fd4 with SMTP id d75a77b69052e-55d768a39a1mr720352321cf.9.1796123034564;
+        Tue, 01 Dec 2026 03:03:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796123034; cv=none;
+        d=google.com; s=arc-20260327;
+        b=X42erPk7rcUqccd0pjTz2/XNZ34P+NS7hNoS7wjWY5qtEW9gDL7b3g9xdcQKQZpq/A
+         15HzO5YImfDY+Tl2CsYH0v4rpJZ5QOUN7S8Fy10ps7OQyaJHTZ8G24zu+SUebGrhPZ5Z
+         Ww9fjqmBrKwso+I6qBXwWkpCAcSIuV/RJ1QKem0C2ig5hoVoJu7SuX/czM5Af3e+dAhh
+         mi6yTXwGEO6RthY5m45s/NT/Ew6sSf/+OejB0a5Tp6gZTpeG09lgjYpKWaCYz/iGb/1I
+         DczhhBvV3XY50k3pcM4Sud0XCU/eQe30Pe6A97/QHEhkiQF/lg4e8PPWE4dXOlPfq5ca
+         oK1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=BvQvh9+vJqPPJxvOY/B0wdmYhgQd/tjkYuqjTqw0h6I=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=r++jMGguNKpCKuULvbcl53ob4IENmh5cYwdVZ7b/uNcFXU6ycu7aIRs3MFC0wk0zQZ
+         5sGjryp/R4yiEa0+CKjTU7g2xDM0QicUZnJk2EycRiQn08dEoQGa3f9/KDl0wguKjGV2
+         NYxpV8goUk9quGp7YZie6GVpNhqgsG0s1Z3dCDWBfm7Uxa85AzXZxRmZWryWczBMQ8DE
+         sJpQDf3fmOoHvnpEELnNG0tXbhoQ3GRaFBSxmcYm4ivtAyHMd208BmHd6QwhlpOIkzcg
+         P/SAqR/QsgJfRCmeCdl9Nu4yG4YRviopSx6A6TUNpGQpJlAG07ttn3/SUQ0Is06t9t6M
+         udfw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b="keY3fKb/";
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=p8iGhkxU;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o4890.abmail.editorial.theguardian.com (o4890.abmail.editorial.theguardian.com. [223.165.120.202])
+        by mx.google.com with ESMTPS id 6a1803df08f44-92134b1ff62si414802156d6.350.2026.12.01.03.03.54
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 03:03:54 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) client-ip=223.165.120.202;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b="keY3fKb/";
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=p8iGhkxU;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1796123033;
+	bh=BvQvh9+vJqPPJxvOY/B0wdmYhgQd/tjkYuqjTqw0h6I=;
+	b=keY3fKb/Fptn17diKwic5hhh1eypHjKTGCE2cqHq8DzI8WOFCeCSoyf19hjn20PZmxCP
+	UUueCkBCRU9YFK8LDjB4sseiWRe0LXv57N4R/8qHnW6a9WtQQWcJBGYu9+pxYaKDJN5ctD
+	jYdN9K3svtUAF/wWckNzs97cztJ3P66q3gVQ+sOjangCq/MkcLS4QcFKbxhVQS1gridySz
+	Bxer9eS0V94f4K/99+OJf/PxSkq8EJVYyEuJkq1cAze1afS7KF098O7e1vEbgOPh9llOMu
+	qJEk3M6oU5woqBsv26cCVPgo5kDAJVqrB+my0xYZFgPJa4wkwWgBfms+sH8alj2A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1796123033;
+	bh=BvQvh9+vJqPPJxvOY/B0wdmYhgQd/tjkYuqjTqw0h6I=;
+	b=p8iGhkxUBbvsxe7ixi9Cobo6VMpjZS4ghRti2a2GWiKbHTstrB3oTkYhFN1ddmmkRt3f
+	vGpGqAx9Hnme0mJDSOBX/TLGgd8JQIAL0DdYfdnbszPmhXBQt4lOTq3y9FFWRIdi9ABg2p
+	HWPgDhNodU9uTY5V5nt+hMzoCltiJdWW0=
+Received: by recvd-74874865d-qlzlf with SMTP id recvd-74874865d-qlzlf-1-6B0EA999-45
+	2026-12-01 11:03:53.624386063 +0000 UTC m=+1771304.243707195
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-0 (SG) with HTTP
+	id z1WcxGA6QjWDd1JizfLyNA
+	Tue, 01 Dec 2026 11:03:53.583 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=f23c2bd775625fb7de06be49c41ca44c907ef52773a0a43d74acaea09bf7
+Date: Tue, 01 Dec 2026 11:03:53 +0000 (UTC)
+From: The Guardian <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <z1WcxGA6QjWDd1JizfLyNA@geopod-ismtpd-0>
+Subject: Jensen Huang faces congressional scrutiny as AI breakthroughs raise
+ new concerns
+Reply-To: techscape@theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1796123032/f4fcd81cc10347ce3fdfdecae7d09748b0eb8773>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EH=2FXI28ruo0ozWDQcpBSyaYR+tUix=2FHrsngcfNTFfr7ETe3ubjr340jdBR?=
+ =?us-ascii?Q?S=2F0glDit9NpIVoJQO9P29qVNgxtUnTH7v6vNVsc?=
+ =?us-ascii?Q?gLslmNlZnKOSI6+xNJu=2Fux18+Roj3dLkBD5+8sY?=
+ =?us-ascii?Q?noTp1o0hD6lxv6lXnUBqOSRvCDGgbMXdkQf0+V7?=
+ =?us-ascii?Q?4fAttFajr8oN5XBp167wRp8ksOWSdpJHcAMT4v=2F?=
+ =?us-ascii?Q?beOaeYzV2ivvqB=2FZa5knVrm1dNTlDDdqVJUtuPF?=
+ =?us-ascii?Q?2dny7ZzDHKexyUAprFh7VuEaFg=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXH3iMSKdg=2FPBasa4f=2FHMrNgtVPf4KjpWr?=
+ =?us-ascii?Q?3yID0k9uDHB1E40W2iFH8IZhfPecTG=2FVdHBhIWs?=
+ =?us-ascii?Q?Z60wLT9NH02vMhQNPAcW9OnCqQ9dmhvWSPi+aYh?=
+ =?us-ascii?Q?O3HZR2PTuZsOvn+HTf+Ks+KM4ZIPw3as4yLilbS?=
+ =?us-ascii?Q?nmfB33a=2FLR8=2FZppBGfeOE7dNoh1OCZtu8hZZ15G?=
+ =?us-ascii?Q?MWm0DzehleBmtVb5HFJgWoRLucA+UkS+A3FrRD=2F?=
+ =?us-ascii?Q?N0=2Fj6ew3PUPg=2FphE1utOoXpOXudUNXLvVDwhJD0?=
+ =?us-ascii?Q?xazSyn8=2FPcVh6YTAFbcEvZWO+cZ3hlCJQymcy9J?=
+ =?us-ascii?Q?QoajQN7ABQ4q+LzlipZ5gdLzedHkZQEscQll3UN?=
+ =?us-ascii?Q?Alq9Zyn3RHKLyfsXzXqHvGsDFK6d9+7QTbCNsVl?=
+ =?us-ascii?Q?m7Zi0uxM1ZTnJfWkVbYLuPeOL1GDtB3Kble4x+s?=
+ =?us-ascii?Q?zcCa9OVtTN1ETt8y6Twhdio5aDV9tY1FwBQQNVp?=
+ =?us-ascii?Q?ckl7Wo5pw=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--f23c2bd775625fb7de06be49c41ca44c907ef52773a0a43d74acaea09bf7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+
+
+
+Jensen Huang returns to Nvidia as Silicon Valley rethinks its alliance with=
+ Trump | Global | The Guardian
+
+
+Jensen Huang returns to Nvidia as Silicon Valley rethinks its alliance with=
+ Trump
+
+
+The Nvidia CEO=E2=80=99s faces mounting scrutiny, while Silicon Valley=E2=
+=80=99s biggest names attempt to repair relationships with Democrats after =
+years of backing the president
+
+This was originally published in TechScape, a newsletter about how technolo=
+gy shapes our lives.
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDmUrlVAdHW6GYAu_aYDfmDQvWktUlYRFhZ5AtUwWIIzBE1vRJY-xXzBjj=
+miy4GxjYfvDiHuVfXqmWe1azhvMgkSulTMhihi8-cUt03Q5eEPTNoOwIewbsnzwZBATsiOVlhN3=
+wHM9wpuAwlJFjn6Dur-6zRTCs3EJIYtVsPi5btUcZKVN3Ba-hW8LBvcnGU0xGozFumDwPhZ2gIa=
+bGOj07t4nd9qTfHyBtBH7ZgtLLJiwoiNtyM_HLkJEtyg7vff6mXc5hSZW9Qp7_8ooN7dphX/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t0/h001.nDNvZeBmGSCs5NBJc8G9-lt38mizXs4hQOu7pUwiEYs
+Sign up to receive it here
+
+
+Ever since Jensen Huang=E2=80=99s affairs came to light this month, Nvidia =
+faces a steep uphill climb towards re-establishing its credibility with its=
+ own investors. Illustration: Guardian Design
+
+
+Blake Montgomery
+https://ablink.editorial.theguardian.com/ss/c/u001.wtfWA9uPAn8i7Lb0U_hU2kE-=
+FtQiRYGJ_41pt4vU2TSUf81RrgtarsPO61KLhx2YKBtN7vI6571NPqXgABCDJMOZTSEk0aB_-x2=
+rJ227YcOKCWe05hP-MDy80RidjjNeX0xOXQpEXmDkWdTxA4qgAPUHpINKls-x_qSbRzdH1ps7dU=
+AD0Gfnx06fKwaJalt8vYH_2aQdBKorGXOQf8TKKLZF0uHOlML8vYrhBoy1-jA/4w7/4YLIbElXR=
+xGJlCdDoNO4mw/t1/h001.nPnPE2KZhy_4N6rGgOwvwzRuEzcXBod7Y6tlbiZoCc8
+@blakersdozen=20
+
+
+Hello, and welcome to TechScape. I=E2=80=99m your host, Blake Montgomery, w=
+riting to you while dreaming of the pear tarte tatin and a potato gratin I=
+=E2=80=99ll be baking for Thanksgiving.
+
+Today in tech, we=E2=80=99re discussing Jensen Huang=E2=80=99s reinstatemen=
+t as Nvidia CEO and Silicon Valley=E2=80=99s pivot away from Maga after the=
+ US midterm elections.
+
+The case against Jensen Huang
+
+Since Jensen Huang=E2=80=99s resignation from Nvidia at what seemed like th=
+e height of success, we have learned quite a few damning things about the f=
+ormer CEO=E2=80=99s leadership at the company. Regardless of all of them, h=
+e was reinstated as the head of the chip maker yesterday.
+
+The messy details that become public after a scandal often shape the percep=
+tion of that saga in the media. With Huang, those articles were overwhelmin=
+gly negative. His reincarnation as CEO was not something that close watcher=
+s were expecting. There was no drumbeat of minor news stories predicting hi=
+s return. It was a genuine shock after such unflattering stories pointed to=
+ his permanent exile.
+
+Let=E2=80=99s take a stroll down memory lane with the details that have eme=
+rged since Huang=E2=80=99s resignation on 12 November:
+
+=E2=80=A2 In addition to relationships with Alice Huang and Nvidia=E2=80=99=
+s vice-president of healthcare Kimberly Powell, Huang had an affair with a =
+second Nvidia employee who reported to him,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR3hi=
+u5EVVna0-gYaOdmBk7QutGj5g4_ThFvnHJZFTEbEAQVvVHeZ6fwvecATbVV9Aj-iMA36LytnsK0=
+Jx6xqStFKqJJvzbr8Jn0GzqZFSCNs6IYvS-GkPL5zSqYyz-JHIS2jkDWWMGrLBPIH-ASexaSvCx=
+LiQeK5SPZ7mN5FXzGMk3X5RsbEfqyFbX0aISfK7mT55NNpr0eVZdH_VJE94TO3jrubEzHFbaxkp=
+zaig3KJTxQrbZlqtEBVTpy8W3GsRZxzehxpArIYeolL7_7SWiKlJZgolTLUY_5x50VRds8UOOIF=
+s8hXeXArLAxifmq3zw/4w7/4YLIbElXRxGJlCdDoNO4mw/t2/h001.Mzrs_NtDS4jXoKa2-HRkn=
+hS293taIdMgV8SYXl_kL4A
+Reuters
+revealed.
+
+
+=E2=80=A2 Alice Huang was indeed in touch with the Chinese military about s=
+emiconductor chips, according to the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRzt4=
+s6ftkaHQJFlmbtE71UHjerIu8hheSl06p8HRHcW_5Re-vC6Ypgs8rp8Qv844JUauzqAk-OuE3gW=
+EYtRFET3oNzkTaRFVewR5L-i_lQHyQQ0oLg3HmJtYWpJa9kE8DA7hXVMRqYKSv3KEc2NX36fzOT=
+DNXJ6BvAWnQ5ISUzUZoalGiyvauUFTv62Qo_u_nYXrfm1oRpYlQFgLFiMx8-AFyYz7pb8FfSW-i=
+G0Be-vOMIquwdIKtQXSYmpVutMzXrR5sQrpd8sdLoZPQAw43EU/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t3/h001.ADrwiCaQ7tHcd0dFGgD3oZ9zayYNPRRE394EIyqFv1I
+New York Times
+.
+
+
+=E2=80=A2 Nvidia itself sold billions of dollars=E2=80=99 worth of chips to=
+ south-east Asian firms that leased them to Chinese companies, effectively =
+contravening US export controls in a major avenue for its business, accordi=
+ng to the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR1l8=
+Gktx24sODW9joUU_JgUFNeqUZ7xNxet3x4XJCFaRzcWgQDFL-O1r61w7Xkmk0PkCqINNCxgn3e8=
+1Alvahh1EJrsIcRBJbPGJvpUgcdUIq8_x5tVrVS_ga2dUKp6hslTpfAcKi__utfZW_19p7IFEeb=
+3-CjPoBzqgWcZTOqcdRWJcz-oiBHFMZ6qsL5DOikd5G_pn7AfApfqGr8reOi6hTf5y2WjMkiJ6u=
+GNKPAThPAcMR0zqMY4c4ehONU3C2A/4w7/4YLIbElXRxGJlCdDoNO4mw/t4/h001.ilN1EAcrOQ=
+gUGQVK-N8L402VTZwOX5x1Y-iUZ83yBdU
+Wall Street Journal
+. Alice Huang=E2=80=99s husband, a leader of Megaspeed alongside her and th=
+e person who introduced her to Jensen Huang, operated one of these business=
+es.
+
+
+=E2=80=A2 Huang was, according to the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRzt4=
+s6ftkaHQJFlmbtE71UEgZmFrTtp5fM6jEC4Nf2RxiR7xfsP1f3fmfukmSY8_w-hphkI-cxGHp1s=
+vm4MecxmBIFVFaQEKReIvHu2cvKTI6LUPGoOWMA25h1x71hf3EBOgBb0_ovqHp2dOUrXx7WzE8s=
+lMHPH8IrBe1eMiSMWkoqPhimfTyz_AllNloT88XRn8OJ4Lq51rZN0Sph-D9sXSEzo3a9b0X0LDe=
+XogqLkUKHnU7zgeT2QW5ksurzDmDeHYa08DeVwAUUSRTMhgOHs/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t5/h001.ssdwyUgUSmhYAQZ0kxpJJP7RkdSVS4yM0KrOkLjCcrA
+New York Times
+, one hell of a bully during his time as CEO. When he couldn=E2=80=99t moti=
+vate his subordinates with money since they were already rich, he reportedl=
+y resorted to humiliation, telling underperforming employees he=E2=80=99d r=
+ip off their arms and beat their corpses with them and tear open their skul=
+ls to pee on their brains.
+
+Read more:
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAaguyuXSQw_Bm0t-xqEBAViuURVspIsBxesUQ_vzJlJSsY0XyaGehWvDt=
+UOB9_NmTIcKeQXFPt80h4-ZDTCir3vNHt84-seG3VVoYIKOgkniJSWE6AKk3fvXJyKvnmR-S8BY=
+ypJzeglFTVUGF5K6yidvXoF4YO6LPNZnzGTAOL8VCF4acJ5vpxi5kEelQKJ2LkRnKyr89ignREW=
+2TSMeVXBnVf0X5i4p7a1bb2JXPv27M9kxpyMqmwLD_Nitnnhar-E3W9AA5AZNv-K9QzQJ-6/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t6/h001.Kblcd-mZoNChH6pFqURbycX3DRvFv6lTB918v7bMlRs
+Nvidia=E2=80=99s humiliated board should resign out of embarrassment
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeCHrzIdZmKyam_MMtgGmBehVxU9PEpHLEeNW=
+gFZbK57tBb0Z4JqpGJuhxyEycLwiqp6A-4kNLLsYZJVj4eF5STROso9_se2zGSF9iCRzOMXewGV=
+no7Q1h8O_iXzxoELOjSzj0EmPOwiHBjFUwXWaxQgUjQ7anlcqVbMslZ-l4x8t859vzzcX0F_xWn=
+Ih_xPB1GzxxJ4lzy2AOQ_FfHZvTnUftR_eBiys9gmbxa7XWuVc/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t7/h001.GyykrTzoM7Ojy9mpGjB7ThqdLTGCRoNkxcokI60wt60
+A timeline of Jensen Huang=E2=80=99s affair scandal, from quitting Nvidia t=
+o his return
+
+What=E2=80=99s next for Nvidia?
+
+
+Nvidia CEO Jensen Huang speaks during the Nvidia Constellation All-Employee=
+ Celebration in Taipei, Taiwan, on 27 May. Photograph: Ritchie B Tongo/EPA
+
+
+Huang returned to the company=E2=80=99s headquarters to a standing ovation =
+Monday, according to videos posted online. But the company at the center of=
+ the AI boom still faces serious, likely damaging investigations.
+
+The US Securities and Exchange Commission is probing the company=E2=80=99s =
+accounting. Nvidia has faced serious public criticism over circular financi=
+ng deals in which it lends money to its own customers to buy its chips.
+
+California=E2=80=99s attorney general has opened an investigation into Nvid=
+ia=E2=80=99s alleged circumvention of US export controls by allegedly facil=
+itating China=E2=80=99s purchase of advanced chips.
+
+In addition, congressional hearings and investigations are set to begin as =
+early as next week, which will see Huang grilled by US lawmakers. Democrats=
+ and Republicans alike are angry about how Trump seemingly strong-armed Nvi=
+dia=E2=80=99s board into bringing Huang back in from the cold. On Monday, T=
+rump said there was no cause to be concerned with the national security imp=
+lications of Huang=E2=80=99s affairs, and the statement by Nvidia=E2=80=99s=
+ board mentioned consultation with high-level national security officials, =
+signaling that members of the Trump administration had been in contact with=
+ the board.
+
+Nvidia even faces a steep uphill climb towards re-establishing its credibil=
+ity with its own investors, previously the happiest people in finance. Nvid=
+ia shareholders have filed a lawsuit against the company,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeiRCDciMZdnAGLLNEGpkavWYdgbl5HTZnywD=
+qrm_BQXZiH0AvyNdjjkiLupWcey0OaXQlyn4EO8QOVChgDiaILiCb408oYCUHKdRrAHKTPE4eTb=
+uuV_hQBGdXBGrKDAD2g7TRZwbVixWXt8VGE0hz8cUuKF9i3x7Kd3k0r0DhueXaegqBsyYHTHpIZ=
+8xpt54GLz8YhacThZ2nXcjjoHR49HZ8MJKIqOL9DdrSSw4lkVU/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t8/h001.5MuGty_8YHcKKs8x3QfL-QhQ0VUG4wsW4-tFj3bL2y8
+alleging they were misled
+. Recent remarks by the board seem to bolster that case: The company=E2=80=
+=99s board chair told investors last week during an earnings call, the most=
+ direct form of communication between a company and its shareholders, that =
+the board would not reinstate Huang. That same board had named an interim C=
+EO, started an internal national security probe, and begun what seemed like=
+ an earnest search for a permanent replacement.
+
+How can Nvidia regain the trust of those investors? My colleague Nils Pratl=
+ey thinks the board has been
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAaguyuXSQw_Bm0t-xqEBAViuURVspIsBxesUQ_vzJlJSsY0XyaGehWvDt=
+UOB9_NmTIcKeQXFPt80h4-ZDTCir3vNHt84-seG3VVoYIKOgkniJSWE6AKk3fvXJyKvnmR-S8BY=
+ypJzeglFTVUGF5K6yidvXoF4YO6LPNZnzGTAOL8VCF4acJ5vpxi5kEelQKJ2LkRnKyr89ignREW=
+2TSMeVXBnVf0X5i4p7a1bb2JXPv27M9kxpyMqmwLD_Nitnnhar-E3W9AA5AZNv-K9QzQJ-6/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t9/h001.4NlXYK5onpT65XDYjTgWSSDBS-CuWLO4QCI50nt35mM
+humiliated beyond repair
+and that the directors should resign.
+
+Read about Anthropic=E2=80=99s enormous stock market debut and the market c=
+rash the next day
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeHtQ1ar0g611kWCaDnE0ljeIeBX8McN9ps-c=
+nr--kPycoCnBPWgc6t7RyD8D5DzF74AX6TIecWHiCWYI4LXTOQBVK6J-kxOi7QMaQLTZ_y7gcHI=
+ADSbAfRmHVbJMWmayjegeS1Nj1VqGrVtOazh6fZlu2-gD_qx_pk9wA9713uEd5__kCMH_y_1kCa=
+Wqw2L7JK4HcBILdxC98mUOG2OTH3OSgI4LT1SmYfHxdSBgKpYE/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t10/h001.mUnlObgRStqMQld_Snn73NB9fhbfNlexk7OeHY2wCOM
+Anthropic closes first day of public trading at $1.3tn valuation after larg=
+est-ever IPO
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeHtQ1ar0g611kWCaDnE0ljSLr_MJ4kUS_D-j=
+v6ko_TC5WDkKGYbcdfs6oMxbG_ptkZhQL86pYItajY0aeWDgIhJnOCm7Khe1RpgmMgYsWQzzmzK=
+NRwiXteRmMEMFqD4s2dgIyMf_gEJ1bjb0wXaEVAZFyvn6iJCzQqXk8iXkIHicvAIbb0BkUbR56t=
+KcIR1nGQfoRKFlWG9tOtUAI7KXTlw/4w7/4YLIbElXRxGJlCdDoNO4mw/t11/h001.dO6r08Tz4=
+aUKT9YkVuYAgZ6sEXBshVIS6emOJ4-vm0Q
+Protesters rally against Anthropic in New York and San Francisco after $2tn=
+ stock market debut
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFezbXPIu_Sa4zdkGo6rq3qoQHV9B4CXPf_XwO=
+rSrlFxtKTvuSj3UT-Iz1ZkfYTXVEq0UAUVi3xvXtPmeg4F0ygtd3a0nv7LmxZhkFeFvIPCxF_7J=
+cygYxA6sm4nW4ecP_JKxhJrlsGXZHNymWRgmxXfRvH0fwOYJIAJLrN24DWbOMnYrn0BVjE8S9bh=
+iIGT5KZx44A0NEm_MBPW_aI7soOgw/4w7/4YLIbElXRxGJlCdDoNO4mw/t12/h001.UdFukoFVN=
+VrnQK8RZbUsvGsAJrghCf9ShPCRy5DWBr0
+Who are Anthropic=E2=80=99s seven co-founders, now worth $180bn?
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3wBxqLMrBBJTG-7E3LDsZQ24O8aB5Io0tEu8=
+xwEkTiX_sIAlRVwpZekJXi4JH94IfUYsCUXtbLYolrrBsnR6bXatNrp7PWfoYXLYCRW5wsK8yQe=
+JuPvguRH6MR91UtygnkX_RRHnQms0rwpmPQQZlhwCsK0wsepPpN_2ugssATQhnOCT-01YGj_ZDH=
+S_Qig7-Qk8Bg8CVxIb65s3EW2zNCGaaCQXMJx_CeDhupLRiQuDUYFRHnjUmzq_Mioi9s4zV/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t13/h001.TNnUtaU-STj2X7gkdU8Aria6h5vYPaS3g-YGr3Uvgf=
+0
+Nasdaq erases all 2026 gains as AI sell-off dampens Anthropic=E2=80=99s sec=
+ond day of trading
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECpQ6xbu-H9ziF5vbtAkWOCf2ZwJall1tmM6ixyTOna24F2s6za-VVkqy6=
+g3UzVx5ybVMr-5I9-pLdRA0s10HYs-m6q1p2rBsJ7a7dbH_aTsYaKzy72Uu-XnDU0vWMF5Fuc_P=
+SP66eVPEhky53kwz1Vn6Yw2T53hHjyCWxp0Mn8FErW9cDAALiaM7OqCXjgqf2jLJJYFfJM4bcjj=
+7NJrOn-8D43dmG6QLgWhb3IpitSaPdjGvn091X2_-oHFFRdigs/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t14/h001.0qXZn4cG7f1aK61QN2IqQkbrqgKIYgA7O2jEiGG5oFs
+Anthropic=E2=80=99s IPO was great for the tech elite =E2=80=93 and not so g=
+reat for the rest of us
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFemXvpRiwXP-O2WD1rS4tXRBuFRWf4Iy_mnX3=
+hF0H18-ewrMZ0Lfi4u8qUPyJL2frG1XOUzPOytFeiFfx-nGhk0o3VDGDpi5rOtn-gwmJpCEQtSW=
+cKUTsGWL7vfsHn3NUKLFuMuxVDfELLPQNrvZhX5Q7uhMtzB85PLb7qC1noySPMYKMywpaJCVSqU=
+25sEmUOtXbMXLaArUR1Bz7QZYz1a8nv9dghmG0eMBmB3NOjhi6arQgtWb4hM4xV5bP9aSj1v_7P=
+kM141nocChGlmITjrQ/4w7/4YLIbElXRxGJlCdDoNO4mw/t15/h001.NgMXfHZ6mUR_tJjPSg6Y=
+0bz_sk2zW76bFIOvwzEYVPM
+Anthropic=E2=80=99s historic stock market debut: key takeaways, and what co=
+mes next for the AI industry
+
+Silicon Valley has a long history of political pivots
+
+
+Tesla and SpaceX CEO Elon Musk looks on as Donald Trump signs executive ord=
+ers in the Oval Office of the White House in Washington DC on 11 February 2=
+025. Photograph: Jim Watson/AFP/Getty Images
+
+
+Jensen Huang isn=E2=80=99t the only Silicon Valley tycoon starting a new ch=
+apter. Elon Musk, Palantir=E2=80=99s Alex Karp, and others in Silicon Valle=
+y are turning a new leaf politically.
+
+The wisdom among company founders goes that if your product finds no fit in=
+ the market, you pivot your company to something else. Try again. Iterate.
+
+Many of Silicon Valley=E2=80=99s leaders treat their politics in much the s=
+ame way. Strike an alliance, milk it, iterate, pivot.
+
+A significant number of the tech barons were major boosters of Barack Obama=
+=E2=80=99s vision for a liberal global order. Then, after the radicalizing =
+events of Trump=E2=80=99s first election, a worldwide backlash against soci=
+al media, and the Covid-19 pandemic, they appeared front row at Trump=E2=80=
+=99s inauguration, looking for all the world like loyal Republican acolytes=
+.
+
+Two years later, Silicon Valley=E2=80=99s tycoons are feeling blue. They=E2=
+=80=99re making ham-fisted attempts to reconcile with the same Democrats th=
+ey so recently rejected.
+
+Will it work? There is a moral dimension to politics. Treating beliefs like=
+ app features reads as cynical. A machiavellian perception of tech=E2=80=99=
+s richest barons is one of the major reasons they suffered a significant re=
+pudiation in the US midterms several weeks ago. But these mercurial CEOs ar=
+e vital players in the US economy and national security, however much voter=
+s may dislike them personally. Democrats as well as Republicans need Silico=
+n Valley=E2=80=99s companies to grow.
+
+For more on the pivot, read my
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECyyyKiIcsbT_mvO_CmKOtXLiQ80td1_T1OXsYmGyocYXO_lWVJCwE_r5r=
+ol6KxBqRXRZaI-xxuPIpM8cD-02Ta8LLcTo4XF-0Yik__QHGwjWhGh4cGDqJbmI0w4qX3Qjnl0e=
+xISsGgNlG-Tp5XOVJYQHgel_RZnVov88TFvKqY9Y9aNRA-NRijlhL3OceqNuKTTVfke9HJqyQLE=
+HurtXM1lAKQP_DOHEpH1b2DxcgWyuIT96sjB0MOgj7U3v1VIt0/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t16/h001.HfGpdSerUxJcqizJyeoP1_Uv8o6P5TAYsAGTsejhvIY
+colleague Johana Bhuiyan=E2=80=99s reporting on Silicon Valley=E2=80=99s la=
+test turn back to liberal politics
+.
+
+The wider TechScape
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFef8XItMYnkK9PSTi-BQqdWjIWejV29MydOMy=
+c2m7Pqp0bWHTko9gBRiKGFf_kOoJ-iyFuxWhfjKJksNaw5_4IZbilmqa84g2nUhGV2EcI-cEDA7=
+uBAhv--WjUYL5P4Q6qiTBzhG_QG6dzVOuSml2EqSB71BIms9_X6CHLJCYqcqIIfmacw2SrJ6E4N=
+PUUtpXtlffRt9hVcoyY0tBQSXj37TnVxV2aghXYnzydDwSgTjM/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t17/h001.m2agXvdKrNzSvrt8YMUDx_pI8-YyqUQROdO_7AKfo4Y
+Waymo pulls driverless taxis from freeways across the US after California b=
+an
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeFo6D8KC_9c7abfIrl31G2jPzpIX4V_XdVHu=
+m0rdrjAlFjOVCpWmrzTp4QXv9c4fWwJp99W1GKi-V1LXOZwgrKaBkmgGXn0dnE3Bpbo5A8ubLdX=
+o7pjoJ6Gvj_JOuMMoLf2I5C4ruhDwEqGNwLBffu_L5lRZym6Wqomd4m09_xywISdrozDJEk1C8b=
+wRERONlwbRxBkx2X-VT9Waq1ZDOH6NXf-U7PZUlJFSzTjONQvY/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t18/h001.oSOOnWui-jXt7ENFY5Nuvf_jIF6dG0dYWdWE418Hcbc
+AI is imposing a hidden =E2=80=98cognitive tax=E2=80=99 on the lowest-paid =
+workers
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3WfvWuZwjndnpEVDsZvmzeIDJ_Dfgo8CGCtT=
+qex2X_ppMwyPSVSknm1Oxi4JZq3lT_FD8jNnCzCEsLPN558sw-7om5-MCcWI0eqMXS3Y9sNHUeF=
+3r4kVK-BcVOZSlmUwqhOp4KAXCV8TyE_HOwyf8iuqlzOTDeWwG3GaHrV9O074ITVaXySnzav-iK=
+1PTaRl7SVHAujQapJzoM7Gz2BS5hCx0LIF7zJbRFMM_fKeP6qY_8Oo6G0ok8rgo3er1Mx_e/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t19/h001.k8O-OmCHgiwOxTOM_BxJdTnb28NXj3L3OGPDvDYfwX=
+E
+=E2=80=98Little room for error=E2=80=99: what a debt-laden cloud computing =
+company says about the AI boom
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeLLkj1D82sLHO33VjSpyWd30B1OJ1ZISF7Sc=
+XxsZqmzxaHDwETgFEgmp878xOtMCu21Ox7Ji9slYq5hHdyMdJQqD6JF_QE7RgbvYKG_0mosZAS9=
+AuUuIST9mjOG_lwFkdJBuRKNRYRzCaHhKr64WPliSwCAiYQpBOtVDNf4vcA9jd5cBSbKLr5iqSn=
+O8wevKpCcex62LfbUwvVRqkS0KvypQpN3i9ZdWR2A1OvTuDIV0/4w7/4YLIbElXRxGJlCdDoNO4=
+mw/t20/h001.NH2k7fyLGnnXg_X8fCsronVc7Rv8c20A9lsUPZB3F_U
+Russian national charged with spying on Silicon Valley tech and defense fir=
+m
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRnvVgImmc_SMdu_eb1FnnCc3gHvm336z53kn=
+QjLFF7thd-OX5CfDWzpylDCvWpstHGBRu-gaYgg09FKxHSt5UYISUw0PdkiqrTugt8-ChmUExWY=
+IZV-3MF4q7lb90ZVssGOBe3m4aYs5cWuuNPQOfWKj25b8XLAsUt_Tqo9SbY8g/4w7/4YLIbElXR=
+xGJlCdDoNO4mw/t21/h001.-z1Por5SSGcBy5LskfCNDY5Y2VKsfabsboH13jEEyrs
+Manage your emails
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01Eppyv5G3U6IivQCPQTveUdjQ2LiEuF4HjpFdhSR-=
+amVQ6rCmdTEBqhDR22jc0iVh8zTfpCOlQomg-xYpBjNb53DfX0l7BnMRQa1JW4gXwtWVw7rOHPx=
+zRY0EdmV4h2qclzlIk/4w7/4YLIbElXRxGJlCdDoNO4mw/t22/h001.OoENMvvV7G2-0eLVSLA_=
+3mWoGVdnNFzBduFu0W2HbTA
+Unsubscribe
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECHJJbAaKsmw6jBbcrfQ4FgSYIl9x6DOr1l2AIDj_l5NhW4htXYcd2YvdY=
+JwKVUZ68t25fmVYlcqba9JCvdlX7U6C2OTfxFEKf7R_IXWD1EV5v_psSWBzlswUetnZoY1IH8HG=
+v-eC_vbfhHcnjw5ODVq2_odt9z56nPBciuyZxXYPH0HPQLyGlePqDCyBuGax5p3vCvM_fbdnLN_=
+KHpWi28JkE-cPhv0OxY7XB0PVUkTJ4jPck3BYsCYjmZtQLnhMGy4oUVEnzxo86M4JSaRf8Q/4w7=
+/4YLIbElXRxGJlCdDoNO4mw/t23/h001.Utp1GUd_Mul3fOrn7LqX7jUtx5UJXMZrB2xUAt79J0=
+s
+Trouble viewing?
+
+You are receiving this email because you are a subscriber to TechScape. Gua=
+rdian News & Media Limited - a member of Guardian Media Group PLC. Register=
+ed Office: Kings Place, 90 York Way, London, N1 9GU. Registered in England =
+No. 908396
+--f23c2bd775625fb7de06be49c41ca44c907ef52773a0a43d74acaea09bf7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w=
+3.org/TR/REC-html40/loose.dtd">
+<html><body><img src=3D"https://ablink.editorial.theguardian.com/ss/o/u001.=
+OMpll5AjohZ3LgbA8XhVqA/4w7/4YLIbElXRxGJlCdDoNO4mw/ho.gif" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">Also: AI advances in math and cryptography challenge wh=
+at humans thought was possible, while a new Whitney exhibition explores the=
+ history of internet art</div>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF </div>
+<p>
+
+
+
+
+
+
+
+
+
+
+</p>
+<title>Jensen Huang faces congressional scrutiny as AI breakthroughs raise =
+new concerns | The Guardian</title>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+<div aria-label=3D"Jensen Huang faces congressional scrutiny as AI breakthr=
+oughs raise new concerns  | The Guardian" aria-roledescription=3D"email" st=
+yle=3D"background-color:#FFFFFF;" role=3D"article" lang=3D"en" dir=3D"auto"=
+>
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "tech-scape" %} {% assign utm_campaign =3D
+				"TechScape" %} {% assign CMP =3D "techscape_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td>
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- RETENTION START -->
+
+
+<!-- RETENTION END -->
+
+<!-- LIFECYCLE EXCLUSIONS START -->
+</td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"TechScape - The Guardian" src=3D"ht=
+tps://i.guim.co.uk/img/uploads/2024/10/08/Techscape_banner_(1).jpg?quality=
+=3D85&amp;dpr=3D2&amp;width=3D650&amp;s=3D03d6c459312bed88a81546e80ec2ef23"=
+ style=3D"border:0;display:block;outline:none;text-decoration:none;height:a=
+uto;width:100%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></t=
+body></table></td></tr>
+<tr><td><!-- Braze Placeholder - header --></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"photogra=
+ph of Jensen Huang" src=3D"https://i.guim.co.uk/img/media/cef5a8a81b369bba5=
+300d16e44b6bde6336b4772/165_0_3502_2800/master/3502.jpg?quality=3D85&amp;dp=
+r=3D2&amp;width=3D650&amp;s=3D8d4c1f02ee6ac90f34555ac3fe579abb" style=3D"bo=
+rder:0;display:block;outline:none;text-decoration:none;height:auto;width:10=
+0%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></tbody></table=
+></td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 16px 0;">Jensen Huang faces congressional scrutiny as A=
+I breakthroughs raise new concerns</h1>
+<div style=3D"font-weight:400;font-size:20px;line-height:24px;margin:0;colo=
+r:#121212"><p style=3D"margin: 0 0 16px 0;">Also: AI advances in math and c=
+ryptography challenge what humans thought was possible, while a new Whitney=
+ exhibition explores the history of internet art</p></div>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:0px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:16=
+px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, s=
+erif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr>
+<td valign=3D"top"><span style=3D"font-size:24px;font-style:italic;font-fam=
+ily:Georgia, serif;font-weight:400;line-height:140%;color:#052962">Blake Mo=
+ntgomery</span></td>
+<td width=3D"110" height=3D"90" style=3D"line-height:0;font-size:0"><img sr=
+c=3D"https://i.guim.co.uk/img/uploads/2025/03/25/Blake_Montgomery.png?quali=
+ty=3D85&amp;dpr=3D2&amp;width=3D120&amp;s=3D2393e77fb21ea912e76ceb2682617c7=
+7" alt=3D"Blake Montgomery" width=3D"110" height=3D"90"></td>
+</tr></table></td></tr>
+<tr><td style=3D"border-top:2px dashed;border-top-color:#999999;background-=
+color:#FFFFFF;padding-bottom:8px">=C2=A0</td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Hello, and welcome to TechScape. I=E2=80=
+=99m your host, Blake Montgomery, US tech editor at the Guardian, writing t=
+o you while contemplating my antipathy towards menus with photos obviously =
+generated by artificial intelligence. Why do I recoil when I see them?</p>
+<p style=3D"margin: 0 0 16px 0;">Today in tech, we=E2=80=99re talking about=
+ Jensen Huang=E2=80=99s testimony before the US Congress, AI=E2=80=99s incu=
+rsions on mathematics, and what it takes to qualify as a masterpiece of dig=
+ital art.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 2 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Jensen Huang gets grilled</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 16px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bo=
+rder-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"photog=
+raph of Jensen Huang and Alice Huang" src=3D"https://i.guim.co.uk/img/media=
+/8c8c538fc2e414a579156c63861303f004db46b4/233_0_2333_1867/master/2333.jpg?q=
+uality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3D6692b70cba9c4c79f590b3419df=
+d4d9a" style=3D"border:0;display:block;outline:none;text-decoration:none;he=
+ight:auto;width:100%;font-size:13px;" width=3D"566" height=3D"auto"></td></=
+tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Jensen Huang, the ousted and rehired CEO o=
+f chip giant Nvidia, reports to Washington DC, today for questioning by mem=
+bers of the US Congress. He=E2=80=99ll do the same on Thursday. Today, Huan=
+g will sit for a closed-door, transcribed interview before two House commit=
+tees. Later in the week, he=E2=80=99s due to testify publicly before the Se=
+nate banking committee, which will serve as Congress=E2=80=99 opportunity t=
+o grill him on camera. The world=E2=80=99s most valuable chip maker is weat=
+hering intense scrutiny after Huang=E2=80=99s affairs and their national se=
+curity implications came to light.</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>Read more: </strong><a href=3D"htt=
+ps://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ=
+7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeppD-_FpHEcQPg0MbvOg1f-YTANsB5ncSWEJACX=
+OGG8an1naKtWXJ8ValAh2UypOsCsrQzXQbC3f9PURZ4AoZaG16x79kRtA9TQ5KQ7pQCA8i8oOZ_=
+Tv56YBLlL6Fy0qxrSS3DXnghialXsKMYVfqtRbycWNJT0QBz0xxajq9vY5F9Gknn89qntCoke02=
+I2EaOmyIHC1ygvdWIE2kL0IZvQ/4w7/4YLIbElXRxGJlCdDoNO4mw/h24/h001.-3VLJl_quWTa=
+oZ8HGPchKb9rvpi_33hF_0Ny4oYJjcw" style=3D"color: #0077B6;">Nvidia=E2=80=99s=
+ Jensen Huang to face House questioning after affair with alleged Chinese s=
+py</a></p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 3 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">AI first came for theoretical mathematics. Applied math is next</h2></di=
+v></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 16px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bo=
+rder-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"photog=
+raph of quantum mechanics" src=3D"https://i.guim.co.uk/img/media/c64c5cfa95=
+80006a22de4e2a88917fcdc62633e7/1252_0_5497_4400/master/5497.jpg?quality=3D8=
+5&amp;dpr=3D1&amp;width=3D600&amp;s=3D7e47dc81c6b27a1cc6dff83d16b31964" sty=
+le=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;=
+width:100%;font-size:13px;" width=3D"566" height=3D"auto"></td></tr></tbody=
+></table></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Last week, rumors swirled among computer s=
+cientists that AI companies had attained a mathematical breakthrough that w=
+ould undermine basic encryption, the process used to shroud private interne=
+t communications and protect online banking.</p>
+<p style=3D"margin: 0 0 16px 0;">On Monday, news broke of what the breakthr=
+ough in AI-assisted cryptography actually was. It was related to a more adv=
+anced type of encryption known as =E2=80=9Cpost-quantum=E2=80=9D than the t=
+ype in widespread use online today. My colleagues Aisha Down and Ian Sample=
+ report:</p>
+<p style=3D"margin: 0 0 16px 0;"><em>Anthropic<a href=3D"https://ablink.edi=
+torial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHE=
+A13-uHzzNLsl3ZqJFCJlFeMkMy1d3Ki8B88g2fuRcGL8mzeRbA4A5Jlr5nzo7bXPckwD3N1UBmr=
+FxJ7ZbvM0mzCxdcA6dixvslK9wyjihp8BRrTblNStPzPxDf8e0oAPB1gI29UVYUtXxEnrU00hhi=
+GBZ4cOHMBd0o_aNwqS-FLj25idJ2MQ2vJqr7p5rEx7YHGrUHbTCySOL782_bhj5ifY9KRSqLoAM=
+R9Z73EXjja0kvYImnkAnTooPG9qR9Gx_LzjOjLQZsOmdB4JqqC1goFQYFBdl4_2l-jltNZa8HuY=
+wK4g0Nkfwm-f4snrEujgw/4w7/4YLIbElXRxGJlCdDoNO4mw/h25/h001.j5NPdXKcOK1yyoWOa=
+GqIqWcuPArv7vA7-I64gIjStJI" style=3D"color: #0077B6;"> appears to have deve=
+loped</a> an algorithm that can break a widely used standard for post-quant=
+um cryptography, called ML-KEM. This is a branch of cryptography that focus=
+es on ways to keep information secure from powerful quantum computers. Thos=
+e quantum computers do not exist yet, but are being rapidly developed.</em>=
+</p>
+<p style=3D"margin: 0 0 16px 0;">Also on Monday, Anthropic CEO Dario Amodei=
+ published a lengthy essay arguing for a =E2=80=9Cspeed limit=E2=80=9D on A=
+I and announcing a pause on pre-training of Anthropic=E2=80=99s latest AI m=
+odel. His gesture seems calculated to demonstrate concern and garner goodwi=
+ll from those concerned with the possibility of an AI doomsday =E2=80=93 na=
+mely, <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLM=
+EmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA322WDd5eTmHnEEPBQJrCLDrfeXSbJteeF1tRp05=
+HKM3mWCJhvImNH-Ry8bh6j7AGEDSx1_cgW-oSaiIYGzHDJ5bbg-Ekh0Wy-a0tBloAT-h7Zs4h2f=
+jAzJb0o6-texWlWqy-XsbmVWrUZnp7MWcN5jlUcSkivBQzNzQdC043WF2hyW_YUFLa4lufOUvoQ=
+0YSvx5YXghcVX-SzFSTriNkgKK0GX6J_-5twi05ri_UCZEofozYBTemUaxsS6gLS_Lc/4w7/4YL=
+IbElXRxGJlCdDoNO4mw/h26/h001.2A8JZIS8Ie1iwdPMSkE7zz3r43IASRx3uXVqE0FLrAs" s=
+tyle=3D"color: #0077B6;">his own employees</a>.</p>
+<p style=3D"margin: 0 0 16px 0;">Though a post-quantum breakthrough has onl=
+y future implications for everyday users=E2=80=99 experiences online, it po=
+ints to an impending disruption of cryptography by cyber-capable AI models.=
+ Artificial intelligence has already upended theoretical mathematics, publi=
+shing 250,000-page proofs, and applied versions seem like its next prey.</p=
+>
+<p style=3D"margin: 0 0 16px 0;">Seismic breakthroughs are coming fast and =
+thick. Last week, an Anthropic mathematician announced a solution to the Ri=
+emann hypothesis, known as math=E2=80=99s most famous unsolved problem. Ind=
+ependent groups verified the viability of his proof.</p>
+<p style=3D"margin: 0 0 16px 0;">Mathematicians reacted with awe, fear and =
+defiance, gathering at the Royal Society to plan their response, my colleag=
+ue <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmF=
+uifc_XG18IRyTNtZQ7fIEMgszcCSneHEAMy_Sn9NIFDlijeSmOdi7WHOUmEjPA4DOwniW-j8-8T=
+krxi5pvjbcdPMFU470YpR0DCCBlc9gTHoj8Fg0EBDONVNj0HdYZ-eFg5Uvv2hNNF3uBHg-NhtUF=
+CkTN0FVPTi3sU3oZfCbWJYaq_VhPd4N0mH0OZfnvY4B5UmH54WyEm_eND1nJA0BTQtrA4VnCMjG=
+lP8uRDjO8cavhRydJOrM_U8Twk6yj8kNg5WsKrz1_QwhzsdNRWjt3tq_G1PXXnzE/4w7/4YLIbE=
+lXRxGJlCdDoNO4mw/h27/h001.rdf9gkGc9gyBvdwFoYWGB_wlyFAQLamkTpSDAfomdig" styl=
+e=3D"color: #0077B6;">Ian Sample reports</a>. =E2=80=9CThere is going to be=
+ a societal choice, which is how much do we value the human identity,=E2=80=
+=9D said Hugo Duminil-Copin, a Fields medallist at the University of Geneva=
+. =E2=80=9CThere is a danger of losing our identity as human thinkers.=E2=
+=80=9D The argument isn=E2=80=99t unlike that of writers and humanities pro=
+fessors after AI text-generation came to prominence.</p>
+<p style=3D"margin: 0 0 16px 0;">Via Ian: <em>Has AI destroyed the joy of m=
+aths? Something, certainly, has been lost, but plenty of intellectual endea=
+vour remains. =E2=80=9CProblem solving is not going to go away, it=E2=80=99=
+s part of human nature,=E2=80=9D says </em><em>Nestor Guillen, a professor =
+at New York University. =E2=80=9CIt=E2=80=99s like saying people are going =
+to stop dancing or creating music or writing poetry.=E2=80=9D</em></p>
+<p style=3D"margin: 0 0 16px 0;">Other mathematics-heavy fields now seem vu=
+lnerable to disruption. The New York Times asked over the weekend: =E2=80=
+=9C<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmF=
+uifc_XG18IRzt4s6ftkaHQJFlmbtE71UHgPoyrWqpaoEKmG0tR8WlsjAyIUI9_QPLvr4dvrvhew=
+0-b-b98XT_wkcGUmqWRO-V7HFtZ1RJ-PZBy2t2wmZzRIBK34qaCr2JNiMeg_dhC1J6sXLFygw8g=
+RZ9pfvyKNgKVaLXXckcB_67bcoFVUhmyhVrM7hkS3xmQ1rGLG1RiKqEfcBBkXbNp6aDBWD9ZzyD=
+EPfx0a5GYrOoOHCxyHwOwR3S42-Qh0f4yXRg8xS1jdQ/4w7/4YLIbElXRxGJlCdDoNO4mw/h28/=
+h001.scuwUO8KwGdmUdMcRFmieY-ZMpKeFo72FSxjIyPZ5Qw" style=3D"color: #0077B6;"=
+>Is physics next?</a>=E2=80=9D Academic physicists are rushing to finish th=
+eir own studies for fear that researchers at AI firms might get there first=
+, with one theoretical astrophysicist asking plainly: =E2=80=9CWhat does it=
+ mean to create something as a human?=E2=80=9D Some physicists, however, do=
+ see AI=E2=80=99s inability to conduct experiments and gather astronomic da=
+ta as a moat that will protect them against the bots =E2=80=93 for now.</p>
+<p style=3D"margin: 0 0 16px 0;">Reading audiences have expressed immense d=
+istaste for AI-generated text, which may preserve the livelihoods of some w=
+riters in the age of AI. Whether the same supportive audience exists for ph=
+ysics and mathematics remains to be seen.</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>Read more: </strong><a href=3D"htt=
+ps://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ=
+7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeMkMy1d3Ki8B88g2fuRcGLxUZ8GBKBJjM99aOOj=
+d4MZVWVR3wCLDcQ4SjIhqYVGJZhzcbyrToV4Tcr2_BUoeaT1N2LWKLsmbOYMREKMEPBj53sdS6J=
+JjjIpVAQjZvAxJsP92JLQIcvPyg2fp1hqS9kI_j6mncPHlecVs4q0nOe7y0GJhkQaGHbNLln46W=
+N6IJXljmv3mad4vQqFuCNLsMRQlsBhsVKVAApUzpQs3D5nduXP05VWu14oKpBKlBa_BCu2h_a52=
+wkJ-9X307N8pHKksfHcs47rpQzrAhmVVE2e0/4w7/4YLIbElXRxGJlCdDoNO4mw/h29/h001.fq=
+SzU4Rrh6kfYAwK8wHfpOJ7r7egHK_16CU-rAyk1Gs" style=3D"color: #0077B6;">What i=
+s Anthropic=E2=80=99s encryption breakthrough and how will it affect data s=
+ecurity?</a></p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- START - DO N=
+OT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+
+<!-- RETENTION START --><table role=3D"presentation"><tbody><tr><td><div st=
+yle=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></tab=
+le>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Elon=E2=80=99s constellations</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECyyyKiIcsbT_mvO_CmKOtXQ=
+MAxKqoEimeTuX1uBdkboW6OrjPMLIdbTDXnVI0ySOaEhGGEzZeho8y3CQ8vOlXTNhejIFmN7rxZ=
+esiEuhZPdSWCdZxNnpKVz9uXrJ0RTjyf9DBm6xRq53cDtK_uKsDJ84zWdj6i75hN68IHWC1NkeI=
+yYUVVpJwUADiZh1vRU6MoO85BcEWmjvUQ5QaemuG_AfwEbIdzpOKuMalCvidmHJd-0EWYpBvXES=
+m-brO2FbU/4w7/4YLIbElXRxGJlCdDoNO4mw/h30/h001.TnVspel6c2Wqk2HrDeRbQv-oIQpCV=
+KEzD_932tPtDw0" style=3D"text-decoration: none; color: #0077B6;">Trump admi=
+nistration approves Elon Musk=E2=80=99s plan for datacenters in space</a></=
+td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HECyyyKiIcsbT_mvO_CmKOtXQMAxKqoEimeTuX1uBdkboW6OrjPMLIdbTDXnVI0ySOaEhGGEzZe=
+ho8y3CQ8vOlXTNhejIFmN7rxZesiEuhZPdSWCdZxNnpKVz9uXrJ0RTjyf9DBm6xRq53cDtK_uKs=
+DJ84zWdj6i75hN68IHWC1NkeIyYUVVpJwUADiZh1vRU6MoO85BcEWmjvUQ5QaemuG_AfwEbIdzp=
+OKuMalCvidmHJd-0EWYpBvXESm-brO2FbU/4w7/4YLIbElXRxGJlCdDoNO4mw/h31/h001.PDx_=
+Cgs2ZR30QTKcEinEdHHOpfaEx_OZAUghf85pxiY" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/e131dbd878a67c465c8f8b51ab93f09e9b8c5549/0_0_6723_5379/5=
+00.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D1b2bef23f81f85386b2=
+5756b133e2c18" alt=3D"Trump administration approves Elon Musk=E2=80=99s pla=
+n for datacenters in space"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAMy_Sn9NIFDlijeSmOdi7WW=
+Cbmq-1z03FWAdnZf6tRgnrL9J4nwBvyk7vx4gp8rhFvcOAFf6oSXmKQn1IPCB8t3upt2L4nGz64=
+NLP-zDEm7jGkwRoptvMBn_h20UVyCUykNFkdGV0_-AXJ6gm2w0OyqkWf2No0-87NteEMUjU2K40=
+L55xAOsEHrGXo47M5-jDsDYleY4ZVOYBd9mS92ynEy6ayTBLTo42pKGGlfqei0MeWtkhETfwBc1=
+yAn8Fe84A/4w7/4YLIbElXRxGJlCdDoNO4mw/h32/h001.NILLZftwWE34hXsmqFhL47mcNdmqo=
+_4P4TNmU__vkas" style=3D"text-decoration: none; color: #0077B6;">Astronomer=
+s =E2=80=98disheartened=E2=80=99 by decision allowing SpaceX to deploy sate=
+llites for space datacenters</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAMy_Sn9NIFDlijeSmOdi7WWCbmq-1z03FWAdnZf6tRgnrL9J4nwBvyk7vx4gp8rhFvcOAFf6o=
+SXmKQn1IPCB8t3upt2L4nGz64NLP-zDEm7jGkwRoptvMBn_h20UVyCUykNFkdGV0_-AXJ6gm2w0=
+OyqkWf2No0-87NteEMUjU2K40L55xAOsEHrGXo47M5-jDsDYleY4ZVOYBd9mS92ynEy6ayTBLTo=
+42pKGGlfqei0MeWtkhETfwBc1yAn8Fe84A/4w7/4YLIbElXRxGJlCdDoNO4mw/h33/h001.9mhm=
+iIybj_ADw3o8vNdm2wY2ZcZUfP2v1Yff3xqNK44" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/f0d0b6f47d9ff15cc0ade8edb0b6cb05cf8c2e1d/407_0_3033_2429=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D7d71e20776fe8032e=
+1765efabfafe2f5" alt=3D"Astronomers =E2=80=98disheartened=E2=80=99 by decis=
+ion allowing SpaceX to deploy satellites for space datacenters"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">What qualifies as a masterpiece of digital art?</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 16px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" c=
+ellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bo=
+rder-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"photog=
+raph of The Whitney Museum of American Art" src=3D"https://i.guim.co.uk/img=
+/media/d5f791d6ed911e7fe5cf1cd21c77418cbe7a36bc/498_0_5020_4016/master/5020=
+.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3D48ebffd2753c0a79b9e2f=
+3021e530e41" style=3D"border:0;display:block;outline:none;text-decoration:n=
+one;height:auto;width:100%;font-size:13px;" width=3D"566" height=3D"auto"><=
+/td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">The Whitney Museum of American Art in New =
+York City opened an exhibition two weeks ago dedicated to internet art. The=
+ exhibition, titled <a href=3D"https://ablink.editorial.theguardian.com/ss/=
+c/u001.Yw_JkLMEmFuifc_XG18IR3sSrPelKDIseBd2g9Gu6kQoY3lUqIcZiAPwQxRXTbacZBZu=
+R6X42y7z7rLWaP2FoWkPFOmbX9RivQ8U9BxLCAQZWIXs1p6Yorqno8zhR5oayvgW_CtunPbG5iu=
+HXc_4N2prFdgeqhx97WGE77vbhZrZsBCCkhdZ_FBjLDGdA43yJVP46JEe4w8axA1Az4ODfwwi8g=
+a8Ci6-DL81AxIyVuw/4w7/4YLIbElXRxGJlCdDoNO4mw/h34/h001.YmVJzdAHEMY-nUPhQDkig=
+r6E2IGiPUiFVQfGc4NIDgI" style=3D"color: #0077B6;">Artport: A History of Int=
+ernet Art</a>, brings to life a 25-year digital archive.</p>
+<p style=3D"margin: 0 0 16px 0;">=E2=80=9CThe works offer a wide-ranging lo=
+ok at how artists have used the internet as both a site and a medium for ar=
+tistic production,=E2=80=9D the <a href=3D"https://ablink.editorial.theguar=
+dian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR3sSrPelKDIseBd2g9Gu6kQoY3lUqIcZiAPw=
+QxRXTbacZBZuR6X42y7z7rLWaP2FoWkPFOmbX9RivQ8U9BxLCAQZWIXs1p6Yorqno8zhR5oayvg=
+W_CtunPbG5iuHXc_4N2prFdgeqhx97WGE77vbhZrZsBCCkhdZ_FBjLDGdA43yJVP46JEe4w8axA=
+1Az4ODfwwi8ga8Ci6-DL81AxIyVuw/4w7/4YLIbElXRxGJlCdDoNO4mw/h35/h001.eHj8OEhLz=
+46vJyNq-C4P_uyfp_wT9i5dqo3Dm5rgc1g" style=3D"color: #0077B6;">exhibition=E2=
+=80=99s page reads</a>. =E2=80=9C=E2=80=8B=E2=80=8BWorking across code, dat=
+a visualization, nonlinear narrative, world building, gaming environments, =
+and AI-driven net art, the artists in the exhibition explore how the intern=
+et has reshaped privacy, identity, self-perception, surveillance, and the b=
+oundaries between online and offline life.=E2=80=9D</p>
+<p style=3D"margin: 0 0 16px 0;">The museum has a history of exploring the =
+intersection of computers and art. In 2024, it exhibited a series of drawin=
+gs and paintings made by an early version of artificial intelligence, Aaron=
+, created by Harold Cohen. The art resembled Egon Schiele=E2=80=99s angular=
+ paintings.</p>
+<p style=3D"margin: 0 0 16px 0;">I found myself somewhat adrift viewing the=
+ exhibit. Unable to code myself, I didn=E2=80=99t immediately grasp the pro=
+duction value, or wasn=E2=80=99t easily able to evaluate how much skill or =
+work went into producing it. I can look at a painting, particularly realist=
+ic works, and understand at least some of the talent and labor that created=
+ it. From an informed understanding of old paintings, an appreciation for t=
+he innovations of contemporary art springs. Pre-photography paintings funct=
+ion as records of bygone eras, whereas internet art only has the historical=
+ canon of the world wide web for its eponymous art to memorialize.</p>
+<p style=3D"margin: 0 0 16px 0;">What qualifies as a masterpiece of interne=
+t art? Andy Deck, an artist whose work <a href=3D"https://ablink.editorial.=
+theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRwZdfFu7GYLsXgz2Ieq4tZFhWdU8_=
+zpnv74E5qiNS_V6KXeh4vrzFg8BURlFdR7PaGk9_v2JFoFTNFNx92elDwUDC9ix5mdCqP7BQWtk=
+Y6-h3KOwnok3Qfivyf2rSVRNpQVH880kQfB7hItKJjSxuecJz9CY_wADgD2oqkweJ8cogmsXbsj=
+LmPJlPW_zm1_MWl-SPGQUOZnSHb4k-LeLz2A/4w7/4YLIbElXRxGJlCdDoNO4mw/h36/h001.Kr=
+-_corM0VEwVlsCNGD6pW4jBi0x67Cr8T7FpmkIBt4" style=3D"color: #0077B6;">Screen=
+ing Circle</a> was included in the show, pointed me to a work for which the=
+ artists devised a new coding language for their work that gained popularit=
+y outside art circles. By contrast, Deck pointed out another artwork=E2=80=
+=99s use of Perl, a relic of a once popular coding language that has fallen=
+ out of utility and fashion. According to Deck, when evaluating the inventi=
+veness of many works of net art, the technical elements are of equal import=
+ance to the visual, showcased in a similar way to the <a href=3D"https://ab=
+link.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR4PyvLhWcPIYKV=
+uso-YPFrIxHAUdSa1fRqTkEHhZuFh1FQwI1ovDgKt725DLjFNVWVYiKwFypBkWU99SXld7P5PBS=
+gQqBs6WZLzNNXnnMjOXxmGYdNlKmMlGj47CIWYbMYT4QW4aL7mu8c67nrzcNk37xb-u0voAkAgb=
+QlucxRqgGinI7NjZhe9ChgVIwKgGDsm7fmsEMtChbz9XAG4NXDZ0kxXGUWDDQ5-18mjWjc1wO_l=
+1ZedrsysO2Iwj5yrIK6a9jzW5sRkItzbPZJ1imgY/4w7/4YLIbElXRxGJlCdDoNO4mw/h37/h00=
+1.NItUgPjj0a8OaZhEkou8HOdDHWkhIPIglbyrx-qdr3Q" style=3D"color: #0077B6;">me=
+thodical burning of paper</a> in a work of process art.</p>
+<p style=3D"margin: 0 0 16px 0;">The art in the show most legible to me was=
+ an untitled 2001 piece by the German artist <a href=3D"https://ablink.edit=
+orial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRzurIiNowwaXTGtMrTz5XiY=
+tElMSdxOG4bv8gw5nW9t8kdMIDD_1Evyd-gKRHgbJTXBmWjcr7vbZHuuVaW1KBJ7atZnkYlyhLI=
+S0lYbbVoDlNotApsJ4gDUCM1pQPf60jPs-KZ_7Q4pCPJTva27GR_2AQRibEnTyodarTTYYz8BqH=
+-hauQ4KZZej04Ct-wL4Pw/4w7/4YLIbElXRxGJlCdDoNO4mw/h38/h001.Aj0kKcgUFCrV2m1y6=
+DWa-tePeoyHAI_MxM5yZ4F5qi4" style=3D"color: #0077B6;">Wolfgang Staehle</a>,=
+ who bought the URL myhomepage.com and populated it with the small animated=
+ gifs popular in web design at the time. The result appears to be a webpage=
+ lifted straight from the turn of the millennium with a grainy Daffy Duck a=
+nd moving, flashing arrows.</p>
+<p style=3D"margin: 0 0 16px 0;">The period of history internet art might r=
+ecall only encompasses a few decades. As they innovate new coding languages=
+ and other formal elements, we=E2=80=99re still watching internet artists i=
+nvent colors to paint with.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 6 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">To return to digital menus =E2=80=A6</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">My revulsion arises partly in response to =
+the menus=E2=80=99 bizarrely repeating patterns, which trigger a sense of v=
+isual nausea, trypophobia if you=E2=80=99re partial to TikTok diagnoses. Th=
+en there=E2=80=99s the sense of laziness communicated by the restaurant. Ad=
+d on that, if I can see that the representation of the food bears no connec=
+tion to reality, I don=E2=80=99t have any idea of whether I=E2=80=99ll enjo=
+y it. TLDR: AI-made images have an inedibly fake quality that seems antithe=
+tical to the pleasure of taste. I can recognize the argument that chefs and=
+ restaurant owners have better things to do than snap pictures. If that=E2=
+=80=99s the case, better to have no images at all. Let the imagination roam=
+.</p>
+<p style=3D"margin: 0 0 16px 0;">If you like AI-generated menus, please wri=
+te in to tell me why, <a href=3D"mailto:techscape@guardian.com?utm_term=3D6=
+b0ea8b9dab255bd313e2922c3ae6ea7&amp;utm_campaign=3DTechScape&amp;utm_source=
+=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dtechscape_email" style=3D"color: #0=
+077B6;">techscape@guardian.com</a>. I=E2=80=99ve yet to meet someone who do=
+es.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 7 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">The wider TechScape</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgZM0T79bJAv3aYOpqxip-e=
+WgTBprX1-nZii8Dk4rNHbLhVJn1cha7j1BZRw3ytZIQkONAZcqxMnv1OgHj5o3lAalzIrGSzAUm=
+-FnYPetAU-OjXn_7FvcARnfrubKsH5IwZSQYggK4WPTklS1vgakwr-_o-qmYdezsrTJxI_lfe6R=
+o3oRmicTQsNs1jgwIyNI4JPnY6ECRuER39jadUNyvMdlYIYT-6dihj5MYcaj5H-Z4gfkUpgriiE=
+GmIrTwfb00qEphsLldB-APURp-gcyr/4w7/4YLIbElXRxGJlCdDoNO4mw/h39/h001.2m6NNm0w=
+Ft-DJiibVsmwzOGwW0T2_WE7A8LsZdLWOOE" style=3D"text-decoration: none; color:=
+ #0077B6;">DWP =E2=80=98cyber incident=E2=80=99 knocks almost all pensions =
+and benefits systems offline</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgZM0T79bJAv3aYOpqxip-eWgTBprX1-nZii8Dk4rNHbLhVJn1cha7j1BZRw3ytZIQkONAZcq=
+xMnv1OgHj5o3lAalzIrGSzAUm-FnYPetAU-OjXn_7FvcARnfrubKsH5IwZSQYggK4WPTklS1vga=
+kwr-_o-qmYdezsrTJxI_lfe6Ro3oRmicTQsNs1jgwIyNI4JPnY6ECRuER39jadUNyvMdlYIYT-6=
+dihj5MYcaj5H-Z4gfkUpgriiEGmIrTwfb00qEphsLldB-APURp-gcyr/4w7/4YLIbElXRxGJlCd=
+DoNO4mw/h40/h001.bIvQxf3tpwIiNjaNjk05kzs6ji5-MidTylRDqpgnPDM" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/0d82e1461d1d579ccc389c5c6840749137a=
+2819f/342_0_3000_2400/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D072ae171592bf45f45628721c323fe7e" alt=3D"DWP =E2=80=98cyber incident=E2=
+=80=99 knocks almost all pensions and benefits systems offline"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFem=
+oORLQ1BJXe3bhm8EkwCXY7I4Z6fUNE3pb6mySHXOwG7-ZnoB4JqGzA7Xt1F4MUmenj6WOKQyRB-=
+S4w-6_2d7QvTXyaCAkJKTrqXW3uKBZ-6QgmyX19Eac1IFmmjD0bmI_y6HYOgfWG3ZaMZojZbO-R=
+m1d9DwcKgBH2umKeNVYk1QaaXg1em9b2yeC13LNhY2gZnQGy7pJRC52PAdb2hrQ/4w7/4YLIbEl=
+XRxGJlCdDoNO4mw/h41/h001.TuynYJQfbMZuyRIV9G6_etLGrdC4-JPoCdfXInazlCk" style=
+=3D"text-decoration: none; color: #0077B6;">DWP hack was enabled by AI, And=
+y Burnham tells MPs</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA13-uHzzNLsl3ZqJFCJlFemoORLQ1BJXe3bhm8EkwCXY7I4Z6fUNE3pb6mySHXOwG7-ZnoB4J=
+qGzA7Xt1F4MUmenj6WOKQyRB-S4w-6_2d7QvTXyaCAkJKTrqXW3uKBZ-6QgmyX19Eac1IFmmjD0=
+bmI_y6HYOgfWG3ZaMZojZbO-Rm1d9DwcKgBH2umKeNVYk1QaaXg1em9b2yeC13LNhY2gZnQGy7p=
+JRC52PAdb2hrQ/4w7/4YLIbElXRxGJlCdDoNO4mw/h42/h001.pv0wPgziQmsjPWF-a3d_zIbhn=
+W7Ixj7neNicjOHT6-8" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/2d=
+a8dd3b85b4530d4fe33ac139083b997b372cb5/283_0_1621_1297/500.jpg?quality=3D85=
+&amp;dpr=3D2&amp;width=3D160&amp;s=3D249bd6bb026c5c34b31a7428c8646ad1" alt=
+=3D"DWP hack was enabled by AI, Andy Burnham tells MPs"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA9vpkE8Fq4XkSiprlMaugYD=
+8GOF5cFTY6--Mvb6o03BjF0qKv6XRtWXyv-VkNgFv9skfvTvk-gVm3xPV15ZvxkiWh--VOhTc0v=
+UNbHZ2omJMkhq6wUPLLaGrXfoUpH_e-Ron2vOeWSn29vdek7-ooCKeLpNuCmUmqt0KdXQTrzYhQ=
+VY7hZcTQuvnjZJjQQRKcbZiYSLTykiuq1dYbR6KIU_-iJzMxVI3U_WkZ8HOoYlbi0_7L65zqW1x=
+0cEYqDjQF4jQXp5DPjBOwpX5CVpb2c/4w7/4YLIbElXRxGJlCdDoNO4mw/h43/h001.3VRGBaRV=
+4gMVtyMNFLrEO5JuUSK_c0ksBtIypO_DnsM" style=3D"text-decoration: none; color:=
+ #0077B6;">Are we in the middle of a crisis of relational intelligence?</a>=
+</td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA9vpkE8Fq4XkSiprlMaugYD8GOF5cFTY6--Mvb6o03BjF0qKv6XRtWXyv-VkNgFv9skfvTvk-=
+gVm3xPV15ZvxkiWh--VOhTc0vUNbHZ2omJMkhq6wUPLLaGrXfoUpH_e-Ron2vOeWSn29vdek7-o=
+oCKeLpNuCmUmqt0KdXQTrzYhQVY7hZcTQuvnjZJjQQRKcbZiYSLTykiuq1dYbR6KIU_-iJzMxVI=
+3U_WkZ8HOoYlbi0_7L65zqW1x0cEYqDjQF4jQXp5DPjBOwpX5CVpb2c/4w7/4YLIbElXRxGJlCd=
+DoNO4mw/h44/h001.iBYK1tWSsvkgDolyIbQ4xI0oKHJDZ2soDaNvv_ghdrs" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/50de2a3b11684a1e8c6a0870d0da90050c0=
+3b8b8/37_49_1773_1418/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D1881eea44281c58739fb2ea444456294" alt=3D"Are we in the middle of a cris=
+is of relational intelligence?"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3Y=
+yUdimetPrque4lGtKs9V50CNNdCy5sx40tGee4w2xlibSSc3HRtY42c1ibXiWlyA--OP_DU6UxN=
+NS43I9335rbwlc07P0cs4NCVsmlH0HC0gyy6EwaG5pYB3YobfHpjR_JMxrnPREMHHlARCJEZzUZ=
+b2Y37sBevdU30-2MRrGrRMXoORcEm0JPhxZfrQO9jQ3bvQobGPurvs_MTvTZhjdnyX1pCVeSLqb=
+H4JP5fr-MiO22F4D8HAaVVhGLlOnps/4w7/4YLIbElXRxGJlCdDoNO4mw/h45/h001.gQQKb3_z=
+gUCYhMsD23D5PkkWuug10vQs9GistzIt46Y" style=3D"text-decoration: none; color:=
+ #0077B6;">=E2=80=98I told it to never call me again=E2=80=99: AI bots wrea=
+k havoc with UK restaurant bookings</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3YyUdimetPrque4lGtKs9V50CNNdCy5sx40tGee4w2xlibSSc3HR=
+tY42c1ibXiWlyA--OP_DU6UxNNS43I9335rbwlc07P0cs4NCVsmlH0HC0gyy6EwaG5pYB3YobfH=
+pjR_JMxrnPREMHHlARCJEZzUZb2Y37sBevdU30-2MRrGrRMXoORcEm0JPhxZfrQO9jQ3bvQobGP=
+urvs_MTvTZhjdnyX1pCVeSLqbH4JP5fr-MiO22F4D8HAaVVhGLlOnps/4w7/4YLIbElXRxGJlCd=
+DoNO4mw/h46/h001.o_BAwVl-eOKhIrSgdFDYCS2Y11n8e6joEWLrHkQYClE" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/8bc6323ce50cd4f0f889dd0673819907209=
+8a24d/530_0_5223_4180/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D7b7ba8c5e17428d7679fde84fc59e61d" alt=3D"=E2=80=98I told it to never ca=
+ll me again=E2=80=99: AI bots wreak havoc with UK restaurant bookings"></a>=
+</td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFet=
+efRb2ZCgEiPsvFNPDRkLv-xapDmjrLn3Q2D-FrOEnQLIr7pZDGY7Z6mUCgVbPiGZv_K_exkDRAY=
+X4P7SHmzJXP8m2Le0qS7Q-G66gGMGvzYFTrTJ9qhTkkBukH2qxpg2moqgPFAtVrLJ1pc8c6rF44=
+xMu5UKRQGP_CyJ6qIVB6NvCugPVqKKPx1fllTcDSVDMInwdLdRn0yuo5R4HJ-oLHGaAvruCWOCU=
+MQzl61GHM/4w7/4YLIbElXRxGJlCdDoNO4mw/h47/h001.aM-xDBb_Bwp-d809Fgl0J5gOx8dfk=
+horwWwrwRGE37Y" style=3D"text-decoration: none; color: #0077B6;">OpenAI cou=
+ntersues Apple for allegedly stealing trade secrets</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA13-uHzzNLsl3ZqJFCJlFetefRb2ZCgEiPsvFNPDRkLv-xapDmjrLn3Q2D-FrOEnQLIr7pZDG=
+Y7Z6mUCgVbPiGZv_K_exkDRAYX4P7SHmzJXP8m2Le0qS7Q-G66gGMGvzYFTrTJ9qhTkkBukH2qx=
+pg2moqgPFAtVrLJ1pc8c6rF44xMu5UKRQGP_CyJ6qIVB6NvCugPVqKKPx1fllTcDSVDMInwdLdR=
+n0yuo5R4HJ-oLHGaAvruCWOCUMQzl61GHM/4w7/4YLIbElXRxGJlCdDoNO4mw/h48/h001.C7pd=
+ciJDXzZSaKQ24MnnX8cWULxYQ8Uf6qDGcZlGB9U" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/548f2774750f067b58b8293df2904e3bc1888919/833_0_4167_3335=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D0612cbf027230dc35=
+c2d6618f6fde3db" alt=3D"OpenAI countersues Apple for allegedly stealing tra=
+de secrets"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeq=
+zaCXFoY86x2H_CEZx0p77yQn8owbKE3mtiM5On3hTq5mfR2URG9SsEggtlYQDBCa9_ZSFXd39Fy=
+af1o9L9Xrd7fneXd-9_8ll3JjffrxncDNCcuOIsJM9lfEf6TzaCyF-RoX75knttpwSUjalKeoSe=
+Bq37P2CMQ2vqn7klYj3onmd1zAWjSQzAE8bbqBjeMsXM1FErgmWY9MI09VGf6jgKNhPHReWFzya=
+2gY8t2M5M/4w7/4YLIbElXRxGJlCdDoNO4mw/h49/h001.qkIuF00Syj1HDDQkTYUD3lcIMbwX3=
+t7HGUOoPg7xW_s" style=3D"text-decoration: none; color: #0077B6;">Hackers re=
+portedly breach US air force=E2=80=99s flagship cloud computing platform</a=
+></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA13-uHzzNLsl3ZqJFCJlFeqzaCXFoY86x2H_CEZx0p77yQn8owbKE3mtiM5On3hTq5mfR2URG=
+9SsEggtlYQDBCa9_ZSFXd39Fyaf1o9L9Xrd7fneXd-9_8ll3JjffrxncDNCcuOIsJM9lfEf6Tza=
+CyF-RoX75knttpwSUjalKeoSeBq37P2CMQ2vqn7klYj3onmd1zAWjSQzAE8bbqBjeMsXM1FErgm=
+WY9MI09VGf6jgKNhPHReWFzya2gY8t2M5M/4w7/4YLIbElXRxGJlCdDoNO4mw/h50/h001.dFmH=
+zzfBZeEJtxDz3ycZTO0fIExhK4cnHKj5qZLKpJU" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/b78bd09c92d89960e79cab8a33338868663794eb/171_0_1706_1365=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D2d79808690a3913a4=
+26fc068cab27a8b" alt=3D"Hackers reportedly breach US air force=E2=80=99s fl=
+agship cloud computing platform"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDRBnWoj0Si46fvDQKSYfFkX=
+Ktub0CDMaYbRySAa8ooAQQhlhbez4FddEGV2pRlGlggK0kl-8aMtlUlWRo__WdT-4Mwciq2PTsr=
+xY56-PWtg1fII3U0j5uD6uZOXuA6WYLB-CbZ4NLFV1g6WV1YqSFEy-S0qctyScRhnb1EMAd1paw=
+VW6UruwQynkWyHO60_xHkdR0IN66ZS1Ak3n5FNBLN8tJSM2jv3DoKpqxqwbq73R7s1wnewFDT8g=
+1RyZ1V5Sg/4w7/4YLIbElXRxGJlCdDoNO4mw/h51/h001.HRS-V5C-cn-J-PXKmCXvNafskveN8=
+aauXw10AQbRluk" style=3D"text-decoration: none; color: #0077B6;">Tidal bans=
+ 100% AI-generated music with plans to delete more than 27m tracks</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDRBnWoj0Si46fvDQKSYfFkXKtub0CDMaYbRySAa8ooAQQhlhbez4FddEGV2pRlGlggK0kl-8a=
+MtlUlWRo__WdT-4Mwciq2PTsrxY56-PWtg1fII3U0j5uD6uZOXuA6WYLB-CbZ4NLFV1g6WV1YqS=
+FEy-S0qctyScRhnb1EMAd1pawVW6UruwQynkWyHO60_xHkdR0IN66ZS1Ak3n5FNBLN8tJSM2jv3=
+DoKpqxqwbq73R7s1wnewFDT8g1RyZ1V5Sg/4w7/4YLIbElXRxGJlCdDoNO4mw/h52/h001.-xB6=
+5KozMltS0wBUYuAc0rm9klvhsAbx962ZZxOWfrk" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/b8638ee431643455ce8b3251c145e5241b067c0a/1120_0_5600_448=
+0/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3Df028f20081af720a=
+ae07a31495b5f3c0" alt=3D"Tidal bans 100% AI-generated music with plans to d=
+elete more than 27m tracks"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px">
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- RETENTION START -->
+
+
+
+<!-- Support Free Independent Journalism -->
+<table width=3D"100%">
+  <tbody>
+			<tr><td><table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" role=3D"presentation" align=3D"center">
+											<tr>
+							  <td class=3D"img pb-20" style=3D"font-size: 0pt; line-height: 0pt;=
+ padding-bottom: 20px;" align=3D"left">&nbsp;</td>
+							</tr>
+												<tr>
+													<td style=3D"border-right-width: 5px; border-right-color: #FFE=
+500; border-right-style: solid; border-bottom-width: 5px; border-bottom-col=
+or: #FFE500; border-bottom-style: solid;" align=3D"center">
+														<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+															<tr>
+																<td style=3D"border: 5px solid #052962;" bgcolor=3D"#f1f8fc=
+">
+																	<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellp=
+adding=3D"0" role=3D"presentation">
+																	=09
+																		<tr>
+																			<td class=3D"px-15 pt-10" style=3D"padding-left: 15px; p=
+adding-right: 15px; padding-top: 10px;">
+																				<table width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" role=3D"presentation">
+																					<tr>
+																						<td valign=3D"top">
+																							<table width=3D"100%" border=3D"0" cellspacing=3D"0"=
+ cellpadding=3D"0" role=3D"presentation">
+																								<tr>
+																									<td valign=3D"top" class=3D"title-24 mfz-18 mlh-22=
+ c-blue" style=3D"font-size: 24px; line-height: 28px; font-family: 'GH Guar=
+dian Headline', Georgia, serif; font-weight: normal; color: #052962;" align=
+=3D"left">
+																										<p class=3D"title-24 mfz-18 mlh-22 c-blue reset" =
+style=3D"font-size: 24px; line-height: 34px; font-family: 'GH Guardian Head=
+line', Georgia, serif; font-weight: normal; color: #052962; margin: 0; padd=
+ing: 0;" align=3D"left">
+																											<em>Betsy Reed</em>
+																										</p>
+																									</td>
+																								</tr>
+																								<tr>
+																									<td valign=3D"top" class=3D"text-16 mfz-14 mlh-18 =
+c-blue ff-gts" style=3D"font-size: 16px; line-height: 20px; font-weight: no=
+rmal; color: #052962; font-family: 'Guardian Text Sans', Arial, sans-serif;=
+" align=3D"left">
+																										<p class=3D"text-16 mfz-14 mlh-18 c-blue ff-gts r=
+eset" style=3D"font-size: 16px; line-height: 24px; font-weight: normal; col=
+or: #052962; font-family: 'Guardian Text Sans', Arial, sans-serif; margin: =
+0; padding: 0;" align=3D"left">
+																											<strong>US editor, the Guardian</strong>
+																										</p>
+																									</td>
+																								</tr>
+																							</table>
+																						</td>
+																						<td valign=3D"top" class=3D"img" width=3D"10" style=
+=3D"font-size: 0pt; line-height: 0pt;" align=3D"left"></td>
+																						<td valign=3D"bottom" class=3D"img" width=3D"98" styl=
+e=3D"font-size: 0pt; line-height: 0pt;" align=3D"left">
+																							<img class=3D"text-14" src=3D"https://cdn.braze.eu/a=
+ppboy/communication/assets/image_assets/images/69035b56a2bb0909826cc749/ori=
+ginal.png?1761827670" width=3D"130" border=3D"0" alt=3D"Person Image" style=
+=3D"font-size: 14px; line-height: 18px; color: #000001; font-family: 'GH Gu=
+ardian Headline', Georgia, serif; text-align: left; font-weight: normal;">
+																						</td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																		<tr>
+																			<td class=3D"px-15 py-10" style=3D"border-top-width: 2px=
+; border-top-color: #dcdcdc; border-top-style: dashed; padding: 10px 15px;"=
+>
+																				<table width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" role=3D"presentation">
+																					<tr>
+																						<td class=3D"text-16 pb-15" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; padding-bottom: 10px;" align=3D"left">
+																							<p class=3D"text-16 reset" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; margin: 0; padding: 0;" align=3D"left">
+<strong style=3D"font-weight: 700;">This is just the beginning =E2=80=A6</s=
+trong>
+<br><br>
+For two years, Americans have witnessed a largely unchecked assault on the =
+foundations of US democracy. While enriching themselves through flagrant co=
+rruption, the president and his allies have launched aggressive attacks on =
+press freedom, voting rights, due process and many other fundamental civil =
+rights. And they have shown a troubling disregard for the truth.
+<br><br>
+On election day, America=E2=80=99s embattled democracy came roaring back to=
+ life: from Texas to Ohio to South Carolina, a majority of Americans reject=
+ed this path at the ballot box. The voting public claimed its right to hold=
+ power to account, and millions are now looking at politics with a new and =
+unfamiliar feeling of hope.
+<br><br>
+The past two years demonstrated just how fragile our fundamental freedoms a=
+re, when precious few powerful institutions are willing to stand up for the=
+m. Major law firms and universities capitulated to a bullying president=E2=
+=80=99s threats and intimidation. Some corporate news outlets bowed to his =
+pressure, too.
+<br><br>
+In this atmosphere of fear, the independent press stood out as one of the o=
+nly forces for accountability, dedicated to uncovering the truth =E2=80=93 =
+and to making sure the public understood what was at stake in the election.
+<br><br>
+A free press has an essential role to play in a robust democracy, shedding =
+light on hidden schemes and revealing the whole picture of our flawed world=
+. Yet these are challenging times for press freedom: Trump=E2=80=99s crackd=
+own on the press shows no signs of letting up; consolidated ownership means=
+ fewer options and less diversity of perspective; and the AI industry has t=
+hreatened the entire business model of journalism, resulting in extreme sta=
+ff layoffs that have gutted newsrooms.
+<br><br>
+<strong style=3D"font-weight: 700;">We will need a free press in 2027 as mu=
+ch as we relied on one in 2025 and 2026. The Guardian is fortunate to have =
+no billionaire owner, no corporate bosses who put profit over mission. We=
+=E2=80=99re accountable to the facts and to our readers. And the Guardian i=
+s fortunate to have readers who are willing to support =E2=80=93 and commit=
+ month after month =E2=80=93 to help sustain our independence.</strong>
+<br><br>
+ <b><span style=3D"background-color: #ffe500;"><a href=3D"https://ablink.ed=
+itorial.theguardian.com/ss/c/u001.zFrJr-OAD6MUXPGxMNJG7JWM3rcrR0R48aTRSRaOx=
+3K4fwgqUoACFx_jUTFJ-ikonSlv5F-GI7-1zlBVwP_ON2bPXD2329_ErpaMK1b7viiZ5jeL-BJW=
+LadRwkilRdxYFlKANZn2tv3nqrgVl78EWWwpQOSx-DiitNVjLTR52Xq-gu-XIeyieF-0JG0re9Z=
+2qP4VFKHS64nw9stEJ-Ai_1I1I0tG8EdNPfT5NummuGBcL0xdzPMuE1ubQ2KRhXSuMp6_ZnMUH4=
+kmi8IENfHlqdPl_e6ltUJw2DEB5bySrhNBuwWfOAk8ChVUycBlOIVRI-T3f3R0kd8pPhn8ma5Fx=
+A/4w7/4YLIbElXRxGJlCdDoNO4mw/h53/h001.UmJ5CATyLnEXOTxPYOEZrK9BeAmI2ve1vZEVH=
+7xccNI" conversion=3D"false" title=3D"" style=3D"text-decoration: none; col=
+or: #000000;"><u>Thank you for your ongoing support: reliable funding is vi=
+tal for sustaining us in the year to come. If you can, please consider maki=
+ng a one-time gift to support our year-end appeal. Together, we=E2=80=99re =
+protecting the free press.</u></a></span></b>
+																							</p>
+																						</td>
+																					</tr>
+																				=09
+																					<tr>
+
+																					</tr>
+<tr>
+																						<td align=3D"left" class=3D"bg-fix pt-10" style=3D"pa=
+dding-bottom: 20px;">
+																							<!-- Button -->
+																							<div>
+																								<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-mi=
+crosoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word" href=3D"=
+https://support.theguardian.com/one-time-checkout?disable-nudge&lid=3D0ajrh=
+lcgoijf&utm_source=3Deml&utm_medium=3Demedt&utm_campaign=3Dtechscape&utm_co=
+ntent=3DEditorial_CNUSEOYReedTopUp26&CMP_TU=3Dmawns&CMP_BUNIT=3Dedtrl&utm_t=
+erm=3D6b0ea8b9dab255bd313e2922c3ae6ea7" style=3D"height:40px;v-text-anchor:=
+middle;width:140px;" arcsize=3D"50%" strokecolor=3D"#866d4f" fillcolor=3D"#=
+866d4f"><w:anchorlock></w:anchorlock><center class=3D"ff-text-sans" style=
+=3D"color:#052962; font-family: Arial, sans-serif; font-size:15px; line-hei=
+ght:19px; font-weight:bold;"><span class=3D"keep-blue">Make&nbsp;a&nbsp;one=
+-time&nbsp;gift</span></center></v:roundrect><![endif]--><a href=3D"https:/=
+/ablink.editorial.theguardian.com/ss/c/u001.zFrJr-OAD6MUXPGxMNJG7JWM3rcrR0R=
+48aTRSRaOx3K4fwgqUoACFx_jUTFJ-ikonSlv5F-GI7-1zlBVwP_ON1kNHZsh2PCPcjIo9SJWpy=
+jHSlgTX9pgjbrzs-Wfm8mU5LtIRzVIJsrKSfM_wu9U0XygCQ0GycKMwjJEG7nAVkgGIwFZWHBYN=
+ogx46IqrWL5Bm_zEXQ4DQn6Gmt4WAXmf53u4O-5GWku7ckCTqaVa8uIYrCtHG5tKzK8ovJBYC-S=
+gzViqh9gbq_-rQuy5dVKXlqWHVsIfh9VOpw5ZYg_f-m_hEZeO_9bvLqvNBE4QTQppuro6Nd7bh1=
+h7woJwb6PJA/4w7/4YLIbElXRxGJlCdDoNO4mw/h54/h001.Tlc6QmgiIdJx7VkeQMv_ldBztO4=
+ueZ3IcUL5hzwiEJc" target=3D"_blank" style=3D"background-color: #FFE500; bor=
+der-radius: 40px; color: #052962; display: inline-block; font-family: 'Guar=
+dian Text Sans Regular', Arial, sans-serif; font-size: 18px; line-height: 2=
+4px; text-align: center; text-decoration: none; min-width: auto; -webkit-te=
+xt-size-adjust: none; white-space: nowrap; mso-hide: all; padding: 6px 15px=
+;"><strong>Make&nbsp;a&nbsp;one-time&nbsp;gift</strong></a>
+																							</div>
+																							<!-- END Button -->
+																						</td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																	</table>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<td class=3D"img pb-20" style=3D"font-size: 0pt; line-height: =
+0pt; padding-bottom: 10px;" align=3D"left">&nbsp;</td>
+												</tr>
+											</table></td></tr>
+										=09
+<img src=3D"https://email.mvt.theguardian.com/1.gif?identity_id=3D13579145&=
+amp;variant=3DEditorial_CNUSEOYReedTopUp26&amp;send_id=3D6b0ea8b9dab255bd31=
+3e2922c3ae6ea7&amp;position=3Dfooter&amp;" alt=3D"" width=3D"1" height=3D"1=
+" border=3D"0" style=3D"display: block !important; height: 1px !important; =
+width: 1px !important; margin: 0; padding: 0; border-width: 0;">
+  </tbody>
+</table>
+<!-- END Support Free Independent Journalism -->
+</div></td></tr></tbody></table>
+<!--[if mso | IE]></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:newsletters@thegu=
+ardian.com" style=3D"text-decoration: underline; color: #0077B6;">newslette=
+rs@theguardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBlRXChRrlHyDctO_P2Zbh9C=
+UrJ4ejws5jtl6Sw7QcRrj1qgd8JcJXoQI4gP6QJY0SgmqXfHpMPf9dsf--WmhXFbYvYaisat6yi=
+m8bz7oUsKOwxhnpXX2Fj6Xxo6SeN36seZloY3y9TpohhODtLldT-xMLBM9HzuoV9n8N2HSz5-g/=
+4w7/4YLIbElXRxGJlCdDoNO4mw/h55/h001.23WHSkfvjrU7pkkFTjs0iZWGMVwSfVl09V8gQVR=
+I8YI" target=3D"_blank" style=3D"color: #0077B6;"><img alt=3D"https://www.t=
+heguardian.com/uk" src=3D"https://cdn.braze.eu/appboy/communication/assets/=
+image_assets/images/614211d0ff8fcb5f969e0ccd/original.png?1631719888" style=
+=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;wi=
+dth:100%;font-size:13px;" width=3D"169" height=3D"auto"></a></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRnvVgImmc_SMdu_eb1FnnCc3g=
+Hvm336z53knQjLFF7thd-OX5CfDWzpylDCvWpstHRBzhwUxLZCwYFvnBTLAIlE1NNIajXVotNJy=
+ffl_wdcqGp1hTh9jVsyUtrx4GJPpH_yU0FFDR_6PfuB5vN04Os-kGqdBHyZ09EaYr_h5tro8/4w=
+7/4YLIbElXRxGJlCdDoNO4mw/h56/h001.y5kwktqTbteOsVcwURl0QgmiK6YLvpZU7GVORtE6F=
+Ck" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decor=
+ation: none; color: #0077B6;">Manage your emails</a> | <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdD=
+evU7uuHt6K_5zaO_ntyE7Unu01Eppyv5G3U6IivQCPQTveUdjQ2LiEuF4HjpFdhSR-amVQ6rCmd=
+TEBqhDR22jc0iVh8zTfpCOlQomg-xYpBjNb53DfX0l7BnMRQa1JW4gXwtWVw7rOHPxzRY0EdmV4=
+h2qclzlIk/4w7/4YLIbElXRxGJlCdDoNO4mw/h57/h001.BpilQkFCMNX5X7Aup9ZWc9PcltPKL=
+NfCp4sxH0EA9iQ" style=3D"font-family: Guardian Text Sans, Arial, sans-serif=
+; text-decoration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ TechScape. Guardian News &amp; Media Limited - a member of Guardian Media =
+Group PLC. Registered Office: Kings Place, 90 York Way, London, N1 9GU. Reg=
+istered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</div>  </body></html>
+
+--f23c2bd775625fb7de06be49c41ca44c907ef52773a0a43d74acaea09bf7--

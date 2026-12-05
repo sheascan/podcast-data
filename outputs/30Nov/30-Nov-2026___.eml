@@ -1,0 +1,899 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:48a:b0:322:ebb3:6db6 with SMTP id b10csp11696523lto;
+        Sun, 29 Nov 2026 09:06:01 -0800 (PST)
+X-Received: by 2002:a05:6870:659e:b0:4a7:233d:6b8f with SMTP id 586e51a60fabf-4bc84244c22mr27956774fac.36.1795971961505;
+        Sun, 29 Nov 2026 09:06:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795971961; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kijzQ6dDu/oF5hZHlSiEAbT3QTv+2XjnU4UYQ5iQc7IzI8IsDrV0AZOgRVNs8LU6ev
+         cK86uKqN/h/5v05swJh976oIwVFaPp7KWa0FkG1rQZhzHs1mwAof3A7iSlTKbc03GqCA
+         F/gSchP2KegV+jsQKl5xnW/up/n5N6g6Tr05qp2cgcaoxGDA4G3pZHGu8vJ0HOA/7aRM
+         c7Hr3RJGN67iN236sPCGPvSFxVzr8qGneriuCyXmMeL10HSbY2Rr1nonhQ6ka2Mjoe2+
+         dlAO+qdCqvMEGF3zT6KqHSD4FLWxI2lIma1mtROOb9v/3SAYDJNPmz3BdcZj+JCncIw/
+         cYZw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:sid:list-unsubscribe-post:list-unsubscribe:feedback-id:reply-to
+         :subject:message-id:mime-version:from:date:dkim-signature
+         :dkim-signature;
+        bh=NHe+KwOymDN8E3MycI/hbGmIukAe6fG0ARTvRHggs4s=;
+        fh=jrx+lUhO3s8RUxG4dyw+/qFPQymPln0RKxjtVH+hfbQ=;
+        b=d7FONcHipnE5f3ZgvLUL31BG2tvYitPCwNt/WdGawm5SuMYC5Lp8B8KzN1rmeaM3Lu
+         ujvQRVJmnsB3MOjyCQwh9dWU0++BcLyGfVSGjQj1XsG+42tacg4VZt83xvKKgBjBQcZW
+         qA8QhAaZ+MN+an4zMi952fhlKxcTZ0o1uKRr741wwC/JG6H7TZjNkHBpRwWQWJpG+z1Q
+         DAgTFmQBkWV2jXvfZn0vTbOS/S/AqL1tLkqsC+zlcRJVTi9UG4nWffkuDfALzbVrp0n7
+         Kp0JQ2Ak9U9NR/996SL86jlQj0UA6neq3diO0n/pwaG6h1NFHjKvrhln+CxxQYHwY/2r
+         0SuA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=OSl+Wt57;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=dlhzoCsm;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+Return-Path: <bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com>
+Received: from o173.ptr3349.dupple.com (o173.ptr3349.dupple.com. [159.183.14.9])
+        by mx.google.com with ESMTPS id 586e51a60fabf-4bc6313f7ccsi45354936fac.324.2026.11.29.09.06.01
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 29 Nov 2026 09:06:01 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) client-ip=159.183.14.9;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=OSl+Wt57;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=dlhzoCsm;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dupple.com;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=c12; t=1795971949;
+	bh=NHe+KwOymDN8E3MycI/hbGmIukAe6fG0ARTvRHggs4s=;
+	b=OSl+Wt57CxYhyUqJZbB/v1v09z3rZbmkrw7nm3MFzlGphfBFRuiiq2AJhHvQAYD6xtZV
+	kzhgYBqeOSpNLZVQ/idreL9NyYL1CHtNiyYbKpvrVWLpY9IpybFBzUiMAAuGA2fsLuq7HG
+	ecqEEIkuF923ByuTY0AxTxtgcLQOd28jw7N5urYFv6eft5FWKs44O0UTKv1tFOxqzsTEs0
+	Vl5EG6kMivio1nfNBgpQLZ1dCzrt/AebZZLdcz+0ZWru55qyv5Zklc9RpV5h8CbfKl71ft
+	zMmW1Ud0thxYlt7Z6+m/KQRZ65yRTMc15L3Sq8PIgrXKxgrOEIQ1YKBq37LNIX4g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=smtpapi; t=1795971949;
+	bh=NHe+KwOymDN8E3MycI/hbGmIukAe6fG0ARTvRHggs4s=;
+	b=dlhzoCsm2almQUCR0/lXpz/oMWIk/rW756Q8RX/bzylQ98qnArdpM4dIg5y5nHCMFG5T
+	a19lwWa4Rape9yQmIVL3gwny5dMzSUMchMmO0rLxMkr2YH6V0HVw0qEoUZJerIBBwE2jG9
+	MQ2T0rvziKguQU4kUF4kr66d74vvn8RNs=
+Received: by recvd-7fd4c8c657-24wxb with SMTP id recvd-7fd4c8c657-24wxb-1-6B0C5B68-52
+	2026-11-29 17:05:44.495175324 +0000 UTC m=+1615998.847636684
+Received: from MzM2NjM1OTA (unknown)
+	by geopod-ismtpd-26 (SG) with HTTP
+	id vVMoWs6tQtahiBf977f2kw
+	Sun, 29 Nov 2026 17:05:44.455 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=e6748089a0125696b54dfdab74fb8e5b57adce2c546c139ddc5e543ec21d
+Date: Sun, 29 Nov 2026 17:05:49 +0000 (UTC)
+From: Techpresso <techpresso@dupple.com>
+Mime-Version: 1.0
+Message-ID: <vVMoWs6tQtahiBf977f2kw@geopod-ismtpd-26>
+Subject: =?UTF-8?B?4piV77iP?= Your spreadsheet is running your company
+Reply-To: Techpresso <techpresso@dupple.com>
+Feedback-ID: 
+ =?us-ascii?Q?b5f96aae-a7ed-47e8-9c51-a61836d5ee29=3Anewsletter=3Ab6a4c1fc-1841-?=
+ =?us-ascii?Q?4a3f-940b-517d28802c88=3A4e135834b6572b1?=
+List-Unsubscribe:
+ <mailto:b6a4c1fc-1841-4a3f-940b-517d28802c88+7f1e699b-f828-4e39-b237-1956acec541c+b5f96aae-a7ed-47e8-9c51-a61836d5ee29@unsub.beehiiv.com>,
+ <https://archive.techpresso.co/unsubscribe/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWJzY3JpYmVyX2lkIjoiN2YxZTY5OWItZjgyOC00ZTM5LWIyMzctMTk1NmFjZWM1NDFjIiwicG9zdF9pZCI6ImI1Zjk2YWFlLWE3ZWQtNDdlOC05YzUxLWE2MTgzNmQ1ZWUyOSIsImxhc3RfcmVzb3VyY2VfZ3VpZCI6IlBvc3Q6YjVmOTZhYWUtYTdlZC00N2U4LTljNTEtYTYxODM2ZDVlZTI5In0.iRHuavDJDGgFaP693JBNdM4ysMA8Mehs4tBeWNesyOw>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+sId: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-beehiiv-ids: 
+ =?us-ascii?Q?{=22account=5Fname=22=3A=22https=3A=2F=2Farchive=2Etechpresso=2Eco=2F=22=2C=22campaign=5Fid=22?=
+ =?us-ascii?Q?=3A=22b5f96aae-a7ed-47e8-9c51-a61836d5ee29=22?=
+ =?us-ascii?Q?=2C=22category=22=3A=22newsletter=22=2C=22email=5Fgenerat?=
+ =?us-ascii?Q?ed=5Fat=22=3A1795971944=2C=22user=5Fid=22=3A=22b6a4c1fc-1?=
+ =?us-ascii?Q?841-4a3f-940b-517d28802c88=22}?=
+x-beehiiv-type: newsletter
+x-list-id: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-list-owner: <mailto:techpresso@dupple.com>
+x-newsletter: 
+ https://archive.techpresso.co/p/your-spreadsheet-is-running-your-company-2
+x-newsletter-id: https://archive.techpresso.co/
+x-newsletter-signup: https://archive.techpresso.co/subscribe
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ENpDAl9abzC4gkP=2Fwdc9sdMX7F7Sf0gsOJFAPB+ShOHY2Na645FkSqc7s0?=
+ =?us-ascii?Q?6vmMrllPpdt1pwhF+JYpDE6qNivlGMQhQYWKaxy?=
+ =?us-ascii?Q?ysyY1xAH=2FUZHA3TBi3aWIdOKihrM16q4DYwMEnD?=
+ =?us-ascii?Q?NcQkgj2KnweQ0wECK32UxI3OrBFudEfLiraD3he?=
+ =?us-ascii?Q?hDABBpNq5tc0L2i1NiI+wTiu1S8mTadQ9fNc3Zq?=
+ =?us-ascii?Q?Pkry=2FZalojglYM0Z0LuHBBNMyuS9=2FrgRaz6KUf+?=
+ =?us-ascii?Q?qU3T?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprD1ZcmFObA4po1bG?=
+ =?us-ascii?Q?aUE6gycFEDRSMl8IKGiEeWnjXxoKIxR0adwO8+n?=
+ =?us-ascii?Q?96JKysxjaaTDh9MC8GVxb7NFahsSNrM4SIGQ2b5?=
+ =?us-ascii?Q?qj78EYXut0qVbv8yCOHmSIqj7QssLxzaI3bkqAF?=
+ =?us-ascii?Q?aAb=2F38vqIBuXx2gAaHgIKAn=2F5jcyctuYmTsqWi=2F?=
+ =?us-ascii?Q?CLu9TPF8hvf3oJ8K9wLJf=2Fubcl=2F3vmzq2TAxhyN?=
+ =?us-ascii?Q?XY3mCZgs2IJEy4Dw8IBLXiB7T=2FwFEYDd5qymgoa?=
+ =?us-ascii?Q?bcma0SlKGhKaDG5f08bezbyfSmpbSIONBLNtwGv?=
+ =?us-ascii?Q?XBGrMkI3Pv3YpdNgGUl85H6Frv6cxKmK7bKZw59?=
+ =?us-ascii?Q?rcp1ykfPHr5h7ChpCf83UFBtyIM8MbwmQkLah7c?=
+ =?us-ascii?Q?iK6T5V7K0L4PFA4tYQymh7sDYWVcXTvcvHzGQW=2F?=
+ =?us-ascii?Q?fPGgrZ1Md4p1z3XIayUSnNhIXrGV91XZqwIAXyA?=
+ =?us-ascii?Q?rRZBA=3D?=
+To: "mike.mcconigley@gmail.com" <mike.mcconigley@gmail.com>
+X-Entity-ID: u001.pDaU04KXtP4jR7IszE/fPA==
+
+--e6748089a0125696b54dfdab74fb8e5b57adce2c546c139ddc5e543ec21d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/ceb9e7fb-840e-4=
+0fe-be88-336e6045da9f/image.png?t=3D1761918072)
+Caption:=20
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/1c3a6f8b-15df-4=
+484-9706-a81b4fd93515/Frame_1597885549__2_.png?t=3D1790959379)
+Follow image link: (https://www.quickbase.com/pave?utm_source=3DTechPresso&=
+utm_medium=3DEmail&utm_campaign=3DNL_08-26_PAVE_TechPresso-Newsletter-Pave-=
+Feature)
+Caption:=20
+
+----------
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/a2a021e1-0ef0-4=
+e5a-8a0b-afafadfe6cd1/Pave_High_Level__1_.png?t=3D1791128600)
+Follow image link: (https://www.quickbase.com/pave?utm_source=3DTechPresso&=
+utm_medium=3DEmail&utm_campaign=3DNL_08-26_PAVE_TechPresso-Newsletter-Pave-=
+Feature)
+Caption:=20
+
+
+
+
+
+Hi there,
+
+  =20
+
+=3D=3DToday's edition is sponsored by =3D=3D=3D=3D[Pave by Quickbase](https=
+://www.quickbase.com/pave?utm_source=3DTechPresso&utm_medium=3DEmail&utm_ca=
+mpaign=3DNL_08-26_PAVE_TechPresso-Newsletter-Pave-Feature)=3D=3D=3D=3D, and=
+ it tackles a problem you've probably lived with: the critical process that=
+ runs on a spreadsheet nobody wants to touch.=3D=3D
+
+=20
+
+You know the setup. A spreadsheet three people edit. A text thread nobody c=
+an search. An inbox where approvals disappear. It holds together because so=
+meone holds it together.
+
+   =20
+
+**Meet **[**Pave**](https://www.quickbase.com/pave?utm_source=3DTechPresso&=
+utm_medium=3DEmail&utm_campaign=3DNL_08-26_PAVE_TechPresso-Newsletter-Pave-=
+Feature)**, Quickbase's AI app builder.** Describe the work in plain Englis=
+h, and Pave builds a real app: the data, the roles, the workflows and the h=
+osting. No developer, no ticket, no waiting.
+
+  =20
+
+=E2=96=B6 [Watch Pave in 30 seconds](https://www.youtube.com/watch?v=3Do9cH=
+t6HdDoQ)
+
+   =20
+
+Here's a real prompt from Pave's demo: _"Build a project intake tracker for=
+ new requests, pending review and unassigned work."_ Pave came back with an=
+ intake app, a dashboard and an approval workflow, and started building.
+
+   =20
+
+Why it's worth a look:
+
+   =20
+
+=E2=9C=85 **Approvals that don't vanish.** Describe a two-step sign-off onc=
+e, and nothing sits approved without an owner.
+
+=20
+
+=F0=9F=94=8C **Connected from day one.** Pave plugs into Salesforce, NetSui=
+te, Slack, Workday and 350+ native connectors, so data moves on its own ins=
+tead of getting copy-pasted between tabs.
+
+=20
+
+=F0=9F=94=92 **IT can say yes.** Permissions ship with every app, and your =
+data never trains the AI.
+
+   =20
+
+Pave runs on the Quickbase platform: 5,000+ companies, 25+ years in operati=
+ons. And one managing director of quality systems says they built three app=
+s in about 10 hours, between meetings.
+
+   =20
+
+[**=E2=86=92 Start building free**](https://www.quickbase.com/pave?utm_sour=
+ce=3DTechPresso&utm_medium=3DEmail&utm_campaign=3DNL_08-26_PAVE_TechPresso-=
+Newsletter-Pave-Feature)
+
+** **
+
+Free to start. No credit card required.
+
+   =20
+
+Know someone whose team runs on a spreadsheet? Forward this to them.
+
+   =20
+
+Louis & the =3D=3D=E2=98=95=EF=B8=8F =3D=3D**Techpresso** team
+
+
+----------=20
+
+
+=E2=80=94=E2=80=94=E2=80=94
+
+You are reading a plain text version of this post. For the best experience,=
+ copy and paste this link in your browser to view the post online:
+https://archive.techpresso.co/p/your-spreadsheet-is-running-your-company-2
+
+--e6748089a0125696b54dfdab74fb8e5b57adce2c546c139ddc5e543ec21d
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html><html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xml=
+ns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com=
+:office:office" style=3D"font-size:16px;"><head></head><head><meta charset=
+=3D"utf-8"/><!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=
+=3D"IE=3Dedge"/><!--<![endif]--><meta name=3D"viewport" content=3D"width=3D=
+device-width,initial-scale=3D1"/><meta name=3D"x-apple-disable-message-refo=
+rmatting"/><meta name=3D"format-detection" content=3D"telephone=3Dno,addres=
+s=3Dno,email=3Dno,date=3Dno,url=3Dno"/><meta name=3D"color-scheme" content=
+=3D"light"/><meta name=3D"supported-color-schemes" content=3D"light"/><titl=
+e>=E2=98=95=EF=B8=8F Your spreadsheet is running your company</title><!--[i=
+f mso]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:P=
+ixelsPerInch></o:OfficeDocumentSettings></xml><![endif]--><style>
+  :root { color-scheme: light; supported-color-schemes: light; }
+  body { margin: 0; padding: 0; min-width: 100%!important; -ms-text-size-ad=
+just: 100% !important; -webkit-transform: scale(1) !important; -webkit-text=
+-size-adjust: 100% !important; -webkit-font-smoothing: antialiased !importa=
+nt; }
+  .body { word-wrap: normal; word-spacing:normal; }
+  table.mso { width: 100%; border-collapse: collapse; padding: 0; table-lay=
+out: fixed; }
+  img { border: 0; outline: none; }
+  table {  mso-table-lspace: 0px; mso-table-rspace: 0px; }
+  td, a, span {  mso-line-height-rule: exactly; }
+  #root [x-apple-data-detectors=3Dtrue],
+  a[x-apple-data-detectors=3Dtrue],
+  #MessageViewBody a { color: inherit !important; text-decoration: inherit =
+!important; font-size: inherit !important; font-family: inherit !important;=
+ font-weight: inherit !important; line-height: inherit !important; }
+  span.MsoHyperlink { color: inherit !important; mso-style-priority: 99 !im=
+portant; }
+  span.MsoHyperlinkFollowed { color: inherit !important; mso-style-priority=
+: 99 !important; }
+  .a { background-color:#f4f7fa; }
+  .b { background-color:#ffffff; }
+  .c  { background-color:#ffffff; }
+ =20
+ =20
+ =20
+ =20
+ =20
+ =20
+  h1, h1 a, h2, h2 a, h3, h3 a, h4, h4 a, h5, h5 a, h6, h6 a, ul, li, ol, p=
+, p a { margin: 0;padding: 0; }
+ =20
+ =20
+ =20
+ =20
+ =20
+ =20
+  p { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,sans-seri=
+f;font-weight:400;color:#000000;font-size:16px;line-height:1.5;padding-bott=
+om:0px;padding-top:0px;mso-margin-top-alt:0px;mso-margin-bottom-alt:0px; }
+  p a, .e a, ul a, li a, .h a, .h2 a, .h3 a { word-break:break-word;color:#=
+3A2CFD !important;text-decoration:underline;text-decoration-color:#3A2CFD; =
+}
+ =20
+ =20
+  p span[style*=3D"font-size"] { line-height: 1.6; }
+  .f p { font-size:12px;line-height:15px;color:#000000;padding:0;mso-margin=
+-top-alt:0px;mso-margin-bottom-alt:0px; }
+  .f p a { color:#000000 !important; }
+  .f p a, .i p a, .i2 p a, .i3 p a, .h p a, .h2 p a, .h3 p a { text-decorat=
+ion:underline; }
+ =20
+ =20
+ =20
+  .w p { font-size:12px;line-height:15px;font-weight:400;color:#979797; }
+  .w p a { text-decoration: underline !important;color:#979797 !important; =
+}
+ =20
+ =20
+ =20
+ =20
+  li.listItem p { word-break:break-word; }
+  .copyright a {color: inherit !important; text-decoration: none !important=
+; font-size: inherit !important; font-family: inherit !important; font-weig=
+ht: inherit !important; line-height: inherit !important;}
+ =20
+  @media only screen and (max-width:667px) {
+    .aa, .w100pc { width: 100% !important; }
+    .bb, .bb td { max-width: 100% !important; }
+    .bb img { max-width: 100% !important; height: auto !important; }
+    .dd { overflow-wrap: break-word !important; }
+   =20
+   =20
+    .mob-stack {width:100% !important;display:block !important;}
+    .mob-w-full {width:100% !important;}
+   =20
+   =20
+   =20
+   =20
+    .bodyWrapper { padding:5px 4px 5px 4px !important; }
+   =20
+  }
+  @media screen and (max-width: 480px) {
+    u + .a .gg { width: 100% !important; width: 100vw !important; }
+  }
+    #header td {
+padding: 0 !important;
+}
+
+.bodyWrapper .f {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+        html,
+        body,
+        .document {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+           =20
+            text-rendering: optimizeLegibility;
+        }
+
+        li {
+            margin-top: 7.5px;
+            margin-bottom: 5px;
+        }
+
+        ul,
+        ol {
+            margin-left: 5px;
+            padding-left: 0;
+
+        }
+
+        img {
+            border: 0;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        table,
+        td {
+           =20
+           =20
+        }
+
+        body,
+        table,
+        td,
+        a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        p {
+            margin: 0;
+        }
+
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* ANDROID CENTER FIX */
+        div[style*=3D"margin: 16px 0;"] {
+            margin: 0 !important;
+        }
+
+        /* MEDIA QUERIES */
+
+        @media only screen and (max-width: 640px) {
+            #pad-mobile {
+                display: block !important;
+            }
+
+            #pad-desktop {
+                display: none !important;
+            }
+        }
+
+        @media all and (max-width:639px) {
+            .wrapper {
+                width: 100% !important;
+                border: none !important;
+            }
+
+            .container {
+                width: 100% !important;
+                min-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .row {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            .col-mobile {
+                width: 20px !important;
+            }
+
+            .col {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .mobile-center {
+                text-align: center !important;
+                float: none !important;
+            }
+
+            .mobile-mx-auto {
+                margin: 0 auto !important;
+                float: none !important;
+            }
+
+            .mobile-left {
+                text-align: center !important;
+                float: left !important;
+            }
+
+            .img {
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .ml-btn {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            *[class=3D"mobileOff"] {
+                width: 0px !important;
+                display: none !important;
+            }
+
+            *[class*=3D"mobileOn"] {
+                display: block !important;
+                max-height: none !important;
+            }
+
+            .mlContentTable {
+                width: 100% !important;
+                min-width: 10% !important;
+                margin: 0 !important;
+                float: none !important;
+            }
+
+            .mlContentButton a {
+                display: block !important;
+                width: auto !important;
+            }
+
+            .mlContentOuter {
+                padding-bottom: 0px !important;
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                padding-top: 0px !important;
+            }
+
+            .mlContentSurvey {
+                float: none !important;
+                margin-bottom: 10px !important;
+                width: 100% !important;
+            }
+
+            .multiple-choice-item-table {
+                width: 100% !important;
+                margin-bottom: 20px !important;
+                min-width: 10% !important;
+                float: none !important;
+            }
+        }
+       =20
+
+        @media screen {
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+        }
+</style><!--[if mso]><style type=3D"text/css">
+    h1, h2, h3, h4, h5, h6 {font-family: Arial, sans-serif !important;}
+    body, table, td, p, a, span {font-family: Arial, sans-serif !important;=
+}
+    sup { font-size: 100% !important;vertical-align: .5em !important;mso-te=
+xt-raise: -1.5% !important;line-height: 0 !important; }
+    ul { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ul li { margin-left: 0px !important; mso-special-format: decimal; }
+    ol { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ol li { margin-left: 0px !important; mso-special-format: decimal; }
+    li.listItem { margin-left:15px !important; margin-top:0px !important; }
+    li.listItem p { mso-line-height-alt:150.0%; }
+    .paddingDesktop { padding: 10px 0 !important; }
+    .edm_outlooklist { margin-left: -20px !important; }
+    .embedImage { display:none !important; }
+</style><![endif]--><!-- __merge_tags_in_links__ --><style>
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3ic=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmT=
+CUG35AvE.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDrOSA=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmQ=
+lV235AvE.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyeAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dpRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTch9tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcB9xRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcPtxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuBWYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTccNxRhJWF.woff2') format('woff2')}
+</style></head><body class=3D"a" style=3D"margin:0px auto;padding:0px;word-=
+wrap:normal;word-spacing:normal;background-color:#f4f7fa;"><div role=3D"art=
+icle" aria-roledescription=3D"email" aria-label=3D"email_name" lang=3D"en" =
+style=3D"font-size:1rem"><div style=3D"display:none;max-height:0px;overflow=
+:hidden;"> Describe the app you need in plain English. Pave builds it, conn=
+ected and live. Free to start. &#160;&#8204;&#160;&#8204;&#160;&#8204;&#160=
+;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#=
+160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204=
+;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8=
+204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;=
+&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#1=
+60;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;=
+&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#82=
+04;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&=
+#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#16=
+0;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&=
+#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#820=
+4;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#=
+8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160=
+;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#=
+160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204=
+;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8=
+204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204; </div><table role=
+=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" align=3D"center" ce=
+llpadding=3D"0" class=3D"gg"><tr><td align=3D"center" valign=3D"top"><table=
+ role=3D"none" width=3D"670" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D"aa" style=3D"width:670px;table-layout:fixed;"><tr><td class=3D"=
+bodyWrapper" align=3D"center" valign=3D"top" style=3D"padding:5px 5px 5px 5=
+px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center"><tr><td align=3D"center" valign=3D"top" sty=
+le=3D"border-width:1px 1px 0px 1px;border-style: solid; border-color: #e2e2=
+e2;border-radius:10px 10px 0px 0px;background-color:#ffffff;" class=3D"c"><=
+table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" align=3D"center"><tr id=3D"header"><td style=3D"padding:0px 5px 0p=
+x 5px;"><div style=3D"padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspa=
+cing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td class=3D"f" align=3D"=
+right" valign=3D"top"><p> &nbsp; <a data-read-online-tooltip=3D"true" href=
+=3D"https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn=
+4SqdyL9PaE41i64fgf6f5A6871bL2n4CMTZ34Xy18u4n34AgtaNzETaMcyvAb9uqS2qz_v5uUl_=
+-VrAbNTOeC5Z-n4ViUST-Zt-fhmPF9trJvAIAIDS1AUisz_YxEqsegAqvYuS21XJSaEHFAD03IV=
+ks2VbqAlH/4w5/_d-7qX8VSsShwytK61vCEg/h0/h001.oGxwaLW5dTKRWVBQuRF2h07ZVx43T5=
+KtvkEvPFgeReM">Read online</a></p></td></tr><tr><td style=3D"line-height:0;=
+"><div data-open-tracking=3D"true"> <img src=3D"https://elink640.dupple.com=
+/ss/o/u001.kx4FDdYgvRFCigX2_M8XKA/4w5/_d-7qX8VSsShwytK61vCEg/ho.gif" alt=3D=
+"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;wid=
+th:1px !important;border-width:0 !important;margin-top:0 !important;margin-=
+bottom:0 !important;margin-right:0 !important;margin-left:0 !important;padd=
+ing-top:0 !important;padding-bottom:0 !important;padding-right:0 !important=
+;padding-left:0 !important;"/> </div></td></tr></table></div></td></tr><tr =
+id=3D"content-blocks"><td class=3D"email-card-body" align=3D"center" valign=
+=3D"top" style=3D"padding-bottom:0px;"><table role=3D"none" width=3D"100%" =
+border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td c=
+lass=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-br=
+eak:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td>=
+</tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-alig=
+n:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =
+=C2=A0 </p></td></tr><tr><td align=3D"center" valign=3D"top" style=3D"paddi=
+ng-bottom:0px;padding-left:5px;padding-right:5px;padding-top:0px; " class=
+=3D"dd"><table role=3D"none" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D"bb" style=3D"margin:0 auto 0 auto;"><tr><td align=3D"center" va=
+lign=3D"top" class=3D"bb" style=3D"width:260px;"><img src=3D"https://media.=
+beehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,onerror=3Dredirect=
+,quality=3D80,width=3D1920,height=3D3840/uploads/asset/file/ceb9e7fb-840e-4=
+0fe-be88-336e6045da9f/image.png?t=3D1761918072" alt=3D"" height=3D"auto" wi=
+dth=3D"260" style=3D"display:block;width:100%;" border=3D"0"/></td></tr></t=
+able></td></tr><tr><td align=3D"center" valign=3D"top" style=3D"padding-bot=
+tom:0px;padding-left:5px;padding-right:5px;padding-top:0px; " class=3D"dd">=
+<table role=3D"none" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=
+=3D"bb" style=3D"margin:0 auto 0 auto;"><tr><td align=3D"center" valign=3D"=
+top" class=3D"bb" style=3D"width:260px;"><a href=3D"https://elink640.dupple=
+.com/ss/c/u001.QT9-cN0mZn-HYCKnMP3yhT_5VFZXpVE9dop_hjSUkNQs-72KXQNVi_U1ypEK=
+oo4rjt8TGrjU9gHCFuNzuMDHU-FP75RIG7l68q4IQMjKJzPykZespgSSVxdm1KjemWy-5sQCzxV=
+SBjMPsMN4NBbZ7nY2BBDeKqmnXuDPNso-GqmkT5nM95RnXiccDp1qVmn2TLN6u87RQk6_wzCClS=
+Y1VUVEl-6n5vzvgUsAcVSywwSY3Bt8mZS4XqdZGlDboOlU/4w5/_d-7qX8VSsShwytK61vCEg/h=
+1/h001.ZFXjaXeqXQ-mBygalGm1LfUvPwM2GEOi8yX3uFDHMQc" rel=3D"noopener norefer=
+rer nofollow" style=3D"text-decoration:none;" target=3D"_blank"><img src=3D=
+"https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,one=
+rror=3Dredirect,quality=3D80,width=3D1920,height=3D3840/uploads/asset/file/=
+1c3a6f8b-15df-4484-9706-a81b4fd93515/Frame_1597885549__2_.png?t=3D179095937=
+9" alt=3D"" height=3D"auto" width=3D"260" style=3D"display:block;width:100%=
+;" border=3D"0"/></a></td></tr></table></td></tr><tr><td><table role=3D"non=
+e" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D=
+""><tr><td bgcolor=3D"transparent" style=3D"background-color:transparent;pa=
+dding:50.0px 0px 15.0px 0px;box-sizing:border-box;"><table role=3D"none" wi=
+dth=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"tabl=
+e-layout:fixed;"><tr><td width=3D"40" style=3D"line-height:1px;font-size:1p=
+x;width:40px;"> &nbsp; </td><td><table role=3D"none" width=3D"100%" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=3D"table-layout:fixed;"><t=
+r><td align=3D"center" valign=3D"top" style=3D"padding-bottom:0px;padding-l=
+eft:5px;padding-right:5px;padding-top:0px; " class=3D"dd"><table role=3D"no=
+ne" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"=
+margin:0 auto 0 auto;"><tr><td align=3D"center" valign=3D"top" class=3D"bb"=
+ style=3D"width:570px;"><a href=3D"https://elink640.dupple.com/ss/c/u001.QT=
+9-cN0mZn-HYCKnMP3yhT_5VFZXpVE9dop_hjSUkNQs-72KXQNVi_U1ypEKoo4rjt8TGrjU9gHCF=
+uNzuMDHU-FP75RIG7l68q4IQMjKJzPykZespgSSVxdm1KjemWy-5sQCzxVSBjMPsMN4NBbZ7nY2=
+BBDeKqmnXuDPNso-GqmkT5nM95RnXiccDp1qVmn2ESuKullfUaoYCQOFzYRTn7YtKr4T9ZSst7M=
+yDmDS8pxK6EW1XglB6p_rDD3WjxXk/4w5/_d-7qX8VSsShwytK61vCEg/h2/h001.FU66_b4dPn=
+YT8sPoLh_I9V7rBlhUJEO-Ne_joYAB6eg" rel=3D"noopener noreferrer nofollow" sty=
+le=3D"text-decoration:none;" target=3D"_blank"><img src=3D"https://media.be=
+ehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,q=
+uality=3D80,width=3D1920,height=3D3840/uploads/asset/file/a2a021e1-0ef0-4e5=
+a-8a0b-afafadfe6cd1/Pave_High_Level__1_.png?t=3D1791128600" alt=3D"" height=
+=3D"auto" width=3D"570" style=3D"display:block;width:100%;" border=3D"0"/><=
+/a></td></tr></table></td></tr><tr><td class=3D"dd" align=3D"left" style=3D=
+"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-li=
+ne-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd" align=3D"left" st=
+yle=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"=
+mso-line-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd" align=3D"le=
+ft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p sty=
+le=3D"mso-line-height-alt:150.0%;"> Hi there, </p></td></tr><tr><td class=
+=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:=
+break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr=
+><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:le=
+ft;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"><span s=
+tyle=3D"background-color:#ffffff;border-radius:0.25em;padding:0.125em 0;col=
+or:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;">=
+Today&#39;s edition is sponsored by=C2=A0</span><span style=3D"background-c=
+olor:#ffffff;border-radius:0.25em;padding:0.125em 0;color:inherit;box-decor=
+ation-break:clone;-webkit-box-decoration-break:clone;"><a href=3D"https://e=
+link640.dupple.com/ss/c/u001.QT9-cN0mZn-HYCKnMP3yhT_5VFZXpVE9dop_hjSUkNQs-7=
+2KXQNVi_U1ypEKoo4rjt8TGrjU9gHCFuNzuMDHU-FP75RIG7l68q4IQMjKJzPykZespgSSVxdm1=
+KjemWy-5sQCzxVSBjMPsMN4NBbZ7nY2BBDeKqmnXuDPNso-GqmkT5nM95RnXiccDp1qVmn2_qdT=
+4Di76-biN8X3wygxmUQl6DK7XKI7ZGJKCPfP_fcjWBZ3S0oCpW1fFpaFkrC8/4w5/_d-7qX8VSs=
+ShwytK61vCEg/h3/h001.yA1RXZ6WSskOiSHUyB3NBVOu7AOt0XU8DYni7rigdrE">Pave by Q=
+uickbase</a></span><span style=3D"background-color:#ffffff;border-radius:0.=
+25em;padding:0.125em 0;color:inherit;box-decoration-break:clone;-webkit-box=
+-decoration-break:clone;">, and it tackles a problem you&#39;ve probably li=
+ved with: the critical process that runs on a spreadsheet nobody wants to t=
+ouch.</span></p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padd=
+ing:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-he=
+ight-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left"=
+ style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=
+=3D"mso-line-height-alt:150.0%;"> You know the setup. A spreadsheet three p=
+eople edit. A text thread nobody can search. An inbox where approvals disap=
+pear. It holds together because someone holds it together. </p></td></tr><t=
+r><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;=
+word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </=
+p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;te=
+xt-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0=
+%;"><b>Meet </b><a href=3D"https://elink640.dupple.com/ss/c/u001.QT9-cN0mZn=
+-HYCKnMP3yhT_5VFZXpVE9dop_hjSUkNQs-72KXQNVi_U1ypEKoo4rjt8TGrjU9gHCFuNzuMDHU=
+-FP75RIG7l68q4IQMjKJzPykZespgSSVxdm1KjemWy-5sQCzxVSBjMPsMN4NBbZ7nY2BBDeKqmn=
+XuDPNso-GqmkT5nM95RnXiccDp1qVmn2eQgi72VfpjmktabB3qHJn7KPIuQw996rBQiMBoj0_9T=
+9zKNvelvNWwCEpZ574lcc/4w5/_d-7qX8VSsShwytK61vCEg/h4/h001.ayAa-uUC_3N1Y-buIn=
+TtJ-rhSvQeaOUdN-QHQD4N8-0"><b>Pave</b></a><b>, Quickbase&#39;s AI app build=
+er.</b> Describe the work in plain English, and Pave builds a real app: the=
+ data, the roles, the workflows and the hosting. No developer, no ticket, n=
+o waiting. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"paddi=
+ng:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-hei=
+ght-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" =
+style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=
+=3D"mso-line-height-alt:150.0%;"> =E2=96=B6 <a href=3D"https://elink640.dup=
+ple.com/ss/c/u001.QT9-cN0mZn-HYCKnMP3yhYii-R6lpyV5YDRRUm_o5Pj0urHfegt9PulIA=
+Acy9j2Tk8B1wS9HCmaYTv8H8ylezqR3bVnkJYBxAGmRV1cC-h5nsgB4m3BfJq-Qc8C_yjTMV_e3=
+pS1h4el8V4JxhVIxlg/4w5/_d-7qX8VSsShwytK61vCEg/h5/h001.B4R19UUdDHoiCGRn_EeMb=
+IARabBzOEheUX-5FpWeeN4">Watch Pave in 30 seconds</a></p></td></tr><tr><td c=
+lass=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-br=
+eak:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td>=
+</tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-alig=
+n:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> He=
+re&#39;s a real prompt from Pave&#39;s demo: <i>&quot;Build a project intak=
+e tracker for new requests, pending review and unassigned work.&quot;</i> P=
+ave came back with an intake app, a dashboard and an approval workflow, and=
+ started building. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=
+=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso=
+-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"> Why it&#39;s worth a look: </p></=
+td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-a=
+lign:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;">=
+ =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:=
+0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-height=
+-alt:150.0%;"> =E2=9C=85=C2=A0<b>Approvals that don&#39;t vanish.</b> Descr=
+ibe a two-step sign-off once, and nothing sits approved without an owner. <=
+/p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;t=
+ext-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.=
+0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"pad=
+ding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-h=
+eight-alt:150.0%;"> =F0=9F=94=8C=C2=A0<b>Connected from day one.</b> Pave p=
+lugs into Salesforce, NetSuite, Slack, Workday and 350+ native connectors, =
+so data moves on its own instead of getting copy-pasted between tabs. </p><=
+/td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-=
+align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"=
+> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding=
+:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-heigh=
+t-alt:150.0%;"> =F0=9F=94=92 <b>IT can say yes.</b> Permissions ship with e=
+very app, and your data never trains the AI. </p></td></tr><tr><td class=3D=
+"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:bre=
+ak-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><t=
+r><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;=
+word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Pave runs=
+ on the Quickbase platform: 5,000+ companies, 25+ years in operations. And =
+one managing director of quality systems says they built three apps in abou=
+t 10 hours, between meetings. </p></td></tr><tr><td class=3D"dd" align=3D"l=
+eft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p st=
+yle=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"=
+dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:brea=
+k-word;"><p style=3D"mso-line-height-alt:150.0%;"><a href=3D"https://elink6=
+40.dupple.com/ss/c/u001.QT9-cN0mZn-HYCKnMP3yhT_5VFZXpVE9dop_hjSUkNQs-72KXQN=
+Vi_U1ypEKoo4rjt8TGrjU9gHCFuNzuMDHU-FP75RIG7l68q4IQMjKJzPykZespgSSVxdm1KjemW=
+y-5sQCzxVSBjMPsMN4NBbZ7nY2BBDeKqmnXuDPNso-GqmkT5nM95RnXiccDp1qVmn2sJbJjW3YH=
+PHQQhwy4ES43bPvvpjNrrH4h6pRJYlHj1iemwqNwQUJQWsJLQ1SqUJt/4w5/_d-7qX8VSsShwyt=
+K61vCEg/h6/h001.b-MbJ4hFQja3JXYlW5ztRGFW_2Tri2hEc-Kwe26tWbg"><b>=E2=86=92 S=
+tart building free</b></a></p></td></tr><tr><td class=3D"dd" align=3D"left"=
+ style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=
+=3D"mso-line-height-alt:150.0%;"><b>=C2=A0</b></p></td></tr><tr><td class=
+=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:=
+break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Free to start. No cr=
+edit card required. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=
+=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso=
+-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"> Know someone whose team runs on a=
+ spreadsheet? Forward this to them. </p></td></tr><tr><td class=3D"dd" alig=
+n=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"=
+><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td cla=
+ss=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-brea=
+k:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Louis & the <span =
+style=3D"background-color:#ffffff;border-radius:0.25em;padding:0.125em 0;co=
+lor:inherit;box-decoration-break:clone;-webkit-box-decoration-break:clone;"=
+>=E2=98=95=EF=B8=8F=C2=A0</span><b>Techpresso</b> team </p></td></tr></tabl=
+e></td><td width=3D"40" style=3D"line-height:1px;font-size:1px;width:40px;"=
+> &nbsp; </td></tr></table></td></tr></table></td></tr><tr><td class=3D"dd"=
+ align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-w=
+ord;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr></tabl=
+e></td></tr></table></td></tr><tr><td align=3D"center" valign=3D"top"><tabl=
+e role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center"><tr><td class=3D"b" align=3D"center" valign=3D"top"=
+ bgcolor=3D"#ffffff" style=3D"padding:0px 0px 0px 0px;border-style:solid;bo=
+rder-width: 0px 1px 1px 1px;border-color: #e2e2e2;border-bottom-left-radius=
+:10px;border-bottom-right-radius:10px;"><table role=3D"none" width=3D"100%"=
+ border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td =
+height=3D"10" style=3D"line-height:1px;font-size:1px;height:10px;"> &nbsp; =
+</td></tr><tr><td class=3D"w" align=3D"center" valign=3D"top" style=3D"padd=
+ing:0px 20px 20px 20px;"><table role=3D"none" width=3D"100%" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td align=3D"center=
+" valign=3D"top"><p style=3D"font-family:'Inter',-apple-system,BlinkMacSyst=
+emFont,Roboto,sans-serif;color:#979797!important;"> Update your <a href=3D'=
+https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn4Sqd=
+yL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqWVle_RcT5MS39JuaeizaffO1Volya7OCwumM3=
+gRj631tmgCgQW3bU6E5jQhmPDSinam4OoBcSPNUVLrt4N3dJfACmhg1M51OERNXHLFfNwQoPeMX=
+5uEsBmQa7Fj_PWx_I1bKKC4ykhCJG8af-_FIbJSa5jMXDZUtpYmgeblv-Pan5RflKH8_WXw9cFE=
+U2A7Mp0O2zPPaUGLuRwedu6xCUN1HoCpgJjnPpnvtEzLkOa28TxxehcDotCAkaeBDNmnJoXoFIR=
+zNXkA/4w5/_d-7qX8VSsShwytK61vCEg/h7/h001.Q9gi4NpcxuvmXOgSLUFXO4JbMIQsmqsQA4=
+SS_U6V-lE' style=3D'text-decoration:underline;text-decoration-color:#979797=
+!important;color:#979797!important;'>email preferences</a> or unsubscribe <=
+a class=3D"link" href=3D"https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ=
+_6S42yjMx5WJcaM96W2Xn4SqdyL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqWVle_RcT5MS3=
+9JuaeizaffO1Volya7OCwumM3gRj631tmgCgQW3bUAZP537YAXVnGLWc2jMtTR4pQ-AAhfd8WU5=
+9je21j-mkYjGg3LtjoGlNo0G60SJtqpATQ8m7yDtemENauTrxVYUWKi_trVcSPNeRNNbSwnlPtQ=
+g9oeqybKmcmc_bFDS_68aE9ycOgokBk-Xns3SjvcGL5PMOmA2CVreMRTWukZX7_VS9ZOthcyzBQ=
+sRJvwNl2YSCcc401bUsCYkaq1HxoaAU5XdTm67fY0tDZyKiLgnqBLMH0VydY1zQedWgrT7uGX1N=
+3kZgzggmhy2HuO46hvMYcLUB246iP3s7cED6v-B8/4w5/_d-7qX8VSsShwytK61vCEg/h8/h001=
+.BpH3p4skLFU7Uk4k4zXcpXZ9JQ4MrRLsq551RY8WVco" style=3D"text-decoration:unde=
+rline;text-decoration-color:#979797!important;color:#979797!important;"> he=
+re</a></p><p class=3D"copyright" style=3D"font-family:'Inter',-apple-system=
+,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!important;"> &copy; 202=
+6 =E2=98=95=EF=B8=8F Techpresso </p><p style=3D"font-family:'Inter',-apple-=
+system,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!important;"> 228 =
+Park Ave S, #29976, New York, New York 10003, United States </p></td></tr><=
+tr><td align=3D"left" valign=3D"top" height=3D"2" style=3D"height:2px;line-=
+height:1px;font-size:1px;mso-line-height-rule:exactly;"><a href=3D'https://=
+elink640.dupple.com/ss/c/u001.LhM5HfnofgYVXeEuZRPepcJPItFI2hvN_ne7Y-mcvv_JT=
+EeE4Hwlt4gQhA6Ndt3x6I3GHr-ucHSrPXv7RLzTbOb29fliUcsc8sChMhKRyVM/4w5/_d-7qX8V=
+SsShwytK61vCEg/h9/h001._48W8abgs5VFmKgiFetXk-Nuir8CkhrJAksuVfmAiH0' style=
+=3D"color: #ffffff !important; cursor: default; font-size: 1px; text-decora=
+tion: none;"></a></td></tr><tr><td align=3D"left" valign=3D"top" height=3D"=
+2" style=3D"height:2px;"><a href=3D'https://email.beehiivstatus.com/6ca8ab7=
+5fa4c36e004716160b3912a7697b5345b/hclick' clicktracking=3D"off" style=3D"co=
+lor: #ffffff !important; cursor: default; font-size: 1px; text-decoration: =
+none;"></a></td></tr></table></td></tr></table></td></tr></table></td></tr>=
+</table></td></tr></table></td></tr></table></div></body></html>
+--e6748089a0125696b54dfdab74fb8e5b57adce2c546c139ddc5e543ec21d--

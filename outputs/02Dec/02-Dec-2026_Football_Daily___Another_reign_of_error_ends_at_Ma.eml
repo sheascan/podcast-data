@@ -1,0 +1,2399 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:48a:b0:322:ebb3:6db6 with SMTP id b10csp14842398lto;
+        Tue, 1 Dec 2026 08:14:02 -0800 (PST)
+X-Received: by 2002:a05:6820:3284:b0:71a:e538:9a62 with SMTP id 006d021491bc7-71b39537594mr30956971eaf.37.1796141030775;
+        Tue, 01 Dec 2026 08:03:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796141030; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TcStJRDmLiTtUCQkfQhV1RgHueTNHiLRuCL83JlwTrij24y/OJLcFXJJ89khuGThPq
+         XsQaNOIPlwzFc+MqCLoCkd3Tdd2zWlC/oHx2TJKDzjTjBWLQ9b/dzD++EiW3XoIu770j
+         XEg8YZqeRaER8acGrIhyEvU1QCSinpoZW473K2fhAi2qZz9JWaTmXX1lHAroktCly54s
+         HvSrR4u0lFRNVLK/JScMGsJBJPhmPnjpKNODrpl4zN102TSC4MnTHzMgVW1M3vK72QXB
+         ZhbfEzCY29AoHeTAQj3zybpSts5T5czkDRDRKhNcWHf0tll3OP7J5VaXW0PCM7EcjRUQ
+         YZEw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=jF3+PjGG0LFLkq2mJ7Bn8TBaBTkHK75SScib0WZZTe0=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=FM0nc7mrsU8Rz34Rkt1Hc2PwFdDxFhoyNPL3zAZdVYCEyp0JOJ8y3S7N34FpmzepS3
+         jSJYti7FTpRwxMVhVyOCB2Fu5CIfLuxLRs3tT1shv4KaZX5HoZf7TKG01Abno0pCYYRq
+         nz79m+HEX8P55Yn3Q2DbLsHzoF9iXwkcHy6YSNkKPFJ1rHYNf98kHsbqWGd9iAXDJBC2
+         C8RQkG39M+vQbCtZoI8tImgfCDFw/tzMByyxMp5gX7yWdD+WEwJr7YqQ9pv8mRGt/2CV
+         UhqljpK6H/esLCcf8yy1YpmVCTi5VbtU8bivt6thsoglj7pyIdz2jBUfPnMwjeGRHrpv
+         vtfQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=UJfU0O4P;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=y65bAGW9;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o4890.abmail.editorial.theguardian.com (o4890.abmail.editorial.theguardian.com. [223.165.120.202])
+        by mx.google.com with ESMTPS id 586e51a60fabf-4bc61081339si57886268fac.173.2026.12.01.08.03.50
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 08:03:50 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) client-ip=223.165.120.202;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=UJfU0O4P;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=y65bAGW9;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1796141030;
+	bh=jF3+PjGG0LFLkq2mJ7Bn8TBaBTkHK75SScib0WZZTe0=;
+	b=UJfU0O4PMlxLq6djWf4c7HLoAC96NLP6xM8Etdd8CahbwgAv78dnuw0GdzgbSL9r8LKD
+	vNxLaFwWlolERu1xHCrPmGbMZTGes7EbI2RKAOpRZ9ejJyRBbAcAkp8hyzygDNLYqzkp91
+	tkctN+z92iYJ2HIAbG0vEPqupbmZG17/92QTBEAf8u0SjAimtrzH4OEPxrtWZdXHai5eRV
+	kaCmktSN27l12vUF5vKnCtJzPlroDDy9Zi72Kassh4l2gEd+YZyVDVi1I2bYgseEyk7QBj
+	U3JHOjIA19R0kBGqQo7gWGCx4NxXmnTxGJdFJzTky14B5r82xMFLZuLwtM76Mb4A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1796141030;
+	bh=jF3+PjGG0LFLkq2mJ7Bn8TBaBTkHK75SScib0WZZTe0=;
+	b=y65bAGW9gQ9T85AVGd3C4U5EJQGjMzzSbTfcfdGY0/dRqqmVuvcPMACevND/a9Qj71NU
+	9iIMtTwQg0lck8isUrtjmpdNXyVWvsYkAd/moP/e2CH8+wFRYJRYjTUbPRwbTLBQhW2tJz
+	hF3Cx3BW8b+X6V2wEo/7T4vCTV21TWms4=
+Received: by recvd-6cc9b7897f-k2tnt with SMTP id recvd-6cc9b7897f-k2tnt-1-6B0EEFE6-16
+	2026-12-01 16:03:50.032958439 +0000 UTC m=+2217170.520073545
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-11 (SG) with HTTP
+	id ULQt6o-UStmdoAjt_WdinQ
+	Tue, 01 Dec 2026 16:03:49.962 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=496eb197ee384a39ac9d76ad5e48186ee50c7d8397116be33456b4122e97
+Date: Tue, 01 Dec 2026 16:03:50 +0000 (UTC)
+From: The Guardian <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <ULQt6o-UStmdoAjt_WdinQ@geopod-ismtpd-11>
+Subject: Football Daily | Another reign of error ends at Manchester United
+Reply-To: info@editorial.theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1796141028/f7805479184cdc77336e7ff2a409382427311710>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EH=2FXI28ruo0ozWDQcpBSyaYR+tUix=2FHrsngcfNTFfr7ETe3ubjr340jdBR?=
+ =?us-ascii?Q?S=2F0glDit9NpIVoJQO9P29qVNgxtUjTA9Z8G7c3f?=
+ =?us-ascii?Q?xtU5PtGFvxtPtGHnF79aTyI0xvImd91w8Eo6y0j?=
+ =?us-ascii?Q?bsyuVftweHiXYHXWFO4NIuaYMEX7n9708kmdLTo?=
+ =?us-ascii?Q?TxzixYe9lRIPglkZIvn1Jk3WGy63NITZDoUxJeW?=
+ =?us-ascii?Q?YBIc9Eo=2FyMij+w4hHl2=2FtvSFFiKpfTEVklPWjpp?=
+ =?us-ascii?Q?JACv9A+jyOWcBnpCP6VPEvU1jA=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXw9RYqQmrWHRAsQifloWkvmiyqO3ZeqjS?=
+ =?us-ascii?Q?IYLn+XFXCE1Ui=2FD+soRmYxUdjhkswFtn4Z8zHfg?=
+ =?us-ascii?Q?r8Njfz5xZgEV87TwmFEcx=2FZAcfbD0ETybCbnmOu?=
+ =?us-ascii?Q?2dcrzFPvBAmC3Ko+WJzGtaJ9Kb5Mf1k7xsmO7nN?=
+ =?us-ascii?Q?EUgJ4d2Gy5KmuIJ4Y8EoLTWkCqIoz6nWx8dNKCn?=
+ =?us-ascii?Q?Cv6eDuWJpKdjP1WGxo4+Tf0y=2F4x2K4sOiasAuzW?=
+ =?us-ascii?Q?=2FDTLzcYlsIosfFTQkYT8oiuQ4fa=2Fjh8PWhFjx2j?=
+ =?us-ascii?Q?+D2JXV8=2FcVWJzCPDspCFoadiw3uSRVku1oRPZhs?=
+ =?us-ascii?Q?wKgkGMQLOAjeJKVSHxxOsQHe2YstaXlrTKW=2FDJV?=
+ =?us-ascii?Q?hO9FhZRU8ijIu8LCGw0cIHx4TgfbdGd0BfUsyZx?=
+ =?us-ascii?Q?xwTeg6H91k3Eehz2y8srwIe+I=2F8enzL=2Fv4EIlkp?=
+ =?us-ascii?Q?gfJIp27i+vHDuX7kDkdDVBGJwm3J5Qv2D2Au+ov?=
+ =?us-ascii?Q?oOm2ihOHQ=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--496eb197ee384a39ac9d76ad5e48186ee50c7d8397116be33456b4122e97
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+
+
+
+The Fiver | Gianni Infantino presents his big idea for peace through Qatar =
+2022 | Football | The Guardian
+
+
+Gianni Infantino presents his big idea for peace through Qatar 2022
+
+
+Like this? Forward it to your friend(s)
+
+
+Gianni Infantino with Vladimir Putin in 2018. Photograph: Michael Regan/Fif=
+a/Getty Images
+
+
+Niall McVeigh
+https://ablink.editorial.theguardian.com/ss/c/u001.wtfWA9uPAn8i7Lb0U_hU2h_o=
+3_RzvBP96KH57mePgVEexEVtZ6pn9XO4o8iZ_HOa5OlkxtT9gHL_TkDYVJo1e3hYz9iaM5a3ZgV=
+XXDo6orD8lGr7DPATYbFsd1C7EqqRGCBlYf9d6XPZpCKBdQyO56nxYo0DDYsItLxJKOINGRyzhT=
+K_C_6QeWxvmVzhNp-ZAhILB1Hw6ETdiJS1JOw5xg/4w7/J9C1MC-ETKCETNRtw73XTA/t0/h001=
+.GiYFvYfenvOAviNhWDTEPXQPBpPMCZoPrz66A5jnlSU
+@niallmcveigh=20
+
+
+STICKING TO FOOTBALL LATEST
+
+Gianni Infantino might give off major Bond villain vibes =E2=80=93 the cosy=
+ chats with unscrupulous autocrats, the fleet of private jets, the impeccab=
+ly lacquered bonce, the name =E2=80=93 but really, he=E2=80=99s just a nice=
+ guy in a tough spot, doing the best he can. After all, he wasn=E2=80=99t i=
+n charge when Fifa awarded the Human Rights World Cup to Qatar =E2=80=93 ha=
+ving taken the reins in 2016, Po=E2=80=99 Gianni has had barely six years t=
+o make what little difference he can as the leader of world football=E2=80=
+=99s governing body. Finally then, with the HRWC=E2=80=99s big kick-off six=
+ days away and with tofu-munching do-gooders adding to the chorus of concer=
+n over a lack of tangible progress in Qatar, Infantino had his big idea.
+
+Speaking to G20 leaders over lunch in Bali, he called for a =E2=80=9Ctempor=
+ary ceasefire=E2=80=9D in Ukraine for the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEGX5DeS9JLM0qw1_52V0QW8G5zxpyzEJvUMu=
+yvpyVCHUv_kbABtBEUZCndCY1vnKBm5HZFy74cJZ_4Va8679v-POFURo-jMWH79V-WdiZ9Ms8nH=
+2XNwkKflwfYxi1J0HEkax6LskNyAMDpFrJ6kiLIg61cxdb17RqrKG_95prwkJzK9kI3ZmLoqQaV=
+wPiXN2xvPMWy5WEXXMqcy-Sx91yHQ/4w7/J9C1MC-ETKCETNRtw73XTA/t1/h001.8fF8G8euiL=
+taxt0S4JIx0WOEy9UZYTNv8iHuEyUGV30
+duration of the big bash
+in Qatar. =E2=80=9CFootball and the [HR] World Cup are offering you and the=
+ world a unique platform of unity and peace,=E2=80=9D Infantino cheered, as=
+ various suits asked to have whatever the grinning bald guy was having. =E2=
+=80=9CMaybe the current [HR] World Cup can be that positive trigger.=E2=80=
+=9D That=E2=80=99s some serious blue sky thinking. And yes, we=E2=80=99re s=
+ure critics will be queuing up to =E2=80=9Chand out moral lessons=E2=80=9D =
+(
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEM_9a6Zw6Tt_ezgI2JlGLK8asgGXmaebuBO5=
+CCa5xzyCZRqK0iVrIB3S9iErWd4v87uZsjYKkDI9oHsDkeL6UDCU1xg7p2tSXmuayv2ffL9kuLe=
+i6yhzkH-8vuoag_ZvDqWdsun2iahbquiq2E9j2JI6lK1WCFGHxzlGS6GLUykQrOA8bWsAO9029K=
+y5OxKj70OurWyqWBt9t1SdEhM5sQ2yuFfV2xeBRrpcVKqV6YeN1WTAXKl_IGonNB3QYlNfJ/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t2/h001.5GPOkINwQFSVnwvZoIjAyv74uAD8j4i1UdnX8bhpUV4
+G Infantino, 2022
+), pointing out that a couple of weeks ago, Infantino himself wrote to ever=
+y competing nation, urging everyone to =E2=80=9Cfocus on football=E2=80=9D =
+in Qatar and =E2=80=9Cnot allow football to be dragged into every ideologic=
+al or political battle=E2=80=9D. Presumably, ones that have nothing to do w=
+ith the 2022 host nation are OK. Those same hand-wringing haters might also=
+ suggest that, as the recipient of a Russian Order of Friendship medal, Inf=
+antino has a better chance of getting through to Vladimir Putin than any of=
+ those sat around the table.
+
+Said tedious naysayers might also suggest that focusing on the plight of mi=
+grants would be a better use of Gianni=E2=80=99s time, but he=E2=80=99s way=
+ ahead of them =E2=80=93 back in January, he suggested
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEwpMj6UZXVAv8nGIk3nIwmoenNU12DNt1ciE=
+-4YsJn2ThpwtBY2FSMJBDTFqppILDFRZKXOA_sj-RaBv11-2aejrSIs6jWrBpvqB92nD1t3s2x7=
+HRoK2ynLyd5_48l6W3W1c2sMZY_nY8Ek1uzi6_RIlkE1hoEpTQt3be2prhqBo4-B322pt6BjRxw=
+yOtHfCAAtGNxzUTGGqT08zH6oGF-OUf9YwnZkIBQEl90RU--sHigieliSF5FqgdSJRCp3HIqrvb=
+IjRImAkwpA0pqyCvxlNDUGbYpNvrQM0mNhzEG0Q/4w7/J9C1MC-ETKCETNRtw73XTA/t3/h001.=
+zgIl5Mz8Lu4GoT5cBn_J6C0_UcgTJ4g-o4pnMdhDNcY
+a biennial World Cup
+=E2=80=9Cmight give hope to Africans so that they don=E2=80=99t need to cro=
+ss the Mediterranean in order to find, probably, death in the sea=E2=80=9D.=
+ Yet Infantino seems less keen to engage with initiatives that actually hav=
+e a basis in reality, like the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR-ia=
+y7xP1nX2ee5wRfYUt7u4ip9MDuAncNzApA-PLCkl5pNd4vzt-bRonCaOWMKBcuFPjVVX92KYiaY=
+giTzYzkfwa7ZhDP_WKeTNrF16-FxlD6IiMhWU42-sjiaj19J-Y05-mzS8CTmjZYu5XCQ0RrTJmu=
+AO5V74Yq9FiAYuMN68XoGJN321By_VZEoVbijb2Q/4w7/J9C1MC-ETKCETNRtw73XTA/t4/h001=
+.GyuMVHbhjvdHfcHcL9cRHbqbH9ai3-yhaAEyQzS3qvY
+#PayUpFifa
+campaign, led by Amnesty and Human Rights Watch, calling for support and fi=
+nancial compensation for migrant workers in Qatar.
+
+
+The scene in Doha, earlier. Photograph: Giuseppe Cacace/AFP/Getty Images
+
+
+Infantino addressed the issue of workers=E2=80=99 rights in Doha earlier th=
+is month, breezily claiming =E2=80=9Csome criticism was raised, rightfully,=
+ and changes have happened.=E2=80=9D Since then,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSENHzxdCDZHERqxNMawGZalR20iZ0ccUpiCke=
+f_PjPph3RVYcu6UelktWuBrMIIWIm7TjxzUD6n247qzHUR81KVgys3MaWJZGScmQ0oBP-tCpTWj=
+y9xnbssF75AV3OK85hPPduKrhP8tqqReD4qy-dcEoIej75W7IQ4mAYEfMj06W6W-nbNzJmKlw_b=
+9SzXlADSAbuDrDnb3imAo50ghrUpc6SdROAsM20cLQGMTa-Tc6wBHVvvZj-plWZZqyiQMCvub1i=
+QcJYdAOL8jkBJVTytw/4w7/J9C1MC-ETKCETNRtw73XTA/t5/h001.XQeq1dQ1m3ZtIDCiuOjiK=
+bDfxopSV6E62riMfOiKoU4
+10 European FAs
+have collectively called for =E2=80=9Cconcrete answers on issues, [such as]=
+ the compensation fund for migrant workers=E2=80=9D. Infantino has kept his=
+ counsel since then, perhaps wary of an ability to lever his foot directly =
+into his mouth every time he opens it. =E2=80=9CWhen you give work to someb=
+ody, even in hard conditions, you give him dignity and pride,=E2=80=9D Infa=
+ntino
+https://ablink.editorial.theguardian.com/ss/c/u001.HesXJ57d0x1owJZ-aZPL3fz_=
+4wcsBI-pQxT3dTgAgjp2XdQTNgUNTxSrDzVHFD6vGfxZRXfTUHM70ivhrcsnOAdVhc0VbUY9jw-=
+2SiY0tmcBjRTSR7ZGwE91dFgjn_c26IPz9CBnGc6OrUYZ93UXlDBLYOROM9K5YPIJ5I5W0wcXQO=
+NkaGpN8-yH0GSa29PJ74Q-cosKOtUf7bvkaZS3MSiNirggPQ7ntERbZV75sJj_LH_Gr0TkEGMyq=
+nLP31_9iMRhG0Ww10V2oJxhdt2fbEFODqv1BJxD7tqLizT3mdnn8LDNtTzN7Fymkbp155AO/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t6/h001.k3s48SO3nDqoEp2A0eRcqxGV43XKfISY3zKN9iRQxVA
+said in May
+, before expressing an attempt at solidarity with migrant workers far from =
+home, toiling in the heat of Qatar. =E2=80=9CMy family emigrated from Italy=
+ to Switzerland.=E2=80=9D Gianni is nothing if not a man of the people.
+
+OH FIVER, WE BARELY KNEW YE
+
+The Fiver made the fatal mistake of stopping out last night =E2=80=93 turns=
+ out a whole 2.5l bottle of Fistfight, The Fiver=E2=80=99s favourite 74.8% =
+ABV turps-infused sippin=E2=80=99 liquor, doesn=E2=80=99t pair well with Ga=
+viscon, hence waking in a skip on the Caledonian Road =E2=80=93 and when we=
+ got back to Fiver Towers this morning, we found The Man had taken the oppo=
+rtunity to change all the locks. Poor Fiver! And if that wasn=E2=80=99t bad=
+ enough, upon peering through the window, we witnessed an army of clipboard=
+-clutching marketing milquetoasts clearing out the desks, ripping up the ca=
+rpet, and changing all the signage, letterheads and other associated brand =
+paraphernalia to Football Daily. Oh milquetoasts! How could you! Pity poor =
+Fiver!
+
+So there it is. That was then, this is now, and here we are. Football Daily=
+. Football Daily! The Man=E2=80=99s done a proper number on us this time. P=
+oor Football Daily=E2=80=99s a-cold!
+
+QUOTE OF THE DAY
+
+=E2=80=9CI was there and saw everything, it was a funny moment that was mis=
+interpreted on the outside. I understand that the images can be interpreted=
+ in many ways, but it was a joke between them. They have a great relationsh=
+ip because they play together, I saw them all day yesterday. There is no pr=
+oblem between them=E2=80=9D =E2=80=93 Jo=C3=A3o M=C3=A1rio insists that an =
+awkward handshake between Cristiano Ronaldo and Bruno Fernandes was the res=
+ult of a joke between the Portugal and Manchester United teammates. Speakin=
+g of which, here=E2=80=99s
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECU1cRqabsOz8MYwPiVqdMlS-dMEIRGrmts5pwqkuJil-_M1N1NoPvF2gv=
+zs7tyZl1Qn4J6Jzt31q4P0ZU-rx6naQXq1LZxSm-uW-H50KObYHtamFl6o8kUibBiKXSnDVuG9X=
+X_kCbmvezRBVCOl1_s2nsX85EDEvS4PmdsFlHrm5CtJTfQXX9vi0Ur3_1jHGbEgrUqhvPwUYhZs=
+pRHNB2d-XQjNcHel90gQRkFPUW6HAuHgFcicdNESAU3j5RRm1g8cg84TBPqLJKa_WccJyPY/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t7/h001.Gpwd_lwVYvKXZqMC8LKXFIQDAv9-ynNzhi2jKGmQeU8
+Jamie Jackson on
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECU1cRqabsOz8MYwPiVqdMlS-dMEIRGrmts5pwqkuJil-_M1N1NoPvF2gv=
+zs7tyZl1Qn4J6Jzt31q4P0ZU-rx6naQXq1LZxSm-uW-H50KObYHtamFl6o8kUibBiKXSnDVuG9X=
+X_kCbmvezRBVCOl1_s2nsX85EDEvS4PmdsFlHrm5CtJTfQXX9vi0Ur3_1jHGbEgrUqhvPwUYhZs=
+pRHNB2d-XQjNcHel90gQRkFPUW6HAuHgFcicdNESAU3j5RRm1g8cg84TBPqLJKa_WccJyPY/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t8/h001.1fG4A8vtcoUActT5s8SbLVemUQvZ2C0UqNPo66uQyTw
+that
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECU1cRqabsOz8MYwPiVqdMlS-dMEIRGrmts5pwqkuJil-_M1N1NoPvF2gv=
+zs7tyZl1Qn4J6Jzt31q4P0ZU-rx6naQXq1LZxSm-uW-H50KObYHtamFl6o8kUibBiKXSnDVuG9X=
+X_kCbmvezRBVCOl1_s2nsX85EDEvS4PmdsFlHrm5CtJTfQXX9vi0Ur3_1jHGbEgrUqhvPwUYhZs=
+pRHNB2d-XQjNcHel90gQRkFPUW6HAuHgFcicdNESAU3j5RRm1g8cg84TBPqLJKa_WccJyPY/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t9/h001.2BxdubRPpj0ZABv7kzYIQXqO5_vp2dfpOVkfJsVHad8
+chinwag
+.
+
+FIVER LETTERS
+
+=E2=80=9CRe: the Cristiano Ronaldo interview given to Piers Morgan (yesterd=
+ay=E2=80=99s Fiver). Yes, it was a great chance for =E2=80=98a narcissistic=
+, self-serving egomaniac=E2=80=99 (to use
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEgXuhWEKg_IQoaItDsz0aVkzb6MuRtRqCGEg=
+nuaw5DSLlsgSlEE08d6BrVSK0rlDpTzSfsTz8mIyfIyNNp-jrT_ZepHY4CCM-e2jlaRNg_hc3Mp=
+NZjZ-cU-OVMVIb9qpQbMcLtgpR3lb7vpkeY5iOrCNUScK_FsqQwfU3vApk7YujcQU3kwgxqgjf1=
+1704oSbNUN85P-lE_F9rbx8rOJxpNAGn8GfapfA5jeIdNsEUhFpixU5t-0U5O1WUCMPyb7LxkyW=
+qh_jcuQbXJho5asVfA/4w7/J9C1MC-ETKCETNRtw73XTA/t10/h001.w89o0AaIGwVJzOfvoVfV=
+PvJQunHwdgZdgHM-aDIV6jQ
+Barney Ronay=E2=80=99s description
+) to make it all about himself and he took it with both hands, but I think =
+Ronaldo is not entirely faultless either=E2=80=9D =E2=80=93 Admir Pajic.
+
+=E2=80=9CFair play to Lufthansa.
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR88s=
+yZRyZZIPRsCyoAZgXSrxwqY5wxytoM5kgcAHWfm9fBQwUo3EYOC8qtUB7Save5eCwBwUsvNXnMe=
+QEQonlIj7H7gcTeXDuO6T2NAKjB6EwI880Oz6n6qd6qh00gL5IL5F4WOR-V6wn9C6q1pHU_-JMI=
+zvOA57_2ZltYIf-RVr9PjHkbOqytbnbzjTuB6olmFfsvXUW1QYgPBSeDazfvw/4w7/J9C1MC-ET=
+KCETNRtw73XTA/t11/h001.qrUkUcHwoN0WEqoY2ixNU2ob9u0yHcqykZmF5kKhBv4
+This
+is the plane taking the German team to the HRWC=E2=80=9D =E2=80=93 Jim Salt=
+er.
+
+
+The Germany team head off from Frankfurt. Photograph: Christian Kaspar-Bart=
+ke/Getty Images
+
+
+=E2=80=9CThe admirable pedant, Dan Westacott takes The Fiver to task over t=
+he fibia/fibula/tibia controversy (
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEgXuhWEKg_IQoaItDsz0aVuC2ly0DvuQ3HNr=
+_ttTkTx-3AfTp9308ONqnUL6bDKM-j1U2A2TVR7kr37tzZ333hptxE1HjUxEC9hUcWXDsj6mT8J=
+sxdofCL1DD4HsppA2FEinH1s8az9IPUedJOutWg_M9K4dShXBbqCTH1Lej9LM2WOEgUhtpqeZjn=
+_SnDmmJT3P74FvRYI8AKYCx-26P_pOLOlsTnd5XncDBDN2S7-8/4w7/J9C1MC-ETKCETNRtw73X=
+TA/t12/h001.kLts1L_L9cA1HsbXUOVSG64JFC6ZV6CmXTaNob-j4uE
+yesterday=E2=80=99s Fiver letters
+), only to ruin his short-lived reputation by suggesting that the fibula or=
+ tibia of Sadio Man=C3=A9 may have gone twang! Since when did a bone twang?=
+=E2=80=9D=E2=80=93 Adam Forde.
+
+Send your letters to
+mailto:the.boss@theguardian.com?utm_term=3D74a748e4b8e110828c18f39d5a2b0182=
+&utm_campaign=3DTheFiver&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dfiver_em=
+ail&utm_term=3D55272aa72d2eb1611c2c7da0d82ff8f9&utm_campaign=3DTheFiver&utm=
+_source=3Desp&utm_medium=3DEmail&CMP=3Dfiver_email&utm_term=3D1b24df1f5360e=
+aff87d33d10ad52d105&utm_campaign=3DTheFiver&utm_source=3Desp&utm_medium=3DE=
+mail&CMP=3Dfiver_email&utm_term=3D63595f88d7fe7e91b58d4d825ef59e04&utm_camp=
+aign=3DTheFiver&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dfiver_email&utm_t=
+erm=3D635aa25cfdf60167aba7e6d066e63a11&utm_campaign=3DTheFiver&utm_source=
+=3Desp&utm_medium=3DEmail&CMP=3Dfiver_email&utm_term=3D635bef3ff6ccaeb70568=
+a78228c6bde0&utm_campaign=3DTheFiver&utm_source=3Desp&utm_medium=3DEmail&CM=
+P=3Dfiver_email&utm_term=3D6361455ef6ae0cf08bf2ff49f9f5a6e5&utm_campaign=3D=
+TheFiver&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dfiver_email&utm_term=3D6=
+36298f03343e7237d4e96a0c8571588&utm_campaign=3DTheFiver&utm_source=3Desp&ut=
+m_medium=3DEmail&CMP=3Dfiver_email&utm_term=3D6363e51e02ff3016acbeae5079b3c=
+0b8&utm_campaign=3DTheFiver&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dfiver=
+_email?
+the.boss@theguardian.com
+. And you can always tweet The Fiver via
+https://ablink.editorial.theguardian.com/ss/c/u001.HesXJ57d0x1owJZ-aZPL3dMF=
+Wr92HeUFQk2v_wBSJ_UtgE-pwHb4UgXNOWZZo0YVNxtE-j_wc1lyD1JBeavjZilHQIL1o4k__8T=
+ztQ3_XRPxDezdQjqRyUyCflNXhe7T8AjeDj5NSDGVTBLT_dYNgU0mGNy_ZYvKx8FCun1Zzofl0r=
+dnY_bmwjK_BCk8Gz0wwEIL-bbWHKxxOXWI-QviIiYsPwUuwJwFRCQq6BkqrKbOQSmkgZ1WLrUGR=
+Iyf1NbTykBnhxQwPVYtBxUjvueh5jPjSh2zMr-sL4fJQM16P7w2sNpDcxxPPeyFxp4NAWZu7ZIk=
+YpppuQMF5zWQcGNUqI35Pm0dIjfrr6stP3N6mJVFfFzgBKPqs8UTcfPMQRD7w57kpw47lWfNfbs=
+t4uJqqq2s-ePhG6tW8xxVhPFzuf7Hi3SyVUIBX0v6J_a8TPWRjPJipVh49io485SwtHXFKbFQy_=
+bciP4hLycSJ1p3EuQ8m3SRUsrX1xEsJueoqBfS91S-wt1tgLds-PkAulbw4VL1CWak0VFejnixP=
+RfLUhdwUoktWIkjW4-PkHEw0TPvr7f4DVv1PZpPXCq7CQrTJ9lMCOd6Uv-P4bbTSCgJee6zCeTD=
+P26niKCkvGQpJKaw3W5I2ipHoPN4cH50NaDNUqIhX4O-T3zQvJ8d1RrgbQtYN4iAdEwdYWT_gNe=
+7C9PNveMHmSQcy-aivGkMb9xn6siRO9uEc3uFkURaWeRWMYZWDeInNdaIbs5PwuZ2Frkc1vJrpZ=
+29V94LsvmQs6Ts0TJaPERoAJXzsgDr4xBT1flqk20kizghkMxHhwjuEm-USL9NcEUFhbwm1QmBl=
+X77VaoRnBMoy1VbKYkhAdgwNCxFILUFE3Sd0LYrCcq37HphhMMNENj7TSfFdmbxMnFu7I6cQfUY=
+_kA-6gF5-nO3voGFjoI_yCr2vpoW9w-4ecGF7sOYd3ehFV0xOCgY-EVdaMG9r57aPkCaQVmCcjT=
+VNZt2VtQITbrY2QlWfjmYaviniWLH4_OAAfQH7b4zXYK5b_yi31MQj76PzQPqs4zwZZBbb3XlC3=
+Q4qOaho00xQ_XjyqLKTQmyXMy4ZbcyWX2wbTUqJKoyqOO_QSJVra-yDRPgcdqdmmVxetoj0SXiY=
+BP7p3F9nT3aycyI0lY2dEYiMqyF4kfdI4lWkvfYnx2swUobs2-1fGCsDHoRv8TugxUTy8To4avc=
+z1TPevPC4_LhqxYe2yeIycAK3GrAmE-EvEXZGh7fH5YNarKtMwX5cp43VXjPqkJL9zLTczuXQYP=
+2rcvJLW7cdHNDIZdFhID6lXy9ttlfQ6YuSq0y0wIJ-x2Uq96N0lTZ_xHawbeLCjJ7QQh_cUE7eI=
+ZPie3QZUTcOaSzsNwFlHKheKjbzqhn59K5I2PeOQsnn7UWg9m7R5NTRj80j88IoF9Yl5qHxurKf=
+2bUpmvoSBsHyJtsMQiPNAKYFZHIg0YFstz4xPr6jnExnd5QJeJLY48aho2PIgea5LL6uiNJbOKA=
+QonOrI2rrIAygQPKQf7JuM_kaCjMTMRmqcnZxcjeuafln4ICVFY-DuuwTcOXTtJi76Veq5i8CaR=
+0m_Uy_-Oo956GDQqPfArDLJWy4Z_ScBgM3Llbneao_rAzKOGTC1kKYbW3DmDCd2xqYWwwtfiMND=
+FHjrB4-JtyTxE_jPeCj8Q98TiexNiXSWiFlAC1Dw8tROe3KsRqCtiKQG_GD_J9j-L32-N0e4-5-=
+GU9ymRCjw_bM4RZtjxBXEdwQGCfOOt4geHaZYVEHuDzeEUGgTNoEFhbR_GhAljTSygwngx1tNzK=
+iNmNI90amYevfnLD0Dt1Ks7Ph20jYq3x1MFleGHrdNTiKsrlMU2d4lg0VQgX18yovB7i_FDoiVK=
+nRf4IOpPaQp-Mepo4nqvO8KG0ilwapaQlxwJNqJQ_QxUHezJEV2YonLb3CYXxaviWD3NnBeS1cS=
+HuKCuUZfg-IJlY9dy6JUsZXYeJ8KONWZKZsBNAmJUeCJME8szPArEduI5-PlxaQCJVqvfm_9PmQ=
+Lmln2l_XkaJJ3MjLgscs7H6spA4dTewc7czHgD1aflbJAPOyL5JpZw9Ugh05SFLeOMBR0W-YCEq=
+R_xgBEdzlJnIGcxW40XaLX1-JivJbRM1uqb9aRy3tgH6t64PknffmvYOZPczX2Wolb96WckCzlv=
+an0zXcDzp-Pf1u57kNkuZl8sg0rJ1BCBcWA_YLokq0rNiTi6m10Q57prXeCdjJ9iDU2aQEIIAPD=
+E83QOl-tyUiQ1Q23XadUip1wzLVnlH0SRj8Q1Z_1wLIxVQdh0WrCD4jAx3TrSCYhyvj5GkVu6yC=
+JeTJxHLr-9Ffj-6taDNPpJUcKgnfJUOYprUQyAnLPQg-99ZIOPvuf1VR7ixD_Xjmi9kNQgSdSGy=
+TCxrGL__OyZ1BoSGR3q0hfHNNhZKAYaY0TyVD6g73vjvH_hgUIcLC1Hf5XWFkKqKweFNPTxW7g8=
+Q12D9DnHgCgP9w7TECuxfbLPi9WJdBGQHqUOMMbaYdqmww_i-TBxJTvUgpVCraFO9ZCf9oDcoxy=
+VfvEsoF95r1NgyM_5kOOKTcQV-dXbBERZseqUrIGdiHhyfAEMk3tHASWJ0s7ywGvj-nZi-B6JPp=
+6x_GxImVZQUFn_gm5KEuP6Xq_dkD50cGrAgqJ68DOw6xa-1AblgGnQ-eyonIW48ky4k1FPyoulD=
+IdOWckZl9sq9r4zOmilSDErhoCOIOMObhbDYuRa83-itT7bMXOZdF6N6B6o2pHT6NfoG619km1-=
+1PG1K2V2xTUwNiV7ZKDA_qZancRkkYgDFs2IU4c8QoIRgW7LxTaehJ34CzfUgEDPTAhv3qxXXMQ=
+oa66wof-byYF0TEpLob8_xQGxzY3bw04uphdHLuybmYLFHmr076OwBPvqUYmNWQzEVjUJP418S9=
+gwhb6FgrFv6TdZLu_1iOg8wRNDtkLT9PC3Pgh_uq9ITu6vLk2JQ2wrPEKSh0tW4Nc0fa6XqC1ds=
+J1JS1M2YQXs-Csj3ooPrzcyz9uNRYY9n_F9Y3t2aSiKFk_vAIkfSw6hHfTKPSqy0CNrqYMibpP1=
+mHfcBOMrD6iM-YKu90LxZYZOu8Kx_7kPsUKsP7TjEaVvVOgZJ2dhuwrs_GvQBAa5njhnJhLT4BS=
+brCGFQXrGbbsBN10SiFRB9kHM7AeYipT8tYnN6rOFdv-UpMpVE4bhA1HxDxOKniaX2ACwQzZ52X=
+WLqm5qdEjEnqdu-NvXWEYC0UZjzLdYbKvW8yFV6XD3lSwURNAsB4Buao8Bn6tlcSFmjhzoSyv67=
+zUPCtKENeRnbsPM0lcV_tcjz4s6QKxnSx99bQJrDe34Z3-XITl7Xf_T1XeRZ8Mlpsdcm4jlaOqC=
+nnCE3e45Omy1yBMSHIC8gtdriHlLr-SeoS8__lHTl2rK944xTiQ5D3d10-_ybG7DOnmvZj35ezI=
+k3EsIluX4IoKnrGzVNqGVVnIQBE57dQq9si_n63x5h_TFZF3IIFm3wWjkwe-SXMyCSqWOUYk8R0=
+S1aRF-eqTsIE1udcL2bFt1_1R3g4Qsot_jQDgf0J2c3LqzXM46IRgkcVpGVJUFexYxrbPAdZm0w=
+a4bDaz-rayputNeMoXF94X1Yeb_x5GrIAMvLZrHNmbCbIxwGYMae70msb8xdgQXaf_GhGYsd9kM=
+oHHHFzmFoqn1g0Uu-FpfC74r3xjbn40i3nS373kxI4T6Wx-97gNbPjYyzRpBKWO8-pwY1JxvSkW=
+B1taIXW7HGzRI6WgedJW1UtypsKMRuC2VdbAdBOxhpB60NbORIM9FZ49_caDTuemGKm5g_XdlUF=
+ev0fpKQXv3AmFUOjQR65ZWN1vSqbJ8Y1QV_cCM341XBCoUXD4AMzl4QOfucCJ4f0KFrqduMZSdF=
+mM61BRjz2DFhvnhg9vU2m0JSAyobzux9zPjKXHccFwSV8c8FuulJeM6ZSEU_duN3LhbeLF2YyNm=
+onX74HD-kuWg9wUffvk0vuLkllH7G8o9QVOh8A2SJQFqgfqiLMchNZIzLZlKXz_5S_5z4uTgtw7=
+eUjayoEar_7i1BNpWb9LHhT9pXWnZxIA0IVamAVw9369487evN78ZvZkUzir_5UQPQEP1zxCWBW=
+mkT5_1aTZ9vY6UIUnwi4m5ESsB8IX_2nOtaQFmJWWIV4E3YaX7APb0Jgmz6qM5-IxN-dO0f9xAP=
+PWhfHjUMx-v6HEfuUw5TAe-nnX0Ikrj6O9h9gPuxmApQPK-hufTdUR9aDnV3qNacA7OHMVaVuT8=
+rplvuloXnEpxKreJ2z7boqFMxrWBdBXYDFXQuLIEsikMscCqk5-qX4V_YYf3MmWS8DJ2s1EQnI6=
+EJHKXHaaq36Ab3FVXwtzah721LqI0_VMHnVU9b7BDh7u8kkCAmxzPua7hSzNpf5tCQc4kwkgaoy=
+sad0ogNEeIBDGk0Xex_ha6gp_EAQ5Yr1CJtBeWhNBSz0MDYfzWpgRxu3-acMILcB8TnrT3PxK26=
+F6Ve1ITAYA3U4kL2YpI3vU9gdt3VbCmc9yMZI9SQSafFm0gW6-apPWzy7tlzb7II8-SiR9fVZp4=
+lLet98LCu3YsqZU1R_MJrdIEn1NQUU3392ZtvqxNsKJGufP7Lhd3Ryh5i2XA_kq1VM0fcrp9eBv=
+qjo63wBeBOKex9VMZ_tZu9chFeO-HYHxqkO-3qNmja7vss8V-CuyvPq6u7MjOZ99Slpv1aJRRoU=
+agcaDXxGvGseLpOxXOeQ-TXIMPT1pD58T_lBz8-uzCOZhVCo0zH969fXQs0MfVkuBLmbydXhZUk=
+REGAIXAqhASvaW3HIeyb2oRKUZdRoSGSx-wexO0zajRucYZHJfXFYVpyG1JGcWKv1_znihwKlTi=
+NG7g_0PuOW8LsdFpWhlpBRLJ2U7MheGWY3Gld-ofZ6Sf43bHG1BzVEVgsmzBieGd91-UbRbWXpL=
+BMx7svkCEbt1tllIfAJ6LZLQKciupZB5x7TcoWpJ6RTxoB1rkXlreZW42jYbjA3DmeApYBLB7FF=
+mhicd_rKIxQ_6pTQmsdIc4byVXErLkUVmuPo1oleoxQg7QIdgEqHKaxOR0pehIF5mLybz_lWDYo=
+GtNv8FYmqzRDiV9-1x6y5UCmENo9KNKisL4kBBw_h4AiRqiFephHeVFa5P2_mLShhz5dLeDsRbP=
+-NFN6qS-PwuElmiJVNhlc3DqhWD9kReu1pRyMrs8sUnszPCCtUwaEJqDTxNBVHasnyDxru_zJO4=
+RHbSU1JDnI8FyHB-yAp-uS3jUHrrST5aXPfgYX1EIbqrorWemBgwJvYSa00XVAzLPccN9uNnvB1=
+BbYxsjPZ62_26WXui13M9NETBrZb5huY6JoqNeMTuX6HrUZipJHGBDNCYXZ4mQXd-HFyXwNYeFc=
+nkeIVetJ70MjLpJE0fEqbkU0mFcuqq2VcMUMOtjFet5KyuiINsAtKbDjjxQZHHuknwJ_5amGyz5=
+I1-58jCD9mtKOksLkeiXS8jyaWtrYrGpMv26SFtyJOwgiVAiyVho3oWwgSBXuNfwKPpTEIvlUDy=
+Zuwl6Igb69okVk8XysvBBnYxEizpLsg5nxzZjGcIQr95tDwqOUG9O20ipdmJNLa7qPWMBlTlaNp=
+5z0V7Vu_ohRGyIvod_ktzwisErTwwFOyNnMfN19Wavxe7XZzJ2lbF0jy6XmUb4qwXY_BbpPl7eV=
+EU_HzqdDcZmyW5UT0-UffKV16TNvbHn-HW-SWc7nTH8n4K1IZSl2zKRpVIbV5HRg2ywdVAByFpG=
+siTs9CNPem8iaHQUkt1hGs9XEOqF2kS5R8TmvJ1I-T_HctMXjW7UcALjzhL_x9N95r52r-7EglJ=
+eL0m2KVmXS6_W2uei-9I5VM-C-AdtV9eOtUhlYIaeSngNfJVaCqPFSBIzsI5AkvCoJJIGVGX1e2=
+gepD9kiUi3I8VNkYQDyF7857otPBacJo6bgfegQwBKV07KN-Z-Ndvg1-MCPT0GlK-PW2EsMdenB=
+R2_RbjU6E2Bwsc9O1K11u1Ku2GjRUalC5mFfkCzP_Q55Or46kxST5JjaVwYx52CJ0qlPSOlRPPh=
+RuGxIJ16f_DQdqgygyJXBRdFVZ35YxI_kWYRtaaojr11V9UiFKgalyc_putNeS8QAZM9KOVAag6=
+oe4wXkgjitJpRWMFC8K7-tbodzsWea7qR5WDSRsBIsdGWg9ICoaAZE4-csDztxC2_t2_GUQYJeE=
+olOs2_yJKwAQN-ErTI8MBdSSMmv_Cxel-gFF1s9Xa5gqfiZJXRF8Glt88zqd6zND-XatF2FPGwY=
+I0-ZfSgYSODyl9Eji_yx8AlRjk9ggfW90Mf2LkwyvbeSyTKXhu5QpDvcraMbzJ9WYrrptoFZo6r=
+RODe-mgtYjz8Yrgfte4q9aq-C0sWNfDHU97AtgWhXHO-oeRF9TqQd3AVMyqEoF5U3G143axXGrZ=
+4JOkrkjlXqRdDrV2baRVNPhcrrgdwtOLV6Td7hfZS9BdT1dM1SL8EUoxuHQAeOzFzGuOWiGM_vp=
+FOZmgYInfr_cKOkZRIxKWMlg3rCp6_AAhdLTrvm7zjfbbJ-C2FyreonzffOqigDmBgT9iCC8ZQQ=
+rVXvJICbrZUxOfi2UQhj0yoRNPr5lyvpJZ9Cr5MRUhEhKAQOsW1V7dril537LDb2XUgvjRMmly-=
+1C4UkfyKnMKXl8sBDGKh-JiukGIlxju541lXRabyKB8fAPHmV8PfINxCqGso3xQJNnzkUPv2SFL=
+jJNSp783OuToppPFgqeTwAVZEaL9ZJDrsWaCL0BGOD2TxWQU9KrxdkC79Lkl8Tt9B_VkCIQZc1z=
+U9h9m56_WQYuVZSh7DDVfbKVkpRZO6g_hAlxHT44_JoNXGi689TCVsjvK1pkxK0wi8-eR0_FtGA=
+tsN2PpMCCitwtf4XKAVLQqevVE-ACzSa7GaYqkrPKGJoLJK0HFJ93WuMXYySw84c7WJOJu_oPS2=
+e51oUjvD6CfWXNbf8bLMMngGW7LjPrTNyJYXTEKcmzT9IjXp0q4fSY6TAi5lhQqLhqK5BVYoMXi=
+RjBrdyFS-Vby6BfMm2saQjNA7FMtT99VK4kxHbfIG8u0acWFIEZh3qbK0UTLE-7YCXCpNGCkfSl=
+IoW0IyksOUoTZrXHMovsrxpREgODuRuKaCZp275s7SH6D2VzqtCK33oGmMFD_XaUlTxSYJ7IqTU=
+8PXIi23_oglNz7daahTzWO5mW5gEcEX8xpsomcJl2gNI8siJDaXQeB3-yLB21c8ngpBYhhHHAJf=
+vTVszTwojf9dGMrTD-z-maCunYAbJfUHWhMsedLMlXTUJVs9Z1J28drafTI6tVptQVlQHSzjVD-=
+eFVu-AISfNbnJp5VB0AuR-yO3Y0_sLFoGVlzzH5-hplIhoNJ3Vior3Qq5-SqGE88pjgWzv4a3vk=
+zRLp595_iNlWTPK0s0BNvBEvQjIl8RsgMmnUodFxDLHFB7yNUQKlvluscfDW9WMNe7lTLaxmr6W=
+FCvob0l6ajuDyUjDM5p-fCYYUAfmnbg-eZoYiIRzFm7Kd7NB4EyUB3xePkeTW8rhPvrVnVOV93Y=
+TeGbdECA0qaNnPVnmFCyFooz1Mai_UM6Cy0iKKErM5iSUXxO_qHUCsHYhHoSaf_zHtcqoIIN_UG=
+lzHKeWxQZJBgrHxqRdxsAsmbnvq33sjJSJs44Gv1EHbCVtRXzSmbxI-9Dxt4rWvUeF1OvT_TyiI=
+kZWJHPnF6CQ6B2TW3YqsKaxGbUnfJxNrqdpAWHeimZTJGxzyjf6mos8CPq1nZQqQ39sHyLPAgLL=
+YDvZ2eoCMemss4PCPTGZRxev9e9fIRwdirjPveCkz9RR6nAfXtW0S6l6i-YL60unybi5daobx9Z=
+oeSn7hycww5ZljC4qc0Ae6vjE1XRl-RWxtPMOB8tHFOIise8FxOIIJ0OIaxjjMA6agCuu_FMilB=
+aoQ-Vcrv1I79xMjRRmoojvTYXM6viZMB89apOD35fG_9gpyakYmlni2_Cf7pPmAdinilaeejM0r=
+_80h6C8AgFzQvlle2Oe-225_jO7vZ4u8My26xQlejPHiKxC2inxBMD2XLC0Pn-Nl84K85uUKR-e=
+vkWzoXduNYEMdwPHpe8aeljAcAXQlpDzs1YWGn2jemOMDCtUjVe-ZWnupCux-yTBK7Twd-HkrNX=
+d1Y_YInMFpx6bsuydipNWyTVmqWeI3bVGcD8U6ZCeFESVaJZmB6UtVnVpy3XXb6w05MGYqD_9t_=
+toYPIAyOM6Lff4-78l2j_F3JBYWMvzSbNTqnqDfC4jpsZwKT-bnKSmSOm-1UhLDDGScFD2tcuYw=
+IhzDrsd4eoQ3oegKHbz8XuRREZBb7UhxB_EVbdXmHWdtc5lG8qYjTXQoZnVl_op18nkeknp1rDD=
+5GOp8gp7w0NuQTd9Yi1xguA6ZAE63zIik0UQe18a6lSdJJI0n52dbiUxn8NOLevjBF_FswW1Rd9=
+ZpC-Y5_ll2DuodJuTnDN6YxReKG0dK0PAAPtQVuePdfU2Pe8AF0RQqSY-QxqrozCdg1LLZ4oo4S=
+vj-rDD_7fLqtkJAR0ipShRYT4GTf95_Etu2PtlXBHtrqe0hyQns0tOnfM3rVP5tcnZPkpn-jqYy=
+QvyGf0OLkKpHGUpg8RnGVsZG9l5Ze3EjMTWg2qbfvxDJdK7aU0qNC29mBi2QEIYYj-UTMtKBNu8=
+c1-_nHCElLapacyMk4DjInqKmOigf6AdxqpqD0_vsVvw2oP2kWTicRmR_RTSthK2BQvF4IylDQN=
+55q0GtENnE8axBjVckkDJUeHbWJnEjrZ8nv02AWXaWfrC7HJqFt4sBlQeL5soRckoLWxxOAJR1X=
+yBjr5pBAjf4VdOWH-aFjZevNqicB_zNsw2as8eVznbtNb8PaEW6dCd_0gukiXhUvS_6z9Dj5PHK=
+Olp-6pzS7x56_EdYoADEqhYZMWeMniy__w0eKxeG5I0OiZ8X3OowBanakjTgpkZP6544ZQ9OjyS=
+Ovr3Og1hsNfxOnt1cfERrDgYjxAqN9yGnLqyr_bAMwwIyoHHIpYry3GTTmVycZyf1nwDmuEQ22m=
+UsBldBOxBh0Z0fZWz53DcaWpp-JL84r1eLMhTfQeXL6UYouRgAltFHMRfag26EK8ly49XgthR3v=
+_AAOZwYw56LEQvKBXueX-kV61ynN7F8B6VVDEVDsKtsJ5WfjWJOZH79fngdYgU5SZUX2ujKfmHd=
+MnffRC3wo3w15SyHOy2bLqIApqmN_bYTzJyL0N42SEg-j6DqgsCy2ppxXFGt_dw4nGaFCraqS9w=
+ZkcaH2MAyuKPS3v8QMqhIukBuLlM_K7Jaj8AgcEczz3AEN8vNqBh1k5hqFIUO3nsta8GAyE-tcZ=
+uEjDhbwA2zQ0HOnnvsjfS0SkD9eLBUva-iaL_buoTUndwDd8xJPzOsFUM0mZGt-Bp9x2tcPo0-_=
+aiFa3rRTUO0UCYUIW1xwZH7EWgZqIn_OBZqxY1C_Y2tH65558SeITuB09hn3fy_w-XRr9tpeZiW=
+kPxNuWVEgoJHbXEIHfYvf_tBSPscTQnwM1VqRww-6nQB56q0oGBSiTrKSNHJTZclEyjOr6gjf6K=
+76PYWjrGWT3rbyG1kVAGcZ_rkPnAa6WW8VENpMu8N3ULQQmSlcNbkARHQwETiu86JZfdw_I6gJ9=
+ThPgSYjGIsZZltXc6-wKCqbPFakNWZSz9EQB7yj1XeKsSZJSPPzye1IoPp1sfkm659RMb_XP_Ho=
+LXBVUbzX2-TOsj9T2VlmVgSld9PvQN7fqnm55aUb_LUG6xGEKcOclIZMZV5a2mFhBdjbWfKQnxG=
+lNM49e_U0X0ioawMDCn2tRWcS1XPvdHUeZBYlfg3rEJBAVdjWNsfh2sPtjwR5YlScumBZlBGfMC=
+PkngSoXfPYyxl_AMF-9-IMFWlIrRk0H8VBwZYEIv5vma7FC7kumHEhb44CbrDhhtpTXVaqjM286=
+CwN3GKDWXcralaBN3yiI_2sfEDl1K9MPfUTbJnBaSiXx780HcGCiZZoznaY4Xi_qK17i4xXFoaQ=
+rIGdwVyyqtliax_YsEkIdlyQ07Zvkhxa78iZWQCcmNPrlt5ypDIVhruPyp-PB5qGi0QkyAz0met=
+Ms8T52OF79tO3FFGiQV5LNDGI-RGVd_8u2lkDpktGHqahA0xsvcigzi4F10ayjs5mE2r3GOXq4J=
+ZhXoQglG24lr4th5MTu_059gjBO_ql5MlYDXnrgyLTQ7rMJjwx5QIQv1Pdvy4Og_qqKyph98RAO=
+RQul6r6Cm7peRbq0E-r9yuekSRpmlLUSkapu1l2uKyRkAjjdu3ZeY0AkUMza4oHbUrPkfO0jUEZ=
+NlEQlsuLByEefnJzmm_pqICnwOTWFVxpln8v8qASacAvLyFflvFDOaspQvF8XIUKzBun0a5TxDp=
+8LEzazShnVv1gWdwja4_RLxvXixdfFF6E3yF6WjUcRyxYFRM1MFMY2SonfKEJpboxLu5hi1z27X=
+fCWlXKc0TDZWl_Rlr5f-u_VhmW0wzIzrU8mPQlAp82rSSjUdlQcJFyODmnByIuoy2xYWCSuWN8C=
+Fgo7IMiadiu11HNVUwR2voJc_-APpkbjja3r722SchYXosamPaXjo5mvVFK8WjSeaUyR7WhvzPi=
+xq9rT_qTkM8vM3edZ0KnkjoOnjOH4mMwI6QWxQjyKA-q6_w2huD43KklmTp3nLWyu5kzJVrvf-u=
+_eST615ojn1TmBH0rxHgrlIyDSU2begIR09ZTK6gwcHDUIhKIGVne9fmnoPU3m6phymwnfTH6xK=
+dQEohCzTZGdGP2EorxUZ6r1UZBnmanES1RMoOsUYwe_rPV_a3MKLX5joexW7AgAM6HofvxcQVKx=
+JGiG-nx0r-vPNgJnG8iJ1m2F97CcuAyW-dscJ3-w1duwwyniFP3h7XBcpttciYHHncswcsuF171=
+OY30APMQ01U8bYDkwUQD9ggc-_MVg2NrNqrh9wN3yiFa6bAXYV2VYlETDYGSaAyyIXq2Pk3fsu9=
+imEvJno5EkCN_H8qc4NCorWLwUy83Xr1fJKTZnPT53KJT6xGBhkIYmfwfEj_nOvp2-yCkRAkSnI=
+Vt0nlPUo1QTrqTJ5Pfmg_cIX_fs5dX6G0Fhelpc0QlnePdJ3iveeTMpgfFTFhTvoyeOxc1ZOAMq=
+RM5V9Uh31KNtu_TNCc8lKYdX3qVJ0iR1ZRj0tNTRaXXrAdEzGM1ttpTzuAbuvg_fU7Y6up2Buz9=
+4mATw10DiPnvzDFB014iGTJYkXWFzS-DgLlr3wTkIUAk_cV8qZcdGabw2BwXqusEPkdf90D7eee=
+Yg2XY9oWmdV2CIMFtvK00FYkoaBi-5aFrtCCBoWadmpu9jk5NoEOFcinOeoCT_cxP9NoV97imXf=
+L4q4q1Lcbp0ujpH1ccOiZrZsLl3aCa5gwVk7BVxKae7u3RmXeB5kVPBT6XXSbAYFmrex2EgMBfm=
+-9p6WnuQb-eXPemeZJ50KNiFJQSA9QuwZs10qGQdVXaK9wMeBInY6YMoci9_Z2SKDlcVmUMzocU=
+CBStziABXSTTggFLAiz8QuZ9qMGFezyCuWP2r2yMo04eF6SnIKO35FFZiZqXR7XE168Nrn2MxuC=
+ZYdLciaO4pfxNJh03ZzD1ZBZMxWObzHtNQCgLIbZedFqVOHWjxugHptCrYIJMhm0TgQPg7AkV8E=
+Ic7ihqQ5PjBgrn3AE1_LT7vEdXvUgfIWjzRhUUY-cV9zkRGaRGB0Ekclxq1J-fySZYVuiiCcx2Q=
+3GAgmRH77AyUAUCM6HJHR50lEnfCH9vQZRozYnutS8Ya-AHZg8HawATmSJppVfQK3CHeAtkMOSi=
+kYYGwGfgEdIlDfoo-GMpniuocnN9wCPWZ7kRsDoGQQLpDlbgBD-m_OIImD2mEsVj7CB5YBwk9Ev=
+czbR1fjPqGfY2jBVBOSNx3eqGlWBQ2KStuHSZLn17v08OEYQVuWgBBwm8MANjcqIazKChJDHQvG=
+xn9dN1nbKPEBzT4KhSr0AldIkzxfFf_6LYHucAEjHfrk_1rycE5HRE_5jrjpgRqxdNkPA4XcFoL=
+LSElsJGEJzB4alVSfyxyD0p8HpRJd7vCKe9-pET4HW_OAlMIey9v9b7cdI5-j97BOTtU1pyzCvR=
+Hsz6W9XTVUM-bJXdW4a_4-YwD3RKaXFszushhLh73ER0gADG-K3esFYikpAeGjJ8PAz6MJTCsqw=
+ftk-yqwh8fFtteqJmaLHVttvamQGJRklfjoOzI1sog11PvPHhM0TQWOy9oQUKul2en-ioNslMx8=
+X2TL2gd6zIzBXVFHmYo3FteQZeSe5WLTgL6JOHyW9GCAwcSF1f94bnZP3Ey6Dheh2CuW9tMl-fd=
+PpcpQ4VGb2dQdvL8EEMMUmLgBROpPVEiG_c2XGi72c-bCLDH-i_MQpZ_FIuQ2O6oUW6np34qxAQ=
+SC4hndpiIKFy4GkSkd-12JzshpyNDbDkZcK5HGjyiPNmng-pCdqj4T0KYtZehVlhnhcg1b0eBv5=
+ZI4G4hiVKNy5tbeXKS-CmFeofa5pYk-ozZVhR1osKyvfWi6kq8QHCToGiuq_eBJOHl4nhVlRo8Q=
+_CxQBKkC4VOYOJIsr79nJ5PidbwghOSrS7wLiqC_-NXmCUOoJivLyYibYbqH_5xYQ9Jj-UpF86S=
+FHyDcq5ldzihGofGj1IIl8MZ_5WRDmCpQnhVxxyfJemX2EAK8Zh8Gk_cjEn4zAYrCaUg0QaeGpg=
+Y2MnvfLaqQPnCgYEGd1VBfqwBL1xLY9e3tg3xRnw71ZKeBLNE6QshXC-YRUKXuS-uYCN7JAFMsf=
+q1BSot9iUt6Jd5gAkmbZp6g1QPuDy4Y0Jc5xbQORd6MH_HwI5fxljFD4RepWdg5YuoxXWqKXZsi=
+sQoKgwWtu_8gHJFJpZwHa6H0FhJcv_p-FRbziK_6fsGLYxa8USSx68c-aUuHV-dZv3Mdtwf8uSH=
+b7trugzhFGcHfHq8uK6i3wETXEcB6LYbaKW6cCk_lj67WnaL0TWm3LsYfFoP9gNTxO1Ui-1rp2B=
+D6xnlDRqvywjO09JVvdudUhEtWUF-UvamleAdUyfkb_RmwikInWb-UL2APtnl6vIjs8FtsmNJkY=
+8Pw05l64ab2VwEojiTNajX0jxJPk4hAa4X2mIEOGoNAlOw64JWhr0Xd222Sexr_S9MfJIjO3z3p=
+1966kt6YSxWcvJmSr756A3zAXhOO_V-nJjR5oAGnpV1LDPchHTFXYpYsispPMpqe3sUbjtFTX8e=
+ulohBdbSHxUO307U1qvIXl2g9dwbvR2H4teU0QCbh4nl93ESInrjN8pNLaokV9J6HP3Ft5TRfcu=
+eZWDNc4kMJAbKBuJNnUgrJfEgMKt8X5hbCHRGSTjhC1jIfm4E92x5Ch-RcbgXqSrcmOGqCzVRem=
+-wc-taqwVIix_4Gwm_PQz7vFv7wVqhD9fkejkC6COAw4c8szjGK6ytRiInlfZ9oriHTy-MepM5V=
+UqgjZQkk_QtUs3PlWidvaiGiL5VaukytWk06CzKnoPGyTxG4R5s6L-Cy-Gx9SKkfyLmQTqlQh21=
+nfDzi8bziVd494YO8XdM3eG5pBwsZTQ36FK8e-xY8bONO6yT3UB2y4WHKZvSXFLZtl3_LcOcC90=
+I6t4Je-ySF0e7qzUJA8VHsAD8H5lmDp_2oIxLHApQZ2IOk8JDFx__3AIwMkfv5kJrlVHL84DQnb=
+BMfM6E8PGF4nntWp6GrTbIIqpmF4stUCfA-eB1wPqKoYMOfUaEnor5CxQUMsppO3YIOC1B69-pt=
+8fBADUm6JXUhdxBwDCg4OZoRkXJrAeBwKDt_ApIw6Rtdef6E-H5w3IFHoKcfTj04GtuwUERlSBV=
+4LBrELPq7xcjdiIXI1cN2jGwVPeDA54SxoTAYdrzOJokVGODyEGiIEF1hf20L_KLFN7XGZpFSH6=
+e-wxNKuibvxvY7Gl5WXIHO5VFI0FI9JbLlPHglkjSAUQ8nKT1RoWSommrFq-PA2cZWp26B8gE1g=
+_I_D_lnYqej14TDD6YC5kk6FLWM05Gfy6p4QMkVn9WgNc6OgXCmyj2qQpDrV0pzgSCdlX981Hra=
+19-EP84Hry0JwEqbAup0JpS7c-zCFVOizN5w8g9QBKSshjBSO7OWNECxtxMfxt4ZIQgykBCd5pn=
+BAu1X5YVwKddPFKfEj45tJYdVp2g59J-LEaXiTL_c9dEGIzTK_eTBiXkzEk1Xvp5_tWnWxwrm6a=
+hh3cwZUnxgXZ54sjvFSP9jJtdZ9PHSx_OaZ1yKi1NNTFdHDForQxA1DmM9Sul_J-p3hNEVhcXKP=
+y6K9fL1ioH6D4rAbYBZsvHt8ll_NkXslz3RWi7WzRzqQ4tF-2Ftv_RtmzLaFSjzLoIBSx1e9RyV=
+RK1lMm5dnfZgWV8wGR9o_GXEtMuZ2uoe5RRkowPcjEKVUXeWq9N5A4qpMhTjMgs3KEpNqxZaixd=
+gijYfWFWdfl0x35NR-4MHotVTF2llz5nQXxHn6PzJO_j60pDpU3pcIzHcAfv2d-60qp8I1fqk6p=
+ZOHBF6eCfcuvUXaE53Ab4jEw5n9hD8Xrw7EWl2PqulFx13_lR8SiSBDbRL8fllVcTlq6ixvLcc5=
+sJZ8hNPXxcPUfT8UzZzSYNRkFyh72zS9feGAiqhxp8kPVEueY-iApDkHFvxgrqEgppSOP0iKflo=
+1ygczKhJH6KYkRqrQWFjznmBy8Ud779vzRPSH0KDXp4IJ6lduFomf8V0CGgEUEapMjLSJdxOraY=
+ZesKc2k0xgJaDIRO9SFFERNewfTGzezKMlSfUCC0CM9Df6qTuqSwlNHhNum7l3MYs9Ss7kOosWV=
+sdprvY3tq0Mf9sPl8Gpb0W68qB4CZoQSknT5MqWnmwfBV0hWfrltfLacS0gxczrGX8Frh8OVYcs=
+L_pPUd8xhymjV_8F5QgLJyrCBVLp5btZw-zcxPa9EyE927H4edumXk_csD939xzXxYAt1uOCFW2=
+tkRBRqqsvdQ5tDwJ_XRQl4SdWHuuUezXYU-XsZCmP28VZIZ2N0VI1q2-7_GmN4aVQhpsj4vgIIx=
+cUdqwMrH0gB_t8lbA31wQc2rjC1lll-WZUgxnUJjz01mdAur2K29-8doWaqsd7nwYx8B0Ids26C=
+g20sTj9MH5Pk0sfhigww5-JW-nB1_-S5QzfnaYGlDk_7bY3BQ9Evwe3jz6n28pFZgyFzFRoKV77=
+4Z6klBdyrut7jTTbTw4iMqBC3lfsyktHeM9SmTe5Zw7U601a-g0kIM-aX_tsr3C1qTBKV5pVHJi=
+gOg-50Sr66Rrk5soV-DgwzadUizVdKeJkxc3g1VARpqciMEBIZYYx2FqFYbewdobsEBw8CWyKYE=
+lQ_oTB7qfHALYRiKAg0wpq56gKc9hUrGQ6SZhblFr6aSvBg7dAYVqjdlJV2OAbgyZVGS8F_ULzx=
+e1qYLq7cOsS6Uj6C0hEmJdDOrCw3wNk98bbk2zKNnOU5RoNJlEvCG060KfN7ZIE1Mn4hv8NYoAS=
+-bn6r6Qr-LKfTQ88_VF5eR0NagnrdrQZ_9p-0yTl5E1Zuu1pXsaFKKFom05tiblw4-aKrTdAxdS=
+haHJRkCU6dUO5QaQCkXkJp_pbLzxXSj2Xx47hx3xElQbCE2bSjDdh1ey90WfATsqb7jHmfkwRqP=
+eif7jsxI_isx6WJoacuU1prW3XYQ5tloHSKV6gC5Fek-U2EeK3zYCflB1cbZwZDvRw0xe8x5VDo=
+6xCXErv95e6dNm7An2FKFle0IBKZob3MdQvlwEApC15jRTtMCyapn3z47DjE0lSyscH85ODA0F9=
+7U0sT5JK-LF8FA8X9s93XikpuXmvYzgM-GpMJ5Q-3ksww0l9Asu_6_qqLZbiN_esxFNZR-tyNM0=
+cNRVm3-YQDuoSBsBi7qDLbOP3K4qpu0BpJFI5ETr1e58NxmW45Vp3uuwFZoaQdAJpbCf9FXx2c2=
+8lAWmNTLNMrrDo42tcQXSI13T3_vZGZ4HCKKgB-oVPnQgxcGRDrmeT_Iuj0cQ2JvD7kcmIFKUyd=
+fmajNqovaisoBdFpVLdpQMLrVxbM2wRfg09xhuW0aJ_LlmR803PaRLDeQHkR3xaTIqrPi1f0i-a=
+-8cjWWpWWoBkkEIguLKPrV5VM_jl99HHzmMXW7vmnqtMljw9VLxbVATlREog_VlChJPL49OENaQ=
+kvh3pHbJ_btG9LNoPUr3LiwiXlbigGoL0hHz8_igh8zNvJYF_vmVNxggVCLoPswTgbC48VYhwCy=
+dPuwnHEG5qc6idkR07p1eaEVd5dthk8AMQ0dVS2oG0jNQucgivHWexhIfL4cgtQ4lQcfKeFfkXI=
+AmCcJeR9Ypt3O83NcBTdSaQ8-duXW07JcwPrulDqUOZ4ZWXR5DfNRp3Hre0uQn_O03pHctTu28B=
+6Dm9KCLvTs2QbladIPnFbriQgijQSCXJ5dn9xpa2FdbPPIslN6m7Qw3ZpwvjtH5yMzBfF1VeW_F=
+tG3cic572wI0tbTxz8wugpC1nSwBbL9lYEW7YA_lQyYvVp4gZ6GwNa4l9rDffzxDrDzao34OJyP=
+1X8M2aEEsNwkXN48jDDfBUYc8qBWuBX8g7zB46-yiSBEzLw9CXV_5Wavjgy-b1WuxCrBcpJQQ4R=
+4z_UvsKPg0e1xMp9cxcJkyeZDbthoUibQENdeFxKpLsMGWcWs8-M8J6IP4A6tXtiDbB2pQ7tEap=
+iePFVI3RyfGJd948IgLmdZEGyarqjVoGJmpHOe-mulQwhUvyCpVu6-DEN9qKpBKTpd8KC9rDZ53=
+DcZbrw8jHTHgyGcHhhLs4W2VVMmuMo0oW4YEjyZNxACe7E-NKn6_c8ugnmzEGGlyprqy7LKJXD3=
+d4gHavucSdOU_To2Bn2NMypmNpMNMqelLnh2t1i8dKZifOXuUnJD4T1jfYGEjEajp3S91WoqG1P=
+03dJrIQRLmQtNPTaRnhdQr1ctK4U6dGIHami0Dqc-jCz_Jz5zW112ybijuhB2U3EQ56c1VjPFiI=
+SjHnDKYByft1PF_Jhq568lLhcyZwWuSLAOkpdlaeHGpzuqvcAQUOxQ6SbaDAZz0fqEPwK0i7gCc=
+ISwMhAYIemNsYVb1XouTlL2PeGudJVDjxALGdDhU01lHYyMKLRIFmpvS4jsXVBPj_4kzEt9R_Os=
+adaWBQjpw8v45s7gbp9JNfWnlAoi7qHXenQPDutxKUn3WWy-fYmNs4zz3mXQN2rmv87ddtuz9ST=
+ZlZ9sXtT0h8zaWmfpzkOS6nmM9rwKmKEesvAItRO05CQ6iaHW__WfH9CLgdvQgZQICHBgB6paEJ=
+0BMwQBSbCdss7919w_QH3ciSsU3U4XgJAD-HdHnbREKTfTRRak0I-5QLeFQJ_x5t6XEUb_ew3LU=
+qmx02HW2dzrlWJfAVkiJaJ6lHJdI1XgLcxEh1qIR8IWCRaXAfWyVdBQazGYV9YVsKQCMN0lU31Q=
+z-ApePCnM2dPkxOvtLn3Rvk06ZCb1i8Uavab87zVL5rATpvgDFzcoyFmY8NBv5MvpKzrxiE-WVP=
+PQhRPMtmn4Gt2vuB_TCzU9c3DKQDuI6LTroHwlr1VsvbHyULENTVUmWWOAcEIsbt6uIm4ugSdNS=
+dSiDC1RjgumC3glASLxplYyhFguwYgUJ-hdImY23lq2DUBCsc8O38iF-gdtI__8rB5n3Mi2O88B=
+uDpnN7oppgThe2enx1f5WO2l55FZHMJ5VCnlmUZEnM_Fp5TELANbxcHT2ROyK9yM54tUTqlnzmk=
+zmdhDGwZ9YR-iQ7YKs2OsnMtS7S671kc3Aiym1GJuGfF82Y0EoY9NHltiTs6dhXdKLz9zPnDH0K=
+a3RNv1cvOVowCqPzQjPoF1TaV0z_CgALiIcCoptCy8XLd7IJmSgi0ZEPSuBjVkoSw1K9uAOxtF0=
+KRVS11iRxFmDx4d7yYPt-nvvRFyknqI554ybCj-xOCu-xL3INOLWKf3o5LppS3jEsH53mzxRaJc=
+otBQTaIGzRp33vIWKH6zY5ewNKq4LHBuKBmeX21JeHoJZOb3YUV0odPGlL_xmjl1mv-4D8VxgBG=
+W4QdFedHOIOY5vCrSsmmtR0Zki1wiW8eakHn6WtbbX63mwODbAE6tF0etoR_D9DsDu4p4-Uu3Ln=
+pIxasaYbmzZZyyY1YhQbyo7uQs3B4fDpEvOTBhlPkzG27Vw6Jvu1iZm4GYdAgsvyFHzT5AKMRMx=
+aHngMIj756wyJPNWeJ9fLhzjUwIiyb4UYc2cvgCOpMxgi630mpztOfSeWBKnTKF5VK4Y0l-h6zW=
+mHlsjmtTfD842YFtybCqt60vObtlX7kIJUHpu-DuKuIOIlZW2x_goqCcfD4hjQPJ5trvudjMYeJ=
+Py-kUMT4oS64omOrofElFQlclgmd9fF2hILq3VNH54TTP-sxD7Q2BI-YQQO1xkfILFdPi_BgZW1=
+NRct4Kq6hNTFbsYaWUeVyMHjYkU3Musz2Me7TCv9wyjic0mrPgErgKTSmgVIzenM3fI9E6UL2c_=
+QV1xDWBbn8CGYTBf6nVr3cKLg3HYz5IZbSaj1UPkEwG_cFfi_tRlBEEBsiHbvb6b1L0O0OAFXjO=
+qFa0Wiy7pOJHLIVF3F-xnKEkrVwFrQko9wLHtgsCXNzx0XVY_jn-ZXQOTLu6lUlC9k_Xq_9VTBY=
+qXa7K83E-pwm_DiUX35zzDECcyw9_SIduO7kHxwCL8DbvFOwY4JgLXl07Oqs2r1tifmVr-q7We_=
+nPlLCnG7vF9ak_d3Vitfl-WsBYsxWPsOF7nxaJCVMQCEvqBxsH4bSi4axBzRJiUGaUcW9LOcYNy=
+ORssUTX-UxsyZz8XKsGr--Q8BCO9KOE9xHDJEnP5BIZdcMpbuTi7leWaL--0YMeF9Bt9f1dNHkE=
+40mjKsmFZ4qkO-SbqIAvey0ZEYEnwIny3AlsCgnG5cdvlPxxd65q9Chf_bsQI4Y_kouwspHl2gX=
+iP2Mjv5YdXYQk3uSA4DohwDKkD7Dy-55zDv8PB9Fvigr6a6ShhAyyzyT24NCPVJGizEBCbKrhUi=
+TraZvRh1zvquCgFOD3Fw1t9s2lqMPt_XcdZ-_YDZnNbKangIWHoO89AKe1ODax8P0V_yOcieUqT=
+HpVGVQrl40nsiTVWPf-bjs6JlncHCx98cHYHSr-lCgoXtjnOHumhc92jd-8gW4GP9ryDxGfFFTp=
+_qholW7VD2lVZyUKrCLtZR6jHCY2hv8Y7xRo7W8R7V9blyqfpAWb17pOB0Rw5hBx35JY7gRwEAa=
+7-fvZ75lOvILvfSeabQfMt3tT6cu0kw_CH-KXPd1Ym4XPZ0QFro_xWn6of164wqWrDyum5zpPK8=
+Ub16BPASawgH8yk-ZbywIBMeyOK9jGhpULCQfjXr-aXWrSm4i0Y4hhpMNFYh0CqxBX9adkNaBsJ=
+OIRAxnjyEgcxpp6lJFAIdOzVaS08z1RAdmSz9CV2K8wk7VKKfZC5OT5DY57d8b0BbqstKHisTSp=
+GhJkOH-yprPwDDhyI4WgK7B8Ed9XD5_zuzo0WEf2WG40zhX9uUN7MDoOEiZzeDuSg8_YCBAa2FK=
+wE3SlGlx7LqY2LtJBEpfXP7dcHgFl7KFITM3hhIo11p_UzyMwkrlPsMgxXT0-MSmK71Y-4DnuHX=
+Vm6LkGmzdEWe4b0p4__KaHU9gqvCVQogULz_0EJmaAfj0GsJXJr4LzCTZYjs-0-Fvn9x412uNd4=
+us4hBR2Cpxkvh1zBV44n4ibOoQzSCtvpdFyXXsc7oWB8D5h_8MPTMy9x92KHezxpuRFwDJV0Da5=
+Axmb-IkdCWCidID2r863dX6IGsyXGgSV3vNXZc1Eamf0nHDyorvenGORZ6v5CIuUDz06WaVBzu8=
+f4eJEBTsFmw8Zy9rBlEUiY0ZPlPjJdWYiAP7sBEPgcpNEABAlz0Hf_5XKK6Sj25vaiNls8cc_7X=
+4ovCkFYM0Db5j1yuptEyzF_3ApO7wzDKLG0xiFr1PasNvCGR_xsMhHnBX3SUWZwFBcHQL3c1YOO=
+xaZV_cnPJLkfGIQzxnjFP0yflU8y464dyayOlTrnXDaOrwMCmp8eUq72QYB7QkCPtaXNgq-A2jz=
+_BIw6YGTp9bdyTvUcYNFRAqAIz8fyomO41h9zQpFlYa4meqBDmrjb44qDCkY-_PufmJ5OlIbXa5=
+NX5IAVgVKEVNWYKMaunEaqbh6Ty1Q7hILdnG260fxN5xEnYVPxK5Wplnnq65Jtpc8Sw_woigJGA=
+sDnEcqUEKnltjpk7a912qDa-eudLEHCNPQ4y2oLIA5syPvwSrzknapwQ9C5O9ak-PTPkOgs4kOy=
+MsJhhVO0OOZ_JWgO_3KMNW4UL7O2POPDT9NJ9wQs6GJ5fVxPzNT_68ESuCgGiQnngMM73iDiTjR=
+aL3RVkKoj0TH589aJdXW-gQBv-c_Ne0nZK2ME8n8XQk2v85HrM21XUOFm_xJsL54uA_srFepuDX=
+fPOWfxpigO97FpOHjp-j9D2lB9_9icIIE8hT1As1E7phmFHiL3MLRUV5h9F8tLTRuMc9YDSu7Mk=
+HToptktKaN_9AujikM5Rtrnu28wHibzPKOiGVmoA6W851vsS2mYPqKUAqPJGqK104UKsdS8eWPo=
+PEiD4MTET2IpETvXhnzSA1tyocUpaJljmSKcor9H_k7KNgTO3TOmKlDT33pVzNIay86b8czXmFm=
+MutfPmfIAgT3sHNvzl4XzgvtZtBqS32Kdvt_UU8ZX4TxpRG0kg2i92ZeJweBzbmQCRgTYk_VUsa=
+6Doid1oKwE82ippiLaLWeVlAGQd_mDoQRj9cJX9nsPO6rGRlRE1Gw4fI5aT8WuTEAv17hDe8PG_=
+heeFCPcSDyTDUHNzPzO7FMsST5aXVHZMRW-JT1frR-npn2Ni2ggxIfx4M7A2EHqXrP8pAkfEbuH=
+tw8bQj_pVX8E72yisc5BQfCrlM_0yQNDZbwfL0V8W8Ql9UthwT1mx1lEI5y-qhNAk0YJyMeAPmZ=
+FQofhdosTp1K9g9AVgz2qiTg19hpo9VfxFRu9gcemBkRbkUap8-lNi8_4oYx1cPE2SPKPbIxV3O=
+BnrmMY1eu_Dmbm5v_9ZOSRvOhslbBc_BJzCPJJ8qW-H9eEmH0jCOC2G2MiA9gu2-9WB1Zh0HGuW=
+itEM3H1sdBc83EvI3VmB7yoVmrt4kh7uWmM2sQEIoVD4tp7He3TzACd98Ny5ddtcrSZl2_0nI-V=
+PZqH64YPu5IZxsxGivPLz_uEWCwugXgiOEij69G1FjA6Enb9NUqJV7z5jAm45hvkWlnaRzGtaZu=
+q4OrNPkIkIC7XDZyLVNluho5JamfWJKIUZyraDGnKRzFcRBgYraNIlRCZNGBrS5GIbuhJw13tTm=
+vYmzsrgsauIU-5ccmF6xyEXsfByfC2RKXwT7P_iUpX1QLeypRGm0rg4eUI_67d3wD8nPpRQ6lr6=
+NlUtmZgOCTyBfAlVl3whkROJcxFrL6sBy5B7GuEw7PeAzJPmu_dH00sVRo1fCTapBZcO7Qwb797=
+YMbXcWa_id09SAwTATtwhft5wGn9eK5oUkXzJeuMTyQHAa--GtTSWQZfhWNCLxVg5_mPUDTnqzU=
+tS20LsC4zKrCr3QVzxk91AzVhbVv80hi-8nJ1GSJyIRaoUs64N1H8peK9j4ltAzjZgTRC8_F_AF=
+5XE2yl2Z4UE4B1ab8IU3Wn_d9RhED2HpeR9PsY4HtaaXN7TWSPvYdv5yEhfobNljb2-9qPzesXA=
+-JthvSnlX_FesXvOco5ugvvxCwnpYN7Lc7vHsbFUWxjeLQNZIrOhMDChn0NRjAvO6rjY35kBe9i=
+SCU9_4W-Yfwju8x0tnkcqBHO6Je-HhMpQZedSyEkoxWFKsjayjU02IY8u2SiU6ccsvrzDHOsgUI=
+GgkFkhz-ycQcJcDXxOQJnVIUcWpJX82_mCMiHbhUYBsBmuB5BySzFKD6La8sDgUb42fDe9HyZWN=
+Y-Yg6AZ0tWhpL3p5jZyVwkZk0LnDfHrOch4MdxJlplEGdacIpmq2Rr2dbcUzLh_TuiyHoh7jftY=
+Ut9Q0P5SCUxBcii4j9zeub9EQj0e6afslDKlJL9kWICh7Pn6VRWtn_N0_hfa5RgEwWrhCF6Lxkw=
+cIvvOkXuo6DY0tgQ53_I8U9Iv87Ng1GzYAyzEQuImOeTB1NHU8XPPkoO1K09PmkiwenyQFzHY4S=
+0Foqv6iK26NdN8LgUMKpJ_92SgqYUZsvN4AZRFs4ptm3FrEwXaNumoQyXfMiltLa3daz8-QieC-=
+mn0Y-WPIbRVhvPG5L1g5FsjBquqSNNxpuipDGQDRjj5o02i_x442kN8paVPgBc_npR2z2znTWvN=
+HaWXbrc7Gf4IKJX3Zp2Oc4-mh5aUDwhy7IDkmkdpbXvpzXJOrm5AF_zqfmQeBuLo1Dml0fpqiIM=
+HslWScpO4S-yOkdv5jh8otxdKHrzcib0pWhu8-D8xNgOPZjAsHSRTnq18JY4lqQVNzsUmTXixYb=
+qf_vIwOPYdmhMsMCDC85kJDgm_KOf8UxrU5DojxxsAHbZlhWSj1GxvfLHDRIap9OhdAX7FTP_XG=
+VZ_DUTuvBJu50e656vVBMYd_E2yp9Aso7JNnLRU1QBw0qicdUFVmXahGQ__RyAhQnHfDS9vWQ9g=
+WPuxY62Oyl0AIbC450r6w55IQQEZH5UDCmw2lglgdVS56G5FEJGky5RCFaui2RyW7ROxNU3mpI4=
+jCFt9x7NlysXXvhE8ydZ55TIYQac_q4xvTIJYbAPBSutGIDn0Tl0Puzxsg1gVEpxFo_XxTZPYx3=
+bHtuJUJhqZBw-TywV8fRRVoUgaWUwJU4wLs65FihrxCd8g29jQv2JLj0E84096sl3b54UFhkL-d=
+ACf7mKM4T49E2bz23Q-_1OgL37ZYONKZkpha1U46aaEs3oGmlkStT42YPoSH5g3jiJV991MsAeb=
+47z2SeYUSLUu4PUjIoVt6_pi3o7lG5gCQRnwmjxN2ujSC3MbGLPvHAOouBMPxc5l8CSp__WxzD4=
+BcjVDW6GHyzhRZQuHbTiDUrBnDoZIrQEabXyyhj4QcnAVkdKAo-7sS0voQe_8un7M869axqIMWj=
+tL-yD995X-d5-T95o0hfihSE1sEOMGG99Yz8WhPDb1NjT43nyEM8_UmXzZtFg6YdVsCSXOsqQS1=
+J20zYZuouMuEZAXjXyyDKi11uAfLZ5VwXEuOcAeHxePkjLEMNro0k-1GZMsKlZFz5tZiXI7yfvI=
+iWF23MxwblG6gI0xgZKiJrdXAjx6MxSm4xzGFM-rJ57olS2ewqN-RGcZZNrVuYN7au3NDMGUCEx=
+Hqz8QRDA41kMCQJTbMYwCZUKiQ5ftEXMoIzgi3O7vHvp6ffJEyLC5jgAnJs-WBnTJv3eeZa3nWi=
+1M6OPpAF3854M5gNSnBj2F2u0X5vBXkDF2ONIdp1Pk80S18uq4F2EGWX52-rP22B0ls7xTNfA14=
+bR9jrzjnSV1Zc436-uYUflp7-667d5s0AjWP_6BMpAvUrYFPFsx7V8JQHZ-L96mFDrbmmOCRsw3=
+0_pZP-t-6vWJ40RML2w_bUxMrfQPUjr3GeM1VLTsikLpxaZIC4o_T9RwiHOUuEIxM2qL0ruIRBj=
+YZBo-E4eCxXUvVknhJqMzgQY7uveZn5qPieaCXYwfQFjCZQwfm3XmoaY21fTFef6HL2QMQHmXUF=
+4tYZ57LxMzVxoohN2BfDb39AckO6663XLmNnD_a9mq7xiHb-lC0nk0tK-KxHqiIA4YrdQcxNPx8=
+0NVpM6HQQIvu5MMX5TFJMP3gargIomd4QC8Ch3LzkKVx9nzcp3zJSSt0ocs3wFrZ0MXne6zblRN=
+YvntDRHwT-AonuXF2Os8lE5Ok4k0NN9q7y1bwQ-cauGJyjOM_6Su6hY-7B1E8jE8hG9xylz5pcQ=
+0Ojk1fE6h_fjIiU-bByvB_KELca3DkG8SMoAZ1Q463QtBUB5RaMdUSmnsqDg1fl1KQcVhmLiflp=
+-VcW3JYHuiJRBA-uvEjbi6LMC6Y9Uu8xJHsHq0YUTHosmBQvwj36oBxsg0O_iJAArWwSxjv6jC1=
+i2zdRFc2zh2OdgqO6pdKQOzNxIHYOTKU4s7mCyAVxlaC-WY6X5QZdbCoFBTDK_k77jW_7mZYLtf=
+LmPJNhB4kw8DNa38Bj8bPjoTnQ1t8bXNaA8CvidvaI9vLxCWSP_0h8ci0eiUy7ON75QjHlqZy0s=
+wI-Gn0Pam4ajNIaH15gkhYX2jdKX6k2VcGmrNbiGd6IVsWjzUvgyOYAj7ZQeOd_jzXNQKxmriUS=
+Hrl1UrVmDftPdRS5KMY41lqln-pUOBRo0VaIrC_IquuQ6RKmtxAL5p0Pcug7Bq-kiQOd1Qjkjql=
+gyiROHRBXAMgvik0b0NDFHyKHGEpjpM6KNSGJ_MTU0nkKGaH7yCNVHm_MRjCwnDBIyzFSqUPaoV=
+da0ihBns8Lk30xOQ5QK_B14zWO_2zpfdrvk7VgTqAf65f-CgLOYGe01bquGLp33-TNx3Nhebh0r=
+NHshrAuWe-URB_u-H-QsbjUd4ZCMv2VfAwFJJJ4IkJ2A8LUDNtvV3fylEpz2NoRDfMzc6daYsw0=
+8Fw9imxlN6RcS93pnYCNGzvF2QdxEt2daYMhl-dU9PaDOnzgrtYDi1fS7OxfOgsCH06iWFyPiWq=
+zKvJvSWuDBDDhqK6hove44oMHZuliPqU5TBPC6nt2K3KJRZnSK-7NiAadrIlHpJMW0raV7Jfa5u=
+qYtTe5vqa0NLCfvJJBC4XSh04jMilhrZ1UpMwz-3AtZKMSPUfTZQE4EZJJSFEebEpRZy7OkOkOR=
+VbG4E6KMRtU64Vge957hKsFtIbXgvAsj8Vss6dfLb-NbCXYCsCyQqCjhPw2-y5wRixuMgk8qjcB=
+YPUzGfez4_VqvfB05oYARmeL8ljFo_1tHaQSBuK-R7Cluq3uX-Ts4A8nIaO7zqH0XKc0ewcqeQj=
+yO2b63RxTNv0bcp6dr3WORzrBFsaUUnJeR3JrNreia4qtpbXrtJhsVN4L6xwHX4x4FDB04eSAJt=
+OEbrVAH1jYVBSl5c5zlCleiMmk488Wqtu_v9PAPzPf0sS3ljInYRr7Q9OEy-duNe6H7aAdC1pVq=
+8n7wLKrvEzS-rXzJezWlTMQrGnOAxsJNdlXE7OgIkQpsQZFHV6rDApoDccRfFgwODn7yGNpoCHH=
+MgTpNjp9QcVdTHnBwz-n6RLYocdI5uEP8p-WkiRM7drxxUrn8XaKs-c3i_vHBDEJYfYiRSBRPB7=
+FnqBPZARkfFLGJmOamFOvi6itkC_w_GilplnA3Y-ZMvQQBnZxI_w0tqIMzgsWEl1Nz9riMvipyi=
+taObrRuxZShQvRRSZjoDvFX1r_nT2Nm6TVH0xRijEolxd6wAHvJTTy2VMJ8RFnI7UwvodnW7IWQ=
+I5JROkKId2mfmPDWljm26FcO4E1rDlDngsHfrRkMgzj_NYyH-XcdOyzz13Ew66aVdndJF9HWa5Y=
+qFSokKAYFS6kQt56cdMxQOA66WnlrABS9zg3-yjwYdxAU2hTAopurx9-JnR7yqwr75heddZWju_=
+mufVqhCz9tcAfnvTU8nObZSPqcihUeyY3oaUiLfOoE5y2N937VifU8tvEiCc0d5RUgYMTfeHBVK=
+RZMxXBSOLzuixe4YIRn3V3bwsepLQBnZPhBHw61qigIG0iUQFRwDakmlLDy1QYxCP3R5XNsRzJw=
+66JwIBL_FpT1-Nvfl-j479EGCTswHiwE9HVKJmeeDYcKz_cCU3_apfgEAIkfr56qu8pgwfxOy-D=
+O-ldZvyG38unzDyTbUYlEYO_rE23UkPDSHfv0TAYH26g08bu5Ar5FmwoMhnQc6p7hQOJzMLhVVp=
+_6SZjcYLk_XgpbaJ4wxrCcosiUUy-KUiEdgTNh9GBMjgeRL-rwvVUQZTmZSuxo3T45Ta3KAnyfP=
+5ckDbAr9sRmQETCPYCHnyVDpKNn8zkqEaQM_yNVgKfd8cmJYznJGByreX9b-ic0yCuWu4Hm9mzX=
+GEt4f4S_I5dXCXqWCMqB8YV_soqWoDOxTuwukMGcl5O7BVLS3l1OGSzMPL7uCzK3YzaEMPv4h95=
+MTUMXzjp0T_KeCNJRQ_XXDxwW9N02p3A_90r_nV1eSa3m4-O9vEc-AkiFLfRqAMGn8ArED83Z_h=
+YHA7x7rANBqt1S1MH9LxsNA7NiEKWQoW-EtkPSok2XFC7LmPDfEkyqBC0oSKrDb6zq51yqbDIHJ=
+K8MQEBHFfGo0sI2IhQDgTlS-8XaOCD7yYC2LYXkKOqTDfxru5NNkk5ytElC45fbY4W2kEQ28WRE=
+bua68O_fSTV3f5cjzAO-h-0HFbDk8bnID1j23RRSzYCQXlQUw6x_iDZdXo74eUyNnVgxIt7SO6I=
+pnmlz2ND5LlbirZ2oyNGWCY3jLN9RVAtg6pY64eJ6BC2cthsucg8mnH6d8Sb59y96Ve4iuwmdzq=
+h66xrZmgmSZvXDvsjGiPNpf7MvKtuSe8AgTsvtaaJkqhJs8WvhF5sAUYXjdk3FXkFCUvnSxnSUW=
+NTPtyY0Si_-MTpzrz62U50j-IFDxOltj1KeOIJGFQSWSgLSDbgoUR4sr6H_Y41rtVX5T1vMc57X=
+nmiKiRPGNGtZpVMaONZh6bE8TUUAib-o039STxJLko6sW-ix0hRFE6NBybRiWaAsv2ff_ahVgyj=
+iLSLwh5a3sUpzB-dKDXlvxIZat_FDhOP3GTp2RzgzD5bYHLIIMlLQYD3-lqnwsoMxKbvdIgrjCE=
+6OozOJFOmJ8Xaj9RwXuCgqeQ6ehIEHM0tBCxuNcMj8gmIg9Rq3hdFdU7tU3mqlNDpZh8nvLKrD4=
+1uNvTnzi8zwGs6pkiCUe2eSoRAXNZ83O66dJzM3wCTP_NdGuWijRrk2gysXk6rRsI4HyT1thiPZ=
+bd9NVqGt8EcAcRnkLiU2daoAiIVVRpxRq9OrEoKMOhBOhJYMT7CmBf9Ku8bqRy8PtWiaN2Lr3Jf=
+kadlU08QMdAxdhdWGzvwodQPgYMXxV0xsGATLshTtmPTJyCqFgE5xMzZktA0EFTFx7h7FtMcO_s=
+qY-px1R7iEkbwV4I5-VtqzstNgbgit2870KKXX3h0TBS_LrkJnZb39Oov45ofZKrg0rdekxAJAY=
+yc_g9Yrqsx-9q5GXwNSiDnbgdWAsU1u3Q3LJjV8aEypRLuSXHVRTGnhwg_ufiPlbgQ39UipO6gL=
+xyxadbU3UZy7gJDIr1JI4INdcuN88RmibEaaOTR3-HPDrJp5sg5iIWyoC06yLUzWtc2wHlP2jpf=
+KlvTLb5jX1OdtXK16RjK8Sc1FgTmCh9atOZO59bYfPViNkQlT03Z7HtINY2oD3-vhdxgqieW6kQ=
+C-u7OFKtLIk7ou2u7iVsTMI3GYrTqcTPGsC6PPDvHKRdLPmRPN_PnZibiPYSdl1LFKNTc6XhOtb=
+8Aer3OmlCRAMAjpujRQKgbXhp-6klsRG6ZnIC0KVP45nhC94Nwq1V5n4Z8j-FV4m2DHaek1CZiy=
+S_AMMCSiREoudFhIJcCbsJwN7vY1r6ZaiqDbHK7uEEkEOBsUQ5jSNk-ubZg9ZexSetH-cvCUSyW=
+Q6cV-loWGdbCBnb3L12fkhT-Fyh9x7gHL3SkkDbbXAzeCrNJJ7h5vbP1UEhRcejoqEOlQmCBd1B=
+OAnUPPrylPMJiUph80av9rGQqt4voF3Ncz5sDVwRwDDrIkPiQ_o_QB2QsKWNnmmhEeI0dVmbZgh=
+kEDaeN8blAKbBljxhU2dv-z_SbNe-z3AXg1BMrpUWz79-AfGioQ6QcTl3TCWI4PN-SEpfazzs3O=
+SsjKL70mXMYHu_S1iFm87tUx6XoZOpjmegU2W6qWCL6_R-A4udiLHEzbdnrbKv9ivV6tlP66Sy5=
+MUVJ_mk5WpWj67yqwzaz0jBQjs5TPtSI7Fgh6VS4HPxf9q3YivB6VUg1MVW8eor8kBtxm6Y7auT=
+ByxWIn2Nt1y87VPZfGUPZhFvv8GGnlvyvb5GJNseXnmsY80dkH8X0e0S969aDSENQdbm68tyQDF=
+R-CcduYIkPDOA-MBzac7-8KEcKmeVVKU3V2Jd5YFG0tGKhWVuI7za0TjNp24xguw8fkLIi2bBgO=
+3UBTo4UVswffLaQQBcApPQlHsgoJ75rGGz-2hDoCtElgd2PomeqYB_cZ_gbXS9WBLfEiHR91gy1=
+BULUaKfQqR8feiM13gyVzs1vqwwvMSle6pta4nwJr99EWA5l7ZH7wMiXVm-Qhbiv7w2aEMcL7ns=
+qNNyeveFFOOWMabNEGhOt6OJHEsb2wiFgVwhiGRtoyu-V2_LHpIIfl6j6pwkIAxcaXeScuMBjcd=
+OkTQ0MDESuToEdPZWeukHPtb72bB2dxS-6U2QW2_q0JhW5afkrHLr8jZJSHk3tqFizYby2w9I9M=
+dSDctP2IfRw6l2hmk8DzXC9snE3EQx46BZj-qrlgjRZIHPb_nt1Tulfsufd05qmmDy0-3I654Qf=
+FpocCd9sqFLtemhkuDVwIYhtOvfVasbC6ckG-nQ7x3gS-0g45IQ9zyH4Nkf15U9CIHI_kgrLoft=
+YpnUXh8YRaa_ABy0ZJqCEdPmm7xWqqc8ENImV6c0LJTHVIq--578cpVS3prwKe-KPtNjYmAmNET=
+U0TXltknmkgCUb6PFg2XEnvGe_FSz8lprinP5kCbkEm-b6qE1sFePUjjYkKzN-LGKnteYvY3YZT=
+n8ij-YRKwkc4qwXDg5-lvUBHMjIXZK0kZi97VPkyxO0v-Pj-ClFPRBqVk5l_-J6rrX7u3k6-Fzs=
+0feYZj3OFMLteDegYZ-MsiqCJ0Xzu2slnazI_nASYcWxZKcQQmARasGDDqPIWw/4w7/J9C1MC-E=
+TKCETNRtw73XTA/t13/h001.2-l9LPPhtG7xlZW3KG509GI1-WS9bP3JDPcmrgsqFaY
+@guardian_sport
+.
+Today=E2=80=99s winners of our prizeless letter o=E2=80=99 the day is =E2=
+=80=A6 Admir Pajic =E2=80=A6 but prizes are back for the rest of the week f=
+rom Wednesday.
+
+RECOMMENDED LOOKING
+
+The final part of David Squires=E2=80=99s powerful series to set up the HRW=
+C, telling the story of
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDom6Up7NBgS48fUZgZf5ceWpUTnbF7VpmxeQmzhZm-yT_LPwcuwwrW4pH=
+yT9BOCM3445OAs_AjYYrmq_mhqQkut7rNZewl0QYd79Hxiv3IcC0WY9VJ2ZEB8PPriEVLvVaslb=
+XV9FErA5lVr6HmGuE0YFAL064L6hG31u6WxMalu0rnYumAwxj_JWbwcvqDbq4wz32voxYvuIoJh=
+Ig6q_xzZU_J3VEJ8smNExb6_aFgkhhY0_vHbc3kAjY1AlLAbJUce6wspPPKCNnAHY35llfHG4lK=
+UCOvQRMC8fAAzAe7gg/4w7/J9C1MC-ETKCETNRtw73XTA/t14/h001.c89ZS25RakGwYiiHqqtJ=
+bmXX9qH8h0RsEvZqy45xZDw
+Rupchandra Rumba and his widow
+.
+
+
+The story of Rupchandra Rumba. Illustration: David Squires/The Guardian
+
+
+RECOMMENDED LISTENING
+
+The Football Weekly podcast is turning Football Daily too.
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECimGXIZA1iejAIbhh-nNrWQTsBTW2QPxJQkOMcBV2_yMAgHcT9qDC7j2g=
+iMzOxzZjrTgrMaIrQX4mdWSLwqUbKvpYPhiG-3Kzrrh-NtEWX8iiuJTY6s_rFvl-iFw9FrruNE2=
+hSl-aMA8XI3n-Fjl6foijmU0O89nJ__5jZ8EKpIa66pQwasv2kex5DOgVqcAefRxoZCIVYTtgaF=
+BCxEMv45lMiH7MCzEoXS8HnsMjfLaANwjnY-utmOhz9E4ABLPIMJvy0X2IGNNEet5ccpz1ztBlz=
+aYh3FdsLaOXF-oK7nQ/4w7/J9C1MC-ETKCETNRtw73XTA/t15/h001.zvVVSptAcJxTV6iaS6Ng=
+h5NxocEZ6IEVtr0PB91apkM
+Here=E2=80=99s the first HRWC special
+, focusing on Groups A and B, plus: how did we get here?
+
+NEWS, BITS AND BOBS
+
+Celtic and Rangers never managed it, but Big Paper has landed a 10th Footba=
+ll Supporters=E2=80=99 Association title in a row for best Big Paper.
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEl33B1oii0a7B1Z7DbUtgg7tz5LLpjtQWcQr=
+BCILz3SJNiqmG39joXUO4umO-hDWRmMEbVl9atSXXgeCjz6rJm6ePJpUHpiWbYe87WZhtuWAEau=
+D7_Z1l2MK8LQniBYLoA-VLLu-6_Dsr1cttf9uJ67Y29kaFN3G-Kl0g4is8MDoVlE6Peiqpuzoap=
+Nw3x9GpmabH7DnMZs5luU_L_Xjz2VWoOzP-8ThfnBh_ssHoN5xcPaYSeCpvWMs3BXkARaYz/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t16/h001.V4lHxy5sGQzgS0ndQwwrsKakC6144-TuqZ424IcYjc=
+8
+Whoop!
+Barney Ronay and the podcast are celebrating wins too.
+
+Chelsea have appointed Paul Winstanley as their =E2=80=9Cdirector of global=
+ talent and transfers=E2=80=9D, which means that they=E2=80=99ve now procur=
+ed Brighton=E2=80=99s manager, assistant manager, current player of the sea=
+son, first-team coach, goalkeeping coach, head of recruitment, etc and so o=
+n.
+
+England have revealed their
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEktxKo64ccLG7L6zQMWSbrGaf3_St9oZuTxw=
+xBJ38EQaaWkUhaxYcKb3kW-NfpoOtSSH4_108jmCr7pFVxlvdYoDr3sm1v4xbxnI7CcjTjeybHh=
+bI3E53CuzO6GyZy79QKiq7Lq-PGIzr4vSOIMKgDi7_iJP-vXyIbnv5W-2vEkihDKeg4TPkPOmlW=
+JSlqHffHbKPDHV5IgM356z0Wf1tm3HPvWrNWX_99InBDvUCoAvuvyku6LheDfamRdzd8E3g/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t17/h001.Zulwb_0rRhKee--Sv4Sq41CvDavIaRRu5VQ5ePRQx8=
+A
+squad numbers for the HRWC
+, with James Maddison handed the, erm, coveted No 25 shirt which means the =
+Leicester playmaker=E2=80=99s fitness is not too troublesome.
+
+
+Prince William presents an England shirt to James Maddison before they head=
+ for the HRWC. Photograph: Eddie Keogh/The FA/Getty Images
+
+
+Aaron Lennon has called time on his career at the age of 35.
+
+And Ashton United of the Northern Premier League Division have offered to t=
+ake Erling Haaland on loan from Manchester City to stop the gigantic goalbo=
+t from seizing up while he=E2=80=99s in storage. =E2=80=9CIt just makes sen=
+se,=E2=80=9D
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSErkZkHtxqdOoDj2K7PR50YE-HsXgFCob5Ixz=
+issXKZf0U3nh_wzhEMDXlODprGaJENjtFOd9fmOM4_LFX3QTP2JMcD6mFtolEqSOel_Kaoyr50z=
+bJq9QTaxJZFWZwkiTWA89OM9qqK9PIv7htZKwzml0y7tzzSmI8Ox7bddg2t12G1C_qkXJv8PrZz=
+WXkINz4UEbPIxjSSSzr6hZlh3F0AdFFQfu00m_yovkHKc_Uhs0Jol7ivWc3WRelT99x7BRZ/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t18/h001.K15dy1AxvdYvS9aaOqb1mXfH769Vxh2TD5Ql28I87v=
+A
+cackled manager Michael Clegg
+. =E2=80=9CCity aren=E2=80=99t playing, and we want to help by keeping [him=
+] fit. It makes more sense than him playing golf for six weeks.=E2=80=9D
+
+STILL WANT MORE?
+
+=E2=80=9CGiving [it] to Qatar was a mistake. It doesn=E2=80=99t belong ther=
+e.=E2=80=9D The Fiver=E2=80=99s World Cup-winning colleague, Philipp Lahm,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEBYsb93GJSEF_C1-UhtUYc3WBy485gUl0ZOnK6lysuBFnMiiaF2cntsjY_=
+txRD4RGqy_bd8WhLa0hJHm-5F0menmrqooFc_D4xFvBse8LopP1dz2_uXRPR4HGTodW6a_S9L-c=
+MWljh2f4_fHQxpT8pOIoFpssZ8au9ubmuY64fztZLebOq0o9-ixb9M0pWdhkzISeS-JBvYaA73G=
+dD4nBDcbfQzFjKybxrnGUue3Eor6aLDdQmqjTzynEw0dNkixUg/4w7/J9C1MC-ETKCETNRtw73X=
+TA/t19/h001.wXaZNK5IMAAlFgjLz9yhLaxlNoZav9zmIFhCN1g7EcA
+on why he won=E2=80=99t be going to the HRWC
+.
+
+Stadiums of shame:
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEnQuVGEA4GRDUbQnn9K-DVqHHpJq3amXWnx2=
+0Gmva4K8_c-EVj-sVW5C1PisgYPmUbAVQdnHJsr5bKKq1LgQLyIfJIIwJ6q8Nx-BAgpKNVKp6nH=
+-o-uULNSjJBWj1At2L_Hc6Yo_jORpWJVIaKffGYMw0REKqQjhJJpD3REa7Ed-CH-5XnEbJP65Vk=
+RyrzR31MiJ84jB9cQdBMZuUm2OmceG8n_hgu649Md2Ydny0Q3CV5uEEX8GOAOk5OkQV9o8x_dik=
+WLt_I8ZJLZ5mqOaQUQ/4w7/J9C1MC-ETKCETNRtw73XTA/t20/h001.JdPp65SNBMys0cMoPNNw=
+5_8URmjaKij_v8CPJAHPaME
+the HRWC numbers
+that Qatar=E2=80=99s Supreme Committee doesn=E2=80=99t want you to see. By =
+Sean Ingle.
+
+
+Outside Stadium 974 in Doha. Photograph: Kirill Kudryavtsev/AFP/Getty Image=
+s
+
+
+Like 90s bangers at a Skegness indie night, our HRWC guides just keep on dr=
+opping. Today:
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEGX5DeS9JLM0qw1_52V0QW_ZD6b6eIVmz_kr=
+QNfaSDhEtyHmYBrWDo9yW3mSXK__n8Eot_uH07JIqMWi0wM-KmD5xpa4kIuFA0awBmr_8d2OFGu=
+SfwPzxplinhUyi0JfyOn_8FS1hkDgU6gGuWe4XHD7NDHYkUcUXPCeN1sfZTRIDChXPXeHG-TC4V=
+ZI1VoCngW6-FbLQSmMGlxNi67LoEw/4w7/J9C1MC-ETKCETNRtw73XTA/t21/h001.3Q7d7XJ3N=
+-cDgPwg2aVXIH1p8bvQuGMFfjcf3lAZ9IA
+Brazil
+and
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEGX5DeS9JLM0qw1_52V0QW_ZD6b6eIVmz_kr=
+QNfaSDhFv1OF0qPYg0pT8qqOhgrSzLhABaHLGhxSVfYQ0ts107ydTz92CmOBJgV0m1mZVxDRay_=
+lMiyFmkOKmTeiTCCVCQZoai14GFky2kIcTM0NFQByubM-n2DEHNOHTAKCVA170hLWP_Yjl9LFPt=
+-uqdXdPe0BHMZvdQaWzxb4yAf-vCQ/4w7/J9C1MC-ETKCETNRtw73XTA/t22/h001.6SYQyNKNH=
+ghSrFPJ_M60DXp_cRBXd6a9azC4AotwRdA
+Cameroon
+.
+
+Barney Ronay on Cristiano Ronaldo=E2=80=99s interview,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEgXuhWEKg_IQoaItDsz0aVkzb6MuRtRqCGEg=
+nuaw5DSLlsgSlEE08d6BrVSK0rlDpTzSfsTz8mIyfIyNNp-jrT_ZepHY4CCM-e2jlaRNg_hc3Mp=
+NZjZ-cU-OVMVIb9qpQbMcLtgpR3lb7vpkeY5iOrCNUScK_FsqQwfU3vApk7YujcQU3kwgxqgjf1=
+1704oSbNUN85P-lE_F9rbx8rOJxpNAGn8GfapfA5jeIdNsEUhFpixU5t-0U5O1WUCMPyb7LxkyW=
+qh_jcuQbXJho5asVfA/4w7/J9C1MC-ETKCETNRtw73XTA/t23/h001.ZoUDQ70HdAxBx3mXnxmq=
+AzEkY_mVao5jvVa_URSI-KU
+aka: SI-U-Later
+.
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECnAs-OF_4HlpIBAhCduXoVYaOdkX5Gf7NROLIiqpRj2NId7-DdSP49-eL=
+4V_kY5T7bcl3YT8ERLkuAOmYtd1ZOZnfU-pI65SM5P-s8RYgdIIC74-oS_4evJmBKIAp-cVUh8A=
+PU7YpNlKidOQhoU8QVZJkWk5QEWnX8VFrqbXaxkSVp0JnZzdhftrytXCM6hfMfravffbLzNTw9v=
+vuaqsOS3CLWgw6zT59rnfHvhNYclgxidoYbGzt5FafyeTxn-6tRlurfvkyLxA0ndunP_Ish/4w7=
+/J9C1MC-ETKCETNRtw73XTA/t24/h001.1iDIwXdbqQd6VSeB7h8E4sQ8sjwTCLe4Gu5tG_IMxT=
+E
+HARSH
+?
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRnvVgImmc_SMdu_eb1FnnCZhugBQC12VM-o8=
+KRMQ-YPWJN0dZP0PShb1KGOaw-ShAC7-UsKxZaxKA3VEEGDCdaf36Pi-H-dFRZiuyELRvaTU5Gn=
+bDzgV4DEyRPhkNfmWMpGTf74qH-zwaMLNCjBS_l6nHbMBur37nnn4d4UufSbo/4w7/J9C1MC-ET=
+KCETNRtw73XTA/t25/h001.SgABhAr80bWc190SsRBC0REtw0a20JCKIUkWhOH-RAU
+Manage your emails
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01EppyvGETeBl6q8pRHQpPnXT70flQWGuE_Gdb39PQ=
+KswWa4CKswZStNQ6C7U705XTvPtUX1ytwdIqM-9ciCeleLz3amasF83xjyEV5DQXDPWkEILWNzs=
+FnlVlXtuyOLoWxZhGa/4w7/J9C1MC-ETKCETNRtw73XTA/t26/h001.Rb5Nzxxfsv2VTEo7_ZDh=
+rdqOU5WxcjqtIRiLUkjoP3I
+Unsubscribe
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEQ4CMBn5lxsH9-PgA1oxYTG-pQeO6rHCqy88=
+QrKbY0oFo3nGb520OHI1oai3nAt6EZHHFcFNgi5TUR2GGXQbNSKbDsVa0zgiU4YdFNgHy3BHDCD=
+aa0Z0AQYk5aLwS2qRiG8-yJJq9gbKfl2IVcCNpDBzFtZQ6caaKKvvSS8uq_GGo6QIGtQSsB6Vdl=
+NNhSiuiRsxVrt5tJoJgJOwt_DztdLmXwCnO0j4Flv2LQTYf3SQ/4w7/J9C1MC-ETKCETNRtw73X=
+TA/t27/h001.HoqtEAFcgWt27sY17b-xnNZJkA86WXTuf-KCL9dXvNI
+Trouble viewing?
+
+You are receiving this email because you are a subscriber to The Fiver. Gua=
+rdian News & Media Limited - a member of Guardian Media Group PLC. Register=
+ed Office: Kings Place, 90 York Way, London, N1 9GU. Registered in England =
+No. 908396
+--496eb197ee384a39ac9d76ad5e48186ee50c7d8397116be33456b4122e97
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"en" dir=3D"auto" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns=
+:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:o=
+ffice:office">
+<head>
+<title>Another reign of error ends at Manchester United | The Guardian</tit=
+le>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+</head>
+<body style=3D"word-spacing:normal;background-color:#FFFFFF;"><img src=3D"h=
+ttps://ablink.editorial.theguardian.com/ss/o/u001.OMpll5AjohZ3LgbA8XhVqA/4w=
+7/J9C1MC-ETKCETNRtw73XTA/ho.gif" alt=3D"" width=3D"1" height=3D"1" border=
+=3D"0" style=3D"height:1px !important;width:1px !important;border-width:0 !=
+important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0=
+ !important;margin-left:0 !important;padding-top:0 !important;padding-botto=
+m:0 !important;padding-right:0 !important;padding-left:0 !important;"/><div=
+ aria-label=3D"Another reign of error ends at Manchester United | The Guard=
+ian" aria-roledescription=3D"email" style=3D"background-color:#FFFFFF;" rol=
+e=3D"article" lang=3D"en" dir=3D"auto">
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "the-fiver" %} {% assign utm_campaign =3D
+				"TheFiver" %} {% assign CMP =3D "fiver_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td>
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE EXCLUSIONS START -->
+
+
+<!-- SUPPORTERS END -->
+
+
+<!-- SINGLES START -->
+</td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"Football Daily - The Guardian" src=
+=3D"https://i.guim.co.uk/img/uploads/2026/07/22/Football_daily.jpg?quality=
+=3D85&amp;dpr=3D2&amp;width=3D650&amp;s=3D38c2799d19ebd2d966f5426bc02ce45d"=
+ style=3D"border:0;display:block;outline:none;text-decoration:none;height:a=
+uto;width:100%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></t=
+body></table></td></tr>
+<tr><td>
+</td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"A Manche=
+ster United fan protesting against the Glazer family, Ineos, Omar Berrarda =
+and Jason Wilcox" src=3D"https://i.guim.co.uk/img/media/d1df6abdfdaeb44b064=
+8c755704221f059c2d660/308_0_4487_3589/master/4487.jpg?quality=3D85&amp;dpr=
+=3D2&amp;width=3D650&amp;s=3D85a5e020aff170237c890861a9727322" style=3D"bor=
+der:0;display:block;outline:none;text-decoration:none;height:auto;width:100=
+%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></tbody></table>=
+</td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<div style=3D"font-size:14px;line-height:17px;font-family:Arial, sans-serif=
+;font-weight:700;color:#0077B6;margin-bottom:8px">01/12/2026</div>
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 0px 0;">Another reign of error ends at Manchester Unite=
+d</h1>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 1 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:0px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:16=
+px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, s=
+erif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr><td valign=3D"top"><span style=3D"font-size:24px;font-style:italic=
+;font-family:Georgia, serif;font-weight:400;line-height:140%;color:#0077B6"=
+>Niall McVeigh</span></td></tr></table></td></tr>
+<tr><td style=3D"border-top:2px dashed;border-top-color:#999999;background-=
+color:#FFFFFF;padding-bottom:8px">=C2=A0</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">TO ME, TO YOU?</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Another day, another high-profile departur=
+e at Manchester United. Jason Wilcox=E2=80=99s <a href=3D"https://ablink.ed=
+itorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneH=
+EBgtjhYSJYcaNsDra0BxnPgrbuhOwMJNdwozP3Ve1UHmX4KzVZu-gXZzWUZ-pHzRcusAnHiyGdE=
+NC0m13eW7Decmd8RqxUd-orWNAUxpiH2pk6_QgQLJnWqEYQu4pMf8GKQQrEn0Sl53g2Krve4FN2=
+34vTMsf4UrgX82HOR5rnYedYF1h3soIqifo-MxLMIJ7XXj9bn5R49D9GI6SgcUkbBArjU8_Ek9E=
+7Dmf0lI3M0M3DNLQcLcs9vDMX1WcUhAXiSg9-JSRSwCZVBIcqIf-F0/4w7/J9C1MC-ETKCETNRt=
+w73XTA/h28/h001.BTI_Z6oZUQGsTWNDzoqLUxsDuFiDNHab1fGQMROxd2Y" style=3D"color=
+: #0077B6;">glittering tenure as director of football</a> is over, but he l=
+eaves them with a squad tailor-made for a relegation battle and all the upw=
+ard momentum of a wet bag of cement. Wilcox arrived in April 2024 as a tech=
+nical director and quickly became the boardroom=E2=80=99s alpha disruptor, =
+usurping fellow elite thinkers Dan Ashworth and Dave Brailsford in little o=
+ver a year. Having watched the Ineos brains trust hand Erik ten Hag a contr=
+act extension and then sack him 116 days later, Wilcox would do things diff=
+erently. When he hit a roadblock with another uncompromising continental ty=
+pe, Wilcox <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw=
+_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBjH7mDHKy8NLTHPhsGN9KVXtZCp3ko5-D8d=
+OXTRHASivNxXC__olyKyl2uU4sOMFtjwIuro3-inoHO24IABfBujMbP2vZX6L_Su3oY6pjAVUVr=
+nmYSHNr_kq6yRpPsJSKXf8hz9lrP-Xa9nKYI1ZlXSHwtcGqVHBxLwCc9ovRXVTvd4jVGZa5aql9=
+O3o_9yFCm6lZCM8hP-Ux8CuFkG5RVtUEiZXziIJ2KdLyVXFzTGJ0OI_qEFhoFStu_yHHRa25SA7=
+IBtG1mWvZyi4ov77SUNsmey6WU3J9QqvRVIGHvzQasIFkdCYYHmoYpxJs4LzY/4w7/J9C1MC-ET=
+KCETNRtw73XTA/h29/h001.HiRGdbvROBywc9d_ZaZ65O7ybaw3wFdrWR3o9c8fZPQ" style=
+=3D"color: #0077B6;">bundled Ruben Amorim through the door marked Do One</a=
+>, perhaps bellowing =E2=80=9C4-4-[effing]-2=E2=80=9D as he did so. In came=
+ Michael Carrick, who started very well and was handed a shiny two-year con=
+tract, only to be sacked 174 days later. The aforementioned rotating door s=
+eems to be the only part of Old Trafford that is still working properly.</p=
+>
+<p style=3D"margin: 0 0 16px 0;">Carrick was still shuffling around Carring=
+ton like a ghost in leisurewear when United prised Mauricio Pochettino from=
+ his cushy Stateside gig, but the new manager has kicked off with <a href=
+=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18I=
+RyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgrtoJtFn_siZKCp_h9y0z_bXqBscx62y=
+dtMlzzM5cd1HvCqkDSf7r0DK6gCJbCXM-chbkjWKZYqmUBUeDAR9wI17yHbrHmapDo0wELb9Lt8=
+brf5yhYBYV23eqxzMHsUSn1vq5SZ-oGib-sJo76TVgwVN3X7Oo-rJVVUsrFjjjdglKKRNrFfWo7=
+KXJna0QcUZIfNfRAmfywUDWyFmAAuKJRie-fatetv-lmM-ZoQBx_ek/4w7/J9C1MC-ETKCETNRt=
+w73XTA/h30/h001.5yXXSPimeH5iGyCfEEKoIeafrUK5no2N0vNNG09TUhE" style=3D"color=
+: #0077B6;">consecutive</a> 4-0 <a href=3D"https://ablink.editorial.theguar=
+dian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsD=
+ra0BxnPgRZ9qF_Aboe6rZ1R_xv_HXh5Dd2_wbw4Gz9GQH81lnxeiTc7HxK2gUwDD_iwgSLozZrL=
+QE8lRCBXUH4RUd5b7bA7jDPVIPUE01HJqQNJQk_KbZkxm0qcli476RTloqpQb5gMlIDKyGc3gGD=
+IRLlJprRX6MospZ9C5B4xJMQXzugi6exAAiO-baNd8goxVSLe3fKHxRHwK9S4GG89Z5Ds3hWUBt=
+2qduHqspe-Mh8dVLvQ/4w7/J9C1MC-ETKCETNRtw73XTA/h31/h001.Lvk8aCOad_CxbHLy-Y-u=
+IESHZJCMaRQicgwlXio2-uA" style=3D"color: #0077B6;">Premier League defeats</=
+a>. It=E2=80=99s now December and United are 19th in the table, the only cl=
+ub out of 92 in the league pyramid yet to win two games this season. Saturd=
+ay=E2=80=99s schooling by Brentford led to fans berating Wilcox and his sid=
+ekick Omar Berrada, the ovate former Manchester City suit whose stock has f=
+allen faster than Anthropic. One bad word-loaded clip doing the rounds offe=
+red a neat precis of United fans=E2=80=99 feelings towards the hierarchy, w=
+hile a banner in the stands depicted Wilcox and Berrada as the Chuckle Brot=
+hers. Which, if anything, is a bit harsh on the Chuckle Brothers.</p>
+<p style=3D"margin: 0 0 16px 0;">A rough day, but was Poch about to panic? =
+Actually, yes he was. =E2=80=9CWe need to stop this situation that is like =
+a snowball coming from the mountain,=E2=80=9D <a href=3D"https://ablink.edi=
+torial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHE=
+BgtjhYSJYcaNsDra0BxnPgwivBHxEQrpmMpwwENftrcE8OTUUd0TE-Ay2xjLM6QAz6QfYDblIHv=
+lC1mXK4d7BeoPRpX3SH3K3-JWnjaH4Xkrg9FHgFIAr8BTdaPoHvDy7ZX54p_QbGd9HRbNkMy69a=
+ibZtuEW2hSTAca7hHBimcaRscTYixDZEaC_hgemArvgA18hXfqzYfRb54j9o5jJNI0ie0DpgPDt=
+E-nkJaffi7p80uy87NdVoq2CnkYJdbiWkPSnqBudoDANeGLzaQ3MbS4k9iEPHx09rErCMYPOUsQ=
+/4w7/J9C1MC-ETKCETNRtw73XTA/h32/h001.5jP915_PmuScRuMPQ-EH70-KXB9I614fZyfPyw=
+u0JP4" style=3D"color: #0077B6;">he warned</a>. Why, this giant congealed s=
+phere of mediocre footballers is headed straight for Old Trafford! Big Sir =
+Jim Ratcliffe sprang into action, noting that this calamitous downturn bega=
+n in July with an alarming pre-season defeat by Wrexham in (of course) the =
+USA USA USA. July, August, September, October, November =E2=80=93 J-A-S-O-N=
+! And so, having played a key role in spending the fat end of =C2=A3500m to=
+ make the team much worse, it=E2=80=99s Wilcox=E2=80=99s turn to carry the =
+can. But why did it take so long? Perhaps it=E2=80=99s because, in addition=
+ to his three England caps, Wilcox also has a black belt in judo. It didn=
+=E2=80=99t help him much in his wrestle for control over transfers, won dec=
+isively by Pochettino. Now, barely three weeks after flying out to Monaco a=
+nd advising Big Sir Jim to sack Carrick, Wilcox has suffered the consequenc=
+es of his own actions. It=E2=80=99s a fitting way for his reign of error at=
+ Old Trafford to end.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]-->
+
+
+
+<table width=3D"100%">
+  <tbody>
+			<tr>
+				<td>
+					<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"=
+ role=3D"presentation" align=3D"center">
+						<!-- Padding -->
+						<tr>
+							<td class=3D"img pb-20" style=3D"font-size:0pt; line-height:0pt; tex=
+t-align:left; padding-bottom: 20px;">&nbsp;</td>
+						</tr>
+						<tr>
+					=09
+								<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"0" align=3D"center">
+									<tr>
+										<td style=3D"border: 5px solid #052962" bgcolor=3D"#FFDD03">
+											<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" role=3D"presentation">
+												<!-- Hero image -->
+												<tr>
+													<td valign=3D"top" colspan=3D"3" align=3D"center">
+														<a href=3D"theguardian.com/FWPrem" target=3D"_blank">
+															<img width=3D"128" style=3D"width: 100%; height: auto; displ=
+ay: block; max-width: 600px; " border=3D"0" src=3D"https://cdn.braze.eu/app=
+boy/communication/assets/image_assets/images/6a901045e9f46e0088495dd9/origi=
+nal.jpg?1787826245" alt=3D"Football Weekly Podcast">
+														</a>
+													</td>
+												</tr>
+												<tr>
+													<!-- Header -->
+													<td width=3D"100%" colspan=3D"3" valign=3D"top" style=3D"paddi=
+ng: 10px 10px 0px 10px" bgcolor=3D"#ffffff">
+														<table style=3D"width:100%;">
+															<tr>
+																<td align=3D"left">
+																	<p style=3D"font-family: 'GuardianTextEgyptian', Georgia, =
+serif; color:#000000; font-size: 16px; line-height: 24px; text-align:left; =
+margin: 0;">
+                                    <strong>The Premier League of podcasts =
+is back</strong>=20
+																		<br>
+													<!-- CTA -->
+													</p>
+</td>
+<td valign=3D"middle" colspan=3D"2" style=3D"padding: 20px 0px 25px 10px" b=
+gcolor=3D"#ffffff">
+														<table align=3D"left" role=3D"presentation" width=3D"100%" ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%">
+															<tr>
+																<td valign=3D"middle" align=3D"left">
+																	<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" ro=
+le=3D"none" align=3D"left" style=3D"border-collapse: separate !important;">
+																		<tr>
+																			<div>
+																				<a href=3D"theguardian.com/FWPrem" target=3D"_blank" st=
+yle=3D"padding: 10px 0px 10px 10px; background-color: #052962; border-radiu=
+s: 40px; color: #ffffff; font-family: 'Guardian Text Sans Regular', Arial, =
+sans-serif; font-size: 16px; line-height: 24px; text-align: center; text-de=
+coration: none; min-width: auto; padding: 10px 15px; -webkit-text-size-adju=
+st: none; white-space: nowrap; mso-hide: all;">
+																				<strong>Listen here</strong></a>
+																			</div>
+																		</tr>
+																	</table>
+																</td>
+															</tr>
+														</table>
+													</td>
+													<!-- The Guardian Bookshop Logo -->	=09
+												=09
+												</tr>
+											</table>
+										</td>
+									</tr>
+								</table>
+							</td>
+						</tr>
+						<!-- Padding -->
+						<tr>
+							<td class=3D"img pb-20" style=3D"font-size:0pt; line-height:0pt; tex=
+t-align:left; padding-bottom: 10px;">&nbsp;</td>
+						</tr>
+					</table>
+			=09
+			</tr>						=09
+		<img src=3D"https://email.mvt.theguardian.com/1.gif?identity_id=3D1357914=
+5&amp;variant=3DEditorial_FootballWeeklyPodcastNewsletterAdAug26&amp;send_i=
+d=3D6b0eefb8f699f5e7496b7b2671527b7a&amp;position=3Dfooter&amp;" alt=3D"" w=
+idth=3D"1" height=3D"1" border=3D"0" style=3D"display:block!important;heigh=
+t:1px!important;width:1px!important;border-width:0!important;margin-top:0!i=
+mportant;margin-bottom:0!important;margin-right:0!important;margin-left:0!i=
+mportant;padding-top:0!important;padding-bottom:0!important;padding-right:0=
+!important;padding-left:0!important">
+ =20
+</table> <table role=3D"presentation"><tbody><tr><td><div style=3D"height:2=
+0px;line-height:20px">=E2=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">LIVE ON BIG WEBSITE</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Join Niall McVeigh at 5pm G=
+MT for updates from Ukraine 0-3 England in the first leg of their Women=E2=
+=80=99s World Cup playoff.</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]-->
+<table role=3D"presentation"><tbody><tr><td><div style=3D"height:20px;line-=
+height:20px">=E2=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">QUOTE OF THE DAY</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">=E2=80=9CWould it do us goo=
+d going down? Probably not financially. So yes, [I=E2=80=99d rather] surviv=
+e relegation =E2=80=A6 in this day and age, we wouldn=E2=80=99t hear the en=
+d of it=E2=80=9D =E2=80=93 teenage darts supremo Luke Littler claims he=E2=
+=80=99d take Manchester United staying up over a third world title in the a=
+rrows. As someone who has actually paraded a trophy round Old Trafford in r=
+ecent years, he also said he=E2=80=99d =E2=80=9C100%=E2=80=9D give the squa=
+d a motivational pep talk if asked, which =E2=80=93 given the state of the =
+club =E2=80=93 could happen.</p></div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Luke Litt=
+ler displaying the PDC World Darts Championship trophy at Old Trafford." sr=
+c=3D"https://i.guim.co.uk/img/media/f56f7dfc5df486466d6020a054e8b2e905fcad4=
+0/0_0_7457_4971/master/7457.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&am=
+p;s=3D047e125fdb98b0248c15a637c158c6a3" style=3D"border:0;display:block;out=
+line:none;text-decoration:none;height:auto;width:100%;font-size:13px;" widt=
+h=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Luke Littler displaying the PDC World Darts Cha=
+mpionship trophy at Old Trafford. Photograph: Ash Donelon/Manchester United=
+/Getty Images</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 4 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">FOOTBALL DAILY LETTERS</h2></div></td></tr>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:0 =
+60px 10px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:22px;"><img alt=3D"quote" sr=
+c=3D"https://i.guim.co.uk/img/uploads/2022/11/17/blockquote.png?dpr=3D2&amp=
+;quality=3D100&amp;s=3D9610f58be45a50b23f088ff688c98a3b" style=3D"border:0;=
+display:block;outline:none;text-decoration:none;height:14px;width:100%;font=
+-size:13px;" width=3D"22" height=3D"14"></td></tr></tbody></table></td></tr=
+>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 60px 10px;word-break:break-word;"><div style=3D"font-family:=
+Georgia, serif;font-size:16px;font-style:italic;line-height:24px;text-align=
+:left;color:#121212;"><p style=3D"margin: 0 0 16px 0;">I have been wonderin=
+g why no one has come up with an appropriate name for the incident of the =
+=E2=80=98obvious=E2=80=99 handball in the Arsenal v Manchester City game. =
+=E2=80=98The Hand of G=C3=B6k=E2=80=99 [hand of Gy=C3=B6k, surely? =E2=80=
+=93 Football Daily Ed] would have been appropriate, particularly as his rol=
+e was to avoid a goal being scored, rather than actually scoring himself. T=
+his was not the first time that happened in the game, albeit the other inci=
+dences happened in the opposing penalty box without support from his hand=
+=E2=80=9D =E2=80=93 Nigel Sanders.</p></div></td></tr>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:0 =
+60px 10px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:22px;"><img alt=3D"quote" sr=
+c=3D"https://i.guim.co.uk/img/uploads/2022/11/17/blockquote.png?dpr=3D2&amp=
+;quality=3D100&amp;s=3D9610f58be45a50b23f088ff688c98a3b" style=3D"border:0;=
+display:block;outline:none;text-decoration:none;height:14px;width:100%;font=
+-size:13px;" width=3D"22" height=3D"14"></td></tr></tbody></table></td></tr=
+>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 60px 10px;word-break:break-word;"><div style=3D"font-family:=
+Georgia, serif;font-size:16px;font-style:italic;line-height:24px;text-align=
+:left;color:#121212;"><p style=3D"margin: 0 0 16px 0;">Somewhere in the bow=
+els of the tech world, there is a bro who has been watching all the weeping=
+, wailing, and gnashing of teeth over the latest VAR outrages at the weeken=
+d, and they are going to propose a solution that seems obvious to them. May=
+be they=E2=80=99ll sidle up to Liverpool co-owner Jeff Bezos at some confer=
+ence, talk football, and then lean in to whisper: =E2=80=98You know, Mr Bez=
+os, English football doesn=E2=80=99t need <em>Video</em> Assistant Referees=
+. It needs <em>Artificial Intelligence</em> Assistant Referees. If you can =
+make that happen, you could be the Saviour of Football.=E2=80=99 When you h=
+ear that proposal made =E2=80=93 and someone <em>will</em> make it =E2=80=
+=93 unplug every computer in every office of PGMOL. If you think VAR is pro=
+blematic, imagine what AI Assistant Refereeing could do in its place. Then,=
+ when you quit shivering at that thought, call up your favourite director o=
+f horror films and tell them you=E2=80=99ve got a great idea for their next=
+ movie=E2=80=9D =E2=80=93 Peter Rehwaldt.</p></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">If you have any, please sen=
+d letters to <a href=3D"mailto:the.boss@theguardian.com?utm_term=3D69c6a4d8=
+b3bfc791c6ed7b366d271ebb&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&a=
+mp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D69ca87fbedf7fec0=
+3459a8e02d8586c2&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_m=
+edium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a15ae6fde895db943165ba5=
+94d212f6&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3D=
+Email&amp;CMP=3Dfiver_email&amp;utm_term=3D6a1852d05d7d9008810ace981a759e73=
+&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&am=
+p;CMP=3Dfiver_email&amp;utm_term=3D6a1eef0936d70ff33a9ff32c57eeaf2a&amp;utm=
+_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3D=
+fiver_email&amp;utm_term=3D6a21828d9451bba74ed4242c28b385c7&amp;utm_campaig=
+n=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_em=
+ail&amp;utm_term=3D6a22e00139997ad8ba5b22c2d0ae78fb&amp;utm_campaign=3DTheF=
+iver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;=
+utm_term=3D6a26db4a9afc3d8fe82d38c4d11f16f5&amp;utm_campaign=3DTheFiver&amp=
+;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=
+=3D6a2c1af40c70b6f1f6dc1f60bfb36f30&amp;utm_campaign=3DTheFiver&amp;utm_sou=
+rce=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a428=
+c069ecfc8f943afdcd235997bb3&amp;utm_campaign=3DTheFiver&amp;utm_source=3Des=
+p&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a43ec9b7c035=
+9ba3f2752b309e2f746&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;ut=
+m_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a452dce923cc4045ce0a=
+5226bef128d&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=
+=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a4660d3bad497881ad5c148e43bf=
+a32&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail=
+&amp;CMP=3Dfiver_email&amp;utm_term=3D6a47cc1aca4af9b6ef9f435f26bccf50&amp;=
+utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=
+=3Dfiver_email&amp;utm_term=3D6a4a7664a79b84047034827b5a9849db&amp;utm_camp=
+aign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver=
+_email&amp;utm_term=3D6a4ba928ff69daf1a6a720e159c7a55b&amp;utm_campaign=3DT=
+heFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&a=
+mp;utm_term=3D6a8c4e65668e77df85df7e9fbe444425&amp;utm_campaign=3DTheFiver&=
+amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_t=
+erm=3D6a8da545fbf82deb9f888b8cd387b64f&amp;utm_campaign=3DTheFiver&amp;utm_=
+source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a=
+8ef617111d6185b39bc4e23d570b1e&amp;utm_campaign=3DTheFiver&amp;utm_source=
+=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a91a505=
+fea686f1038436f5f7f0b633&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&a=
+mp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6a96e3c2e4e3982a=
+5db816deca651da0&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_m=
+edium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6abbd630b02f7bc4a7407ed8=
+e0335a4b&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3D=
+Email&amp;CMP=3Dfiver_email&amp;utm_term=3D6abd2776048f620fe47f08b7e971559b=
+&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&am=
+p;CMP=3Dfiver_email&amp;utm_term=3D6accf4c583085d6ee6c1d3017dc5eeee&amp;utm=
+_campaign=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3D=
+fiver_email&amp;utm_term=3D6ace49cb5ddce4e2c8d5851a11d32fa3&amp;utm_campaig=
+n=3DTheFiver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_em=
+ail&amp;utm_term=3D6ad0e5c26c6703ab42c134208a0fc36c&amp;utm_campaign=3DTheF=
+iver&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;=
+utm_term=3D6ad23740c1c1476f78271230bb3a2da6&amp;utm_campaign=3DTheFiver&amp=
+;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=
+=3D6b085693e6f59a642d763c44cb4a8410&amp;utm_campaign=3DTheFiver&amp;utm_sou=
+rce=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6b09b=
+2d9d8307b35b2670972cafae77a&amp;utm_campaign=3DTheFiver&amp;utm_source=3Des=
+p&amp;utm_medium=3DEmail&amp;CMP=3Dfiver_email&amp;utm_term=3D6b0eefb8f699f=
+5e7496b7b2671527b7a&amp;utm_campaign=3DTheFiver&amp;utm_source=3Desp&amp;ut=
+m_medium=3DEmail&amp;CMP=3Dfiver_email" style=3D"color: #0077B6;">the.boss@=
+theguardian.com</a>. <strong>Today=E2=80=99s letter o=E2=80=99 the day priz=
+e goes to =E2=80=A6 Nigel Sanders, who wins a copy of <a href=3D"https://ab=
+link.editorial.theguardian.com/ss/c/u001.SuMpm1IH9cIVBKyOtJ6VPU4u4pVlpiwFoj=
+gSUvlRSmAhtPzAAt1S9A8ceAo4MLNvRfcrGx50lZLzCsELZBkHZgHNq9jJ8nD8q9Xee9DRQGW3K=
+Fid41PbcG4HJghkPMMe3kNhdUpy7lf88K35G23DOnu1J-kz4JU_2Lh6ThDMFUAdp1zrvlUTzHB5=
+XMP7P8rp7at4c1hH7nwOt6wihyAxkWjrEY6T1fqW4FGp8BTdY6YCYeiqqvUrTo6TS9gNQQOC/4w=
+7/J9C1MC-ETKCETNRtw73XTA/h33/h001.1NHJvvFVov-qjDtWzysP23JVsr35KJNopP6ZSURkM=
+yQ" style=3D"color: #0077B6;">Roberto De Zerbi: The Art of Football</a>, by=
+ Pitch Publishing. <a href=3D"https://ablink.editorial.theguardian.com/ss/c=
+/u001.Yw_JkLMEmFuifc_XG18IR9rqMPDGU9qGkpyTVqHrjfeY0w0mywHfg5ojfFM6uSyukfZNR=
+fNTf1SrP38ffSSqgifK-Fd-RzgE5jPIPvQWvYr7DIRcnN4p5dQJXmzDsTn_cCz1INHEhRlCC4RZ=
+2ACnksgC8AxRMZSrMRS0yjS3KaUlykMxOYuxsYvSMUzw0r3V4s-dXUWaVCjriEY6n_PBaQ/4w7/=
+J9C1MC-ETKCETNRtw73XTA/h34/h001.5drB7iqR0n8RhGJq0bThMberOGzlHLmY008VwiViU1s=
+" style=3D"color: #0077B6;">Visit their bookshop here</a>. Terms and condit=
+ions for our competitions, when we run them, are <a href=3D"https://ablink.=
+editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSn=
+eHEBvX3x6x9aEblJtWsjZ2xwaunI_lrsQrQTFPfKXBtsJ3tIUIZ-W2XDFHaCeCbCiEo_EHHQvMv=
+c5ZuMls0ywgb9DHc1COZGAm-bA7z9tyB5lm2DmEvYgQuwjGh76L8R_9sZMctJKJznsGy65riYeJ=
+XYLkR4xqdR_0g5wgPEd1R7eLfJ8ym1ORlzkCAHZpQ_5J5cIahXmNXP19MowOZGt9R2Swxg0KAol=
+fopDqZKCL4-DfOg4hmm6OnblTR6IY6790ZRbHTaEwyLcSGIitqhxtuHR/4w7/J9C1MC-ETKCETN=
+Rtw73XTA/h35/h001.h7C_w3RVCcmqXac-dH5ee-ttLuIaKdKvN9niBrcJmcU" style=3D"col=
+or: #0077B6;">here</a></strong>.=E2=80=8A</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 5 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">RECOMMENDED LOOKING</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Come for David Squires <a h=
+ref=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHEDPz9cP19ucotlc3OZlAKOoqjvnwPQHNTBgIh7T2nxx0YQsjLXp=
+usElS0o8SOuLmDEzBDENBwW3ijhCcO-le9ieaxwV7WkEX8WWCyiW2FGoHrJk9ZFQKSU3mkxHYZ7=
+ToBhoiIk85lPA8i3_mImW7XpMnWbT5A2VQVQDsIOhstp-ab6KocXaMyp-MDhEIpUxGetNTEQzG3=
+9yq_H506ISuQ-NFl8Y_e_wFZf8ekzkd1VGggofKD5bhuKPL4rkSxJ1kas3zIa7ymonnZlB3TY8R=
+61nNd7GeNNVkwqj4IbhAc2Lqw/4w7/J9C1MC-ETKCETNRtw73XTA/h36/h001.S_3-m82fZrpaH=
+4AIYTqTDz_h9JUP0Ok0_HLy369ZIu0" style=3D"color: #0077B6;">on the drama gett=
+ing out of hand</a> in Arsenal=E2=80=99s grudge draw with Manchester City, =
+stay for Keith Andrews as a giant bee scaring United players in a Victorian=
+-style Christmas card.</p></div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"David Squ=
+ires cartoon panel showing Keith Andrews as a giant bee scaring Manchester =
+United players in a Victorian-style Christmas card" src=3D"https://i.guim.c=
+o.uk/img/media/ecf8fcc81bb5ed3652f447efa3d96b11e9b8d544/77_1916_915_586/mas=
+ter/915.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3Dc60d032b30b6f1=
+81e86906b45801ffe7" style=3D"border:0;display:block;outline:none;text-decor=
+ation:none;height:auto;width:100%;font-size:13px;" width=3D"566" height=3D"=
+auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Festive greetings. Illustration: David Squires/=
+The Guardian</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 6 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#121212"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#121212;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #FFFFFF=
+;">RECOMMENDED LISTENING</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"dark-theme-text" style=3D"background:#12121=
+2;font-size:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-f=
+amily:Georgia, serif;font-size:16px;font-weight:400;line-height:22px;text-a=
+lign:left;color:#FFFFFF;"><p style=3D"margin: 0 0 16px 0;">The award-winnin=
+g pair =E2=80=93 <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u=
+001.wtfWA9uPAn8i7Lb0U_hU2mM8FFXLVwbTylybQ0sfd3hG8QD7dOhDMNuYpTJztcAPJxel0ue=
+pI4JyHP7OUqHXZvM24XEg8O_8maKf1MD8dYj5RwMYpuWvYy0oy_rJbSiHAnO16vIr9M2jk3M2Ew=
+eFf7sATAdOFe305VzuYszndmEdw84Li6t4c2ahKlIqm1a9OOnW6PvgxA2LOTzfN0iosqewlOIUO=
+hLsGNXJ1jMyECikSlcyYShGJGNOTwwuGiqZdjpnReK6uFwznajlHrtNGHXlonthwtgVs_4rxeZk=
+8KQ/4w7/J9C1MC-ETKCETNRtw73XTA/h37/h001.3BwI9FNJTDPzlSbDWbGwVP-cPA6tCqlhByz=
+I-pEhwc8" style=3D"color: #FFE500;">thanks to all FSA Awards voters</a> =E2=
+=80=93 of <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_=
+JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECimGXIZA1iejAIbhh-nNrWifuemQmnjGHZPk=
+i7JGJ48lVwChstAlW4O5ozlZJk0Hbk0UMNFtwNw0ZL5uOtMJV0fopu7PsRgbV2jqwexe-LLvr-y=
+TQaSFOgLLDkIFpJ25hWRMnPLnBcKa2AT5LBInYKkk_bX2t61uK0z_N2naGOZ0pfrQHNOC0CWkmz=
+O7ABeM3fSj_urzv3LP-cfgYeLLxmBwnxKnOdJ2v7LFI1Yq8X04ky0zphQ8Az6DvA1vhm2Hh9y7g=
+qCqXBVv1zX0mYff8PIUgiTka75zfhx4A3WDkn1g/4w7/J9C1MC-ETKCETNRtw73XTA/h38/h001=
+.ff7N11zja9RFn7mFoZVMme2-qMfut-yda6Nr--09gis" style=3D"color: #FFE500;">Foo=
+tball Weekly</a> and <a href=3D"https://ablink.editorial.theguardian.com/ss=
+/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECimGXIZA1iejAIbhh-nNrWYZq=
+E2MCE2WTcmm6FBfzYlZ-aAZzKYIB6YKTVJDBY22aHLvhiYK_pMaQKLOGeuqL6VaUc5Vf-DlSjQo=
+viqvGgFMRdKGF8IihPxpFdB2zUnTRI3d2nfe1IkV1fy00S_Ky2pE1SWFCsPohIm0Ch1arJ4KpDA=
+h6oID1DzqblaluoRL1z-jBc4rYVghokjt-YoQCEq5WpjmUvOX03MseuVSuaYOH_zatV0a89mEoc=
+J-c56Q9vJZG__7XjarAPPSCwO6DYn_9p_ip8GVGRBanoy-ZYENRVqsY9d6o7fI7W4mlpWiw/4w7=
+/J9C1MC-ETKCETNRtw73XTA/h39/h001.Hv-nMhL2EfcvmLPt-q5fFj5pox0yLSmu6Mmj247Cjd=
+o" style=3D"color: #FFE500;">Women=E2=80=99s Football Weekly</a> are back w=
+ith their latest pods.</p></div></td></tr>
+<tr><td align=3D"left" style=3D"background:#121212;font-size:0px;padding:0 =
+16px 16px;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" role=3D"presentation" width=3D"100%" border=3D"0" style=3D"color:#000000;=
+font-family:Georgia, serif;font-size:13px;line-height:22px;table-layout:aut=
+o;width:100%;border:none;"><tr>
+<td width=3D"34" valign=3D"bottom" style=3D"line-height:0px"><img alt src=
+=3D"https://i.guim.co.uk/img/uploads/2023/08/03/podcast-logo.png?quality=3D=
+85&amp;dpr=3D2&amp;width=3D100&amp;s=3D8fabb4b894acb54575735d40eb605e21" wi=
+dth=3D"34" height=3D"34" style=3D"width:34px;height:34px"></td>
+<td width=3D"auto">=E2=80=8A</td>
+<td width=3D"105" style=3D"line-height:0px"><img alt=3D"The Guardian Podcas=
+ts" src=3D"https://i.guim.co.uk/img/uploads/2022/04/05/logo_guardian_podcas=
+t.png?dpr=3D2&amp;quality=3D85&amp;s=3Df4b095a6da0016f62a61d7f2f8e093f0" wi=
+dth=3D"105" height=3D"61" style=3D"width:105px;height:61px"></td>
+</tr></table></td></tr>
+<tr><td align=3D"left" style=3D"background:#121212;font-size:0px;padding:0;=
+word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, serif;font-=
+size:13px;line-height:22px;table-layout:fixed;width:100%;border:none;"><tr>
+<td style=3D"border-top:1px solid;border-top-color:#999999;padding:0 16px;h=
+eight:52px;min-height:52px;padding-right:0"><a href=3D"https://ablink.edito=
+rial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECi=
+mGXIZA1iejAIbhh-nNrWifuemQmnjGHZPki7JGJ48lVwChstAlW4O5ozlZJk0Hbk0UMNFtwNw0Z=
+L5uOtMJV0fopu7PsRgbV2jqwexe-LLvr-yTQaSFOgLLDkIFpJ25hWRMnPLnBcKa2AT5LBInYKkk=
+_bX2t61uK0z_N2naGOZ0pfrQHNOC0CWkmzO7ABeM3fSj_urzv3LP-cfgYeLLxmBwnxKnOdJ2v7L=
+FI1Yq8X04ky0zphQ8Az6DvA1vhm2Hh9y7gqCqXBVv1zX0mYff8PIUgiTka75zfhx4A3WDkn1g/4=
+w7/J9C1MC-ETKCETNRtw73XTA/h40/h001.gnCgvZvbQbuktQeNj829Rct7el9bxmItIdFi63pH=
+UMI" style=3D"vertical-align: middle; font-size: 18px; line-height: 22px; f=
+ont-family: Arial, sans-serif; color: #FFFFFF; background-color: transparen=
+t; font-weight: bold; display: flex; width: 100%; text-decoration: none;">R=
+ead more on The Guardian</a></td>
+<td style=3D"border-top:1px solid;border-top-color:#999999;padding:0 16px;h=
+eight:52px;min-height:52px;padding-left:0;width:2.5rem"><a href=3D"https://=
+ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEM=
+gszcCSneHECimGXIZA1iejAIbhh-nNrWifuemQmnjGHZPki7JGJ48lVwChstAlW4O5ozlZJk0Hb=
+k0UMNFtwNw0ZL5uOtMJV0fopu7PsRgbV2jqwexe-LLvr-yTQaSFOgLLDkIFpJ25hWRMnPLnBcKa=
+2AT5LBInYKkk_bX2t61uK0z_N2naGOZ0pfrQHNOC0CWkmzO7ABeM3fSj_urzv3LP-cfgYeLLxmB=
+wnxKnOdJ2v7LFI1Yq8X04ky0zphQ8Az6DvA1vhm2Hh9y7gqCqXBVv1zX0mYff8PIUgiTka75zfh=
+x4A3WDkn1g/4w7/J9C1MC-ETKCETNRtw73XTA/h41/h001.FcqqoQ4naGF1W-biKXvKa8vZG06v=
+BFPVZcVCqh7TsR4" style=3D"color: #0077B6;"><div style=3D"text-align:right;v=
+ertical-align:middle;line-height:0"><img src=3D"https://i.guim.co.uk/img/up=
+loads/2023/07/27/icon-right-medium-24.png?quality=3D85&amp;dpr=3D2&amp;widt=
+h=3D100&amp;s=3D6a4df81d2753afdac28333c9d170c23b" alt=3D"right arrow" width=
+=3D"24px" height=3D"24px" style=3D"width:24px;height:24px"></div></a></td>
+</tr></table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 7 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">MARESCA=E2=80=99S WORLDVIEW</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Bacharach and David might t=
+ell you that what the world needs now is love, sweet love =E2=80=93 but Enz=
+o Maresca has other ideas. The Manchester City manager believes global atte=
+ntion <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLM=
+EmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPg2-Aotzw6lMuxVKwBQT=
+Lm72Q66vtWVKEpaIYVBTCTAKA7Q8spaqaxqqpxJAuSa-bXks26o4hKD_bNN81Io-bWZRRM0CUul=
+VPBHFxi0hFcMkjgMsghNiCF6z2-qED4IVXzyHGFApAWjSv45Laoshk6xDe8eAOFr-UzQ9a84rXa=
+zaF423o9mrn6G1oS7fNBHkIXpHPRKIakkCxHiGYv-ULmgkaxaXLrXMKRawGUQmxuMbnrnGsiWyv=
+-oXprEW6zPBMJ/4w7/J9C1MC-ETKCETNRtw73XTA/h42/h001.Ixk1V9gi0tmu_Hck_4frpappF=
+3QKeNVZmaQvhCYG4jU" style=3D"color: #0077B6;">should instead be focused on =
+Darren England</a>, and the decision not to award City a penalty after Vikt=
+or Gy=C3=B6keres=E2=80=99 volleyball clearance in stoppage time at the Emir=
+ates. =E2=80=9CI don=E2=80=99t think it=E2=80=99s just important for the cl=
+ub. I think it=E2=80=99s for the entire world because it=E2=80=99s somethin=
+g strange,=E2=80=9D Maresca mused. =E2=80=9CI receive messages from Spain, =
+Italy, Greece, from everywhere. People struggle to understand.=E2=80=9D Mar=
+esca was in an awkward spot as City=E2=80=99s post-Pep stepdad (Pep-dad?) e=
+ven before <em><a href=3D"https://ablink.editorial.theguardian.com/ss/c/u00=
+1.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgeL94mxcX9=
+c0olhmChWavhoNVudA2NvuazBa_-CaUqhB1Abhu-FrDJOvR08xnUJ8CATbGtP4A5QXCvYg8zrs5=
+MpT5dp0DVimFI7C5xfI1FsyxhHJiozWHGZpa1Tfev-BjsRKX4CV4n-7wrOPFxcr-ir8BFjIJhq7=
+sVoeP000Unm4nAtvnvjdqeZXevaES79DlJneor3hD9-zStJ_Z9ao6ANKqeLJft-W0jjL9tU1QTN=
+nbIT8uA-5dXJjbgLDSGHwV/4w7/J9C1MC-ETKCETNRtw73XTA/h43/h001.82AWZEfj4kMudHin=
+Is-In-2gs3Gue5xCeruIa4NZ_NM" style=3D"color: #0077B6;">The Verdict</a></em>=
+, but like Gy=C3=B6keres, he may have overplayed his hand in trying to snat=
+ch a blade of grass from the moral high ground. Next time, follow the Pep p=
+laybook: throw a consoling arm around Gy=C3=B6keres, remind home fans how m=
+any trophies he=E2=80=99s won, and insist the officiating was =E2=80=9Cso, =
+so good=E2=80=9D. The greats make it look easy.</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 8 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">NEWS, BITS AND BOBS</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Bulgarian prosecutors have started pre-tri=
+al proceedings for attempted murder on behalf of two Levski Sofia supporter=
+s who were seriously injured in clashes at a Europa League match in Marseil=
+le last week.</p>
+<p style=3D"margin: 0 0 16px 0;">Millwall have terminated the contract of w=
+inger Benicio =E2=81=A0Baker-Boaitey after the 22-year-old criticised club =
+staff on his social media disgraces.</p>
+<p style=3D"margin: 0 0 16px 0;">Juventus forward Randal Kolo Muani has bee=
+n banned for two games by the Italian FA after slapping Como defender Alex =
+Valle around the chops. =E2=80=9C[It was] a gesture I should never have mad=
+e,=E2=80=9D he sniffed.</p>
+</div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Kolo Muan=
+i" src=3D"https://i.guim.co.uk/img/media/ade30fe420f1d573f1824fa5adffa946c1=
+46c194/426_149_2111_1689/master/2111.jpg?quality=3D85&amp;dpr=3D1&amp;width=
+=3D600&amp;s=3Dc3001f0f0efb62fdd473dcd03fbcf4b1" style=3D"border:0;display:=
+block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13=
+px;" width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Randal Kolo Muani is sent for an early bath. Ph=
+otograph: Antonio Saia/EPA</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">James Maddison reckons there is only perso=
+n responsible for Tottenham=E2=80=99s upturn in form. =E2=80=9C[Roberto] De=
+ Zerbi, he cheered. =E2=80=9CThe gaffer has got his way. It=E2=80=99s the b=
+est decision this club ever made. We were in a really dark place.=E2=80=9D<=
+/p>
+<p style=3D"margin: 0 0 16px 0;">A VAR-esque system <a href=3D"https://abli=
+nk.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszc=
+CSneHEBgtjhYSJYcaNsDra0BxnPgRKEZKqvF9LJeidY-9GdmuT62QxL9-YMPPMtLOK50KWZ0xKz=
+TpaxOTzrzLxSGN8XEzMGgQN_nqsXxBFMnZ-prkgRQ3kbN3Gr_p7WqQmNeMnVofdh69r-s0OJxFs=
+ZfNMucBG7kbOSb7BAATw7WS6wsx9_hncGq4SCjmKwGc91iBiNYaqHYvmQYCctuUBk5tc1MhDdI4=
+Yp7HxT1bD0KGWTw9saOwQmU5LvlEMui6IMhYEfyLosmJZXe7Z1zDT4dzGftrxjuu26mUIG_ZIDk=
+pbA53g/4w7/J9C1MC-ETKCETNRtw73XTA/h44/h001.M5qDzp8xuvzzlAKJe6aJRxy4T7K_kY1o=
+-gueefThATE" style=3D"color: #0077B6;">allowing managers to challenge refer=
+ees=E2=80=99 decisions</a> will be piloted from the Freight Rover Trophy=E2=
+=80=99s last 16 until the final at Wembley in April. What could possibly go=
+ wrong?</p>
+<p style=3D"margin: 0 0 16px 0;">Sheffield United have won their appeal aga=
+inst Kalvin Phillips=E2=80=99 straight red card at QPR. Vindication for Chr=
+is Wilder, who roared: =E2=80=9CI was never brought up to tackle in an unag=
+gressive and unforceful way.=E2=80=9D</p>
+<p style=3D"margin: 0 0 16px 0;">Sol Campbell is the latest inductee into t=
+he Premier League hall of fame, which is an actual thing apparently.</p>
+<p style=3D"margin: 0 0 16px 0;">Milan have named <del aria-label=3D"[start=
+ of struck out text] Jason Wilcox [end of struck out text]" role=3D"text">J=
+ason Wilcox</del> Markus Kr=C3=B6sche as their new football chief suit.</p>
+<p style=3D"margin: 0 0 16px 0;">Neymar has scored 500 goals, will he score=
+ 500 more? Probably not, but he=E2=80=99s pretty chuffed anyway. =E2=80=9CI=
+=E2=80=99m happy to have reached such a significant total =E2=80=93 500 goa=
+ls for a winger or a midfielder [really? =E2=80=93 Football Daily Ed] is no=
+ easy feat,=E2=80=9D he soothed, while working the knots out of his own ego=
+.</p>
+</div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Neymar ge=
+ts his celebration on after scoring against V=C3=ADtoria" src=3D"https://i.=
+guim.co.uk/img/media/0c065b7043b7d32bc2cc9795fee30be7b36f0b73/0_0_3000_2000=
+/master/3000.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3D4892c2cec=
+d7dcfd72761b6cd502f537f" style=3D"border:0;display:block;outline:none;text-=
+decoration:none;height:auto;width:100%;font-size:13px;" width=3D"566" heigh=
+t=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Neymar gets his celebration on after scoring ag=
+ainst V=C3=ADtoria. Photograph: Natalia Leal/SPP/Shutterstock</div></td></t=
+r>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">And Cristiano Ronaldo=E2=80=
+=99s eldest son, Cristianinho, is a double-stepover closer to playing along=
+side his old man <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u=
+001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgEhmfje3=
+kop3wyR6mMWoT4WbxfnhSfDUCkpl0wOeINT_sXBysOPk0ERwTjXp12TeX9NiCAUcAsac5RzyP0h=
+vbLg9y7SGHI9a68WZAlpvpBNx9JbDj0HduFUzic0ZWPPb1Yd982QJWZUj-iuxNwJOQvLlVHdk8G=
+yigw10FWlHsYrcRbfKHerEuLwmXm8K0irnTkkyssjCObKGNV2PF9jyeGW3yv_tKZ_NzIZAp0p4K=
+Ixo/4w7/J9C1MC-ETKCETNRtw73XTA/h45/h001.fGW2k-EO-LOK_54fWrNxONWOpSfOgHDGVrb=
+Cw8qIeo0" style=3D"color: #0077B6;">after being promoted to train</a> with =
+the Al-Nassr first team. Stop being cynical, folks! Oh.</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 9 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">MOVING THE GOALPOSTS</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Our sister newsletter <a hr=
+ef=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG1=
+8IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgMqL2k6iv4_u-mx8QJ093WqkchSLtP=
+Uq8UTxXlgFAr0Ki4F_GLcBPSPn2_Eu0QnZyqX09SMqsdp-FtoNCu5aOecdoXEyJnbpA4fczED19=
+wXC55ztYc8Fdxb9asBMZ6FQcfxu9wugteutNyDPtvXx4F75EOX6n3w5vpY79c7ZF_bzm4tCPuG4=
+TrXLiLAJPgbmu5Ttl_VD028D8q7fTXabI_eg5jSsI0A6dBh6a4WJP_do/4w7/J9C1MC-ETKCETN=
+Rtw73XTA/h46/h001.LSsK2vOMFhz_0oGgUoQV4bFwg1pNOsJGnH_9MQoJNZs" style=3D"col=
+or: #0077B6;">shines a light on Malawi</a>, who have improved rapidly and a=
+re now ready to scorch a trail at the 2027 World Cup . Have a read here and=
+ if you want Moving the Goalposts in your inbox twice a week, <a href=3D"ht=
+tps://ablink.editorial.theguardian.com/ss/c/u001.HesXJ57d0x1owJZ-aZPL3dMFWr=
+92HeUFQk2v_wBSJ_UtgE-pwHb4UgXNOWZZo0YVxxwURJTh4pagIEz-e5iiLLvWgGrJSjzS9eI4z=
+naXqZIXBgACYC9P6aENz7Gtjz6FYNtrghwgn_YkWqJGN-Jm5uVB9WMu-wXrWe4EEaF2A1E-B7Do=
+AjPsOaCiSFSXbGaJxmFPyVr_IbwHDcmTsoKWQ999upBVDt1vJAsQIb848tqGVQhXejRYASWnS5c=
+Zf2hL0CcWWLY_52ANq--pNIRYliJdOhsJKwEMprztFp0RFPT-ybaP-v4AcGmr66PBZGgoS8Gawh=
+smzqlfaIJ_kFgjOx_qOLM1h8_PK8ZEqmJQ9njscS1WC7oktLemKY2suICIlKL0W7nT28k821vGP=
+lht7dJqlfD-1zZT4g9aeraL9nMcCne1y8cOoRdqXJx-pKx3mxDJcD-VV-euSLk0-CgUqd64lxpm=
+D2VZreHBiJirHrnXaznu4WPasdpgJIyr7ltjOCuJ0DlBwY9iow2hiCuNtOWxh4sIQ2LA4dRyZlP=
+zDp6xgBUwXowY4IVRCQmlxkAuZTyZwRBzQ7KkNEU_HgknGwTRDdj-iITK_VYeaU2s5wT217sRNR=
+R6-yT1JoKEFkM_O_dZ-2ivGG931onhoQyzy25wL5gaxooz_K6up0LatLCOXxhLWjP1ajUt-OFLM=
+IzgAvSTeKokGPswpNxKPkXjr8EXb6dGxuQLpX9RC_F82_qiKUYWnUvfH45pV-xyZ_jGiWSezlNe=
+_K1_FgQg3rYNYsqsuUQ3Kr99OZLrK1HeBs0Z3g11Ss3oN6GxLhpOAM5_QvJZEb_Bq0IzAgpPa-N=
+TkcOZdQs20tDfDSAQWYrW209qvbFRSMo9cuxnVbrTX4SsVOyVn2f9MLkT9ofsC-37S3Gczk1bv2=
+rdsdg8Hpql2yNMvMskYFLaGEsDPxvpif_ekebxEuADEaaJlwvVQANaf5NjVDnMpqj6oDotTVX1l=
+JsO61enkPAscXdNOmcouIfc5WvE_Gx4jhnBKLnKi5sUdoDE5Ok5KjBphZX4sPeJSiXPJrVBTnKI=
+XL8c5gD0ayo_kYUM-__pk3-olVr8DNxw4xZgWSsm-xjNFCb_W_fGwQBBzyVhdKcviXTLbmIz0HD=
+gIjmaxSjpkkQXKYaP213bXDUXnxonJ5BUhREfbhm7PQaqZUgVNyQvuOqteyd165-B31QPV669IJ=
+mAsib7UBjuVpi189ClwR9uzkyJZOGuDbN0b5butD9jb2KAZlTQwB_lhAdgeaclKoi0Ta1cqCLru=
+lRRk8bklVFKPkRMUuEEwcbQ2SvS4DcezVrNFEogTiej_SixYmBfe-QvVuKGs3Z0qw/4w7/J9C1M=
+C-ETKCETNRtw73XTA/h47/h001.C1G3l0vFk_BPAtMFvCKmlxDdG4ka58vm7MM6GO_-PG8" sty=
+le=3D"color: #0077B6;">sign up here</a>.</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 10 --><table role=3D"presentation"><tbody><tr><td><di=
+v style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody><=
+/table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">STILL WANT MORE?</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Last day drama aplenty in S=
+weden, where Sirius rocketed to the Allsvenskan title. <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMg=
+szcCSneHEBgtjhYSJYcaNsDra0BxnPgDJnEl97cyMQzq1cpD_2wIgmAR-TQSX7kzkv0_o4fEaey=
+3PQAcWp8k1D6VY6AbioMQGKFqzxYdW4ExS2JKuULqHAXNOW94yVKcUWxA4nyBYEa5DuH4SIR3du=
+oXc0wnAyqOhAL_GQS8isxs3rURGOSpGpoOkvs11VGVVBzlf4KzzhtG84vBKdAh1j9w8uhHAnOcN=
+TxVcHmp3Z0EOU03SOmdhHhfNvAiReCXXdcNs5wIUg/4w7/J9C1MC-ETKCETNRtw73XTA/h48/h0=
+01.2S4Bk4R9UZVwLQ_VKMh8nYOSZE64z5qSB3-YuxTk44U" style=3D"color: #0077B6;">W=
+ill Magee tells the tale</a>.</p></div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Sirius ge=
+t their celebrations on with some red-hot rhymes on the mic." src=3D"https:=
+//i.guim.co.uk/img/media/f6c78a7753b2a77f384296acff986f4b4e6278ff/0_0_8396_=
+5597/master/8396.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3Dc03ac=
+a6e21bedebb81b721dc63a85c20" style=3D"border:0;display:block;outline:none;t=
+ext-decoration:none;height:auto;width:100%;font-size:13px;" width=3D"566" h=
+eight=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Sirius get their celebrations on with some red-=
+hot rhymes on the mic. Photograph: Nils Petter Nilsson/TT/Shutterstock</div=
+></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Suzanne Wrack asks the five key questions =
+England=E2=80=99s Lionesses <a href=3D"https://ablink.editorial.theguardian=
+.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0B=
+xnPgIzFrzBnDt36_1godJsoX0NqGXXPFosiiBf5EfR5NgQmCAgkutaWLMmOsAYpugHgwdNDVWC1=
+nDQSsqS2Wk94CdVchboEsUu29l9nabaJua5jUTgskWcEqQv4M7ynFKFZ9qpHT5M_KOHFlmFMo0W=
+j1ch8jnogChpWWlRraLs6zNsIu-u_gTYDLATAtF0avw93PagZXQNBZtZHhg1hbCyBhWkBMt_ZSQ=
+HdxTpeymJsdbSI_RegrUsXIiSocqF8gqdWN34vt_VfYbQy84oIIVVRicA/4w7/J9C1MC-ETKCET=
+NRtw73XTA/h49/h001.MUgyWL-v_XnDAgTEe_TCLWzNFvn9ze16X9BqYhFIJVE" style=3D"co=
+lor: #0077B6;">must answer</a> in their World Cup playoff with Ukraine.</p>
+<p style=3D"margin: 0 0 16px 0;">The Gy=C3=B6keres affair might be what Man=
+chester City need to fire them up again, <a href=3D"https://ablink.editoria=
+l.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjh=
+YSJYcaNsDra0BxnPgObifpNx4XZU024-OuOeivPMdNapJBkDh8exMHYgREmNFR75KeHWDjY48wO=
+dV-fjtTzZOlMWnx9_SnpIc4y1HgTZY8050Yver7skh1-Lod3v6oufxUaTHAUu0lD5lMNFa2q4-p=
+LzQNVxdfNyn_KQTpqFBq1U_CWNE8bIG1NWZ_NMP7nJ689YloWvcqqLKwnkNtrbGSrcCyOULJjJn=
+TYVZetI8dhfblk7GaOAQnoP4_YyJouc5jHOV8aA_H5Uz6sa4GZyoDXqX-pdHHXKUmggB5g/4w7/=
+J9C1MC-ETKCETNRtw73XTA/h50/h001.vWP3KrQl1uR2IBfoJWgJ2vSeaHCvw8uPMc4LVo9TGUc=
+" style=3D"color: #0077B6;">reckons Barney Ronay</a>.</p>
+<p style=3D"margin: 0 0 16px 0;">And here=E2=80=99s Sid Lowe <a href=3D"htt=
+ps://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ=
+7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgmazdWpFSqFAlxJpbUSRPHUilnNtoDZI7EV131y=
+bAa993F0zx_JTSby_Was8Tac2O_-g9zaJObhqaTg9e99XyPBkbIPQdMKdSjYyePA7ItQlqbRJv4=
+wZaImZpdzzpo8Nunf49L2UqIwc8QrHH8qaj8vTrk_xWQAe8GIZwuHd_SfXmWL7pLVtcYG04Lu4o=
+jFK7YyW2x58570sI5nz3DoDZ8Y-toIG7g0KF2YF9nkvRAsI/4w7/J9C1MC-ETKCETNRtw73XTA/=
+h51/h001.Kc77Ba3uOogDx7zdJdasIZQdeOw9uLF3qMBW1nTTCm0" style=3D"color: #0077=
+B6;">on Yassir Zabiri</a>, Racing Santander=E2=80=99s new sensation.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 11 --><table role=3D"presentation"><tbody><tr><td><di=
+v style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody><=
+/table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">MEMORY LANE</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">On this day in 1959 Liverpo=
+ol announced Bill Shankly as their new manager, beginning one of the most t=
+ransformative eras <a href=3D"https://ablink.editorial.theguardian.com/ss/c=
+/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAQqWRE3442jZ-CNkeP_YXFxhrfv=
+IAuYNJGgSsXVG7smZTZaU5OY22vtQcD_QH485EDIYhEa_QAJiRnaQnFEb5paictIQdrdKccr3tI=
+XMGP4fZ41iK8IUNhInmh7RZj49_j-Smy6yT4kZisiytAUj0Z7z__OI0mYL8lSH0gwwvxc_ZVzbd=
+3ckqNM4lW28wcPIh2CrVHBT05LFftyaxqDJzwBH4QPeVFyfTgaBPf4qqL7g/4w7/J9C1MC-ETKC=
+ETNRtw73XTA/h52/h001.xUog6JDfcqYQ9I9q4NY65k4ihG_BVQX5t6Dht1hEmws" style=3D"=
+color: #0077B6;">in English football history</a>. The former Carlisle, Grim=
+sby, Workington and Huddersfield boss inherited a club languishing in the S=
+econd Division, where they had spent five years, and a squad short of quali=
+ty and confidence. Anfield was in disrepair, while the training facilities =
+at Melwood left plenty to be desired. Shankly immediately set about changin=
+g things, insisting on investment in the pitch and improvements to the club=
+=E2=80=99s infrastructure. His vision, determination and extraordinary abil=
+ity to inspire would soon transform Liverpool=E2=80=99s fortunes. Within a =
+few years, the Reds were back among the elite, beginning a period of unprec=
+edented domestic and European success. By April 1973, Shankly was celebrati=
+ng his third First Division title at Anfield.</p></div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Bill Shan=
+kly raises his fists in the air towards the Liverpool fans at Anfield after=
+ his side drew 0-0 with Leicester City to win the First Division in 1973" s=
+rc=3D"https://i.guim.co.uk/img/media/66ec17722a4f3fedcd9b55a11b905b6a81e3cd=
+46/0_0_5500_3667/master/5500.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&a=
+mp;s=3D46d49745ca3f110d2f3f177dff84083b" style=3D"border:0;display:block;ou=
+tline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" wid=
+th=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Photograph: PA/PA Archive/Press Association Ima=
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 12 --><table role=3D"presentation"><tbody><tr><td><di=
+v style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody><=
+/table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">SALTY</h2></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px">
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE START -->
+
+
+
+<!-- SUPPORTERS END -->
+
+
+<!-- SINGLES START -->
+</div></td></tr></tbody></table>
+<!--[if mso | IE]></table><![endif]-->
+</td>
+</tr>
+</tbody>
+</table>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:the.boss@theguard=
+ian.com" style=3D"text-decoration: underline; color: #0077B6;">the.boss@the=
+guardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBlRXChRrlHyDctO_P2Zbh9v=
+SeWlUwUr-19DM5FbjhlCb9tFRV8XcodSWImn3ewx_E9CxiZhlUB1OsaCKdcTwE4Z093dZil9-1B=
+ZmXbUtrw8o3xZJCIVTtFxEmg-9qpiOCv9Y_GXxb06oTVwpL9k4oE5fyHzv8W1aRCZdeyZAQbcA/=
+4w7/J9C1MC-ETKCETNRtw73XTA/h53/h001.QYaywzCAE_QYXLWVRE7fgi3lrEi7PdrAEnNDMSf=
+iBb8" target=3D"_blank" style=3D"color: #0077B6;"><img alt=3D"https://www.t=
+heguardian.com/uk" src=3D"https://cdn.braze.eu/appboy/communication/assets/=
+image_assets/images/614211d0ff8fcb5f969e0ccd/original.png?1631719888" style=
+=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;wi=
+dth:100%;font-size:13px;" width=3D"169" height=3D"auto"></a></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRnvVgImmc_SMdu_eb1FnnCZhu=
+gBQC12VM-o8KRMQ-YPWJN0dZP0PShb1KGOaw-ShAC7-UsKxZaxKA3VEEGDCdaf36Pi-H-dFRZiu=
+yELRvaTU5GnbDzgV4DEyRPhkNfmWMpGTf74qH-zwaMLNCjBS_l6nHbMBur37nnn4d4UufSbo/4w=
+7/J9C1MC-ETKCETNRtw73XTA/h54/h001.0mft_ZJj7rUSXvzSG9SvvtScHlR7ad9Y62CCkjDad=
+WE" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decor=
+ation: none; color: #0077B6;">Manage your emails</a> | <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdD=
+evU7uuHt6K_5zaO_ntyE7Unu01EppyvGETeBl6q8pRHQpPnXT70flQWGuE_Gdb39PQKswWa4CKs=
+wZStNQ6C7U705XTvPtUX1ytwdIqM-9ciCeleLz3amasF83xjyEV5DQXDPWkEILWNzsFnlVlXtuy=
+OLoWxZhGa/4w7/J9C1MC-ETKCETNRtw73XTA/h55/h001.zcV5HcWXyN-Tluq8Rh_HSbx5doF7d=
+EhdcPiUxES88Es" style=3D"font-family: Guardian Text Sans, Arial, sans-serif=
+; text-decoration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ Football Daily. Guardian News &amp; Media Limited - a member of Guardian M=
+edia Group PLC. Registered Office: Kings Place, 90 York Way, London, N1 9GU=
+. Registered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</td></tr></tbody></table></div>
+</div>
+</body>
+</html>
+
+--496eb197ee384a39ac9d76ad5e48186ee50c7d8397116be33456b4122e97--
