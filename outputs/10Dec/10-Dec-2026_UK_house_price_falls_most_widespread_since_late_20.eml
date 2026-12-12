@@ -1,0 +1,1807 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:ba44:b0:322:ebb3:6db6 with SMTP id y4csp8736895lty;
+        Thu, 10 Dec 2026 00:09:09 -0800 (PST)
+X-Received: by 2002:a17:90b:2f84:b0:3b3:b621:4026 with SMTP id 98e67ed59e1d1-3b86f15c093mr5646650a91.0.1796890149043;
+        Thu, 10 Dec 2026 00:09:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796890149; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TCqyOBaopZZaYXGDSUrfhRTZ8k6xt/HgKwfN5Np2hUrrBaZEy7PF7QyqhGbuRKGRcO
+         jE2MQNAPm4fGQdCxE+eIVjKJjBweK85tGfVD8x5qHd/2tb1kXxN8lh8H42nuRqdx3wuG
+         3NlDEwN2Mt4oF9S/KGxMlCaRJjoqWYAgyH5TOyZHyE9iqHgm4oUN4XkGfENoK8zK/IIu
+         lQcNcblyTCZKeYNzmKmoL6aYgRHIwwR+/6w6HSNV8sm+3WpMPNNxIDK6uEefJWuK0Eqm
+         UdRkjyM++DubW/7sRE7pIk61FyDiVxzSWM53e3LQMIudwOi+nEgwbskYA1KAHinsQcXK
+         3HvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=oy/LwsushNNI/9AGL57X6O4vxI1f4c+y+MKvnYNDd0c=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=YxQNba+SNbwNmXNy2hBEAWQWEIiNYPjqSkS6Mit5ttZy7auPT5BZw5h2oiUstVU340
+         G/+Gu+kJ0ztsstebbaxHfO74CC8FtNXBSEe/8QIMDCBK+ik7+tdoW8LHGSHNk0NHEh3c
+         PwooXcNpB2ciBPbbSH+nj2liVm7HBHtnWYgSCP8nQlaLxHNROcDFCyrQ/ACAzCCqalzv
+         x+EXuq6W8RjdvhJEmI+uxbN6vVSQIUJ4zXBg6CtgF9zUR3FqLyo0Ne1BVS3xmpHlilQ0
+         g6U3GVKAWMZq8YuOaD978U9Pd6eNbGrujGcRWFNlak9I9XuSAX9sjegPY1Ew1s6KZVIz
+         Y+Cw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=Pgz5gMH+;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=uSxyxQxC;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o4890.abmail.editorial.theguardian.com (o4890.abmail.editorial.theguardian.com. [223.165.120.202])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-ce173b8c76dsi8381839a12.32.2026.12.10.00.09.08
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 00:09:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) client-ip=223.165.120.202;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=Pgz5gMH+;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=uSxyxQxC;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1796890147;
+	bh=oy/LwsushNNI/9AGL57X6O4vxI1f4c+y+MKvnYNDd0c=;
+	b=Pgz5gMH+B0Go1HRGmfhNT/aT7buyvRcUyo32GX3y6uCuqKZkiSTQzjskjNSLSL/PjE5Y
+	N/uBrvT6yrnosFK2KO8gjCOjEtabk/1SvqMrLg0j4lE90kzSTGdtfxAu1RvCXlM+6EKyCh
+	gksy7L1Wf1en34sTPxGMzJgjicxeYumRfsNBkhMqvcdPI2cFbX+YUWj93jv8oHomJR0MGh
+	V7qYkKLJ0Ye4WnbkyljK/oQt4TUJylYiPR8RyeIcdDnG1lct55nJdgzHbTG+q0NxgVf6hE
+	vOqDVc77xFN5/qxE5+uXNLhxmx+mLJsn+EHrVbQGUnxVTlD4IKQXW7hwndHyf2Sw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1796890147;
+	bh=oy/LwsushNNI/9AGL57X6O4vxI1f4c+y+MKvnYNDd0c=;
+	b=uSxyxQxCnFgu+jmfFMN4AZY/HF42YCXqTsWFYsOKbMayc6cbfCKRxPruf1FvJNH+JMZc
+	Js5eAjs0vGaOj8Yv7Z5XX41xlLRYSrosj3Q2FvMCzyUqGg7uIyIrZ43OWmlY61ub7cpvQW
+	PTY6PyA3Q7yfQ40moToHw+Z139dxMBdG8=
+Received: by recvd-5bf4bbb6c9-8rv4x with SMTP id recvd-5bf4bbb6c9-8rv4x-1-6B1A5E23-50
+	2026-12-10 08:09:07.576529111 +0000 UTC m=+117367.283298035
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-19 (SG) with HTTP
+	id uPHBt6Z7To2M83EXu5NeHQ
+	Thu, 10 Dec 2026 08:09:07.502 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=3b29a4673281e5853c47e1bae5fc4ee6306cac5a585eb1e89125b05d6141
+Date: Thu, 10 Dec 2026 08:09:07 +0000 (UTC)
+From: The Guardian <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <uPHBt6Z7To2M83EXu5NeHQ@geopod-ismtpd-19>
+Subject: UK house price falls most widespread since late 2023 | Business Today
+Reply-To: info@editorial.theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1796890145/5f9e695b5f88b50f255f8866722377dc771c868f>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EH=2FXI28ruo0ozWDQcpBSyaYR+tUix=2FHrsngcfNTFfr7ETe3ubjr340jdBR?=
+ =?us-ascii?Q?S=2F0glDit9NpIVoJQO9P29qVNgxtUtpqzAQe9KLE?=
+ =?us-ascii?Q?qz85cQqNHEt7WA5YLi3XcG57Shy7bJnV8heIXLe?=
+ =?us-ascii?Q?XO6GYnblPBWlbcFrNQKsVfEWh2ljTr8qJYmPnD=2F?=
+ =?us-ascii?Q?zsxmOeM1kTjJ0Ts+jp7QRmieVQrGAY0bjN2wzr4?=
+ =?us-ascii?Q?HoP7Fq7FWmoJg6QgmVHSNjMDZN0OIVp4znnDdZc?=
+ =?us-ascii?Q?I1Y68LnT3CpSRYlcsobA72=2FBIw=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXNWeXGZuTOXKwyfMgrNPM8f9h1v8JouSO?=
+ =?us-ascii?Q?5m5pOTcRjyMeKke8NEXIUE3kb+LbR988Rd9r0jF?=
+ =?us-ascii?Q?o1rpFFOJoJtv+YZvf7rwei20Bz8sqTsJDcnpxJs?=
+ =?us-ascii?Q?uk6+6GiU0azpj6d7Li+AA2k=2Fxex55cJ3OleYAk6?=
+ =?us-ascii?Q?7xBRA0m0CANFAmNu+46gUqD3LM1Bm9bbiIHWq6f?=
+ =?us-ascii?Q?yYoIXr=2Fehsb7Ja0NtEHqtCBnIxc51AxXWbrO89x?=
+ =?us-ascii?Q?0v9uwG314Yi3AyTvQ3KxYKFosUDgJ1bBzkomrKU?=
+ =?us-ascii?Q?BNAiItDp2PESEsI0ShiqdyaLTdC=2FzY1siKfH3Rw?=
+ =?us-ascii?Q?CQDDAHeJpNi8DFkiZJGkW6tr3D5AXyokEPtDgHr?=
+ =?us-ascii?Q?PZkGazLwitcZdLA=2FwdTaaunCbYXkAQMtxlyzMGb?=
+ =?us-ascii?Q?hZPlnaLzzfp0i7VWZMgYD1Ba58Ixie5A1vDXVxe?=
+ =?us-ascii?Q?IJfRblKnK6bi1OfFVzQYYrGvw8mnK1nCBqwc3M=2F?=
+ =?us-ascii?Q?p0UDOxXzg=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--3b29a4673281e5853c47e1bae5fc4ee6306cac5a585eb1e89125b05d6141
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+
+
+
+Business Today | The Guardian
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEBBFxlACsGxGZVxki_OqAnzSKrZ-pGM6GOTaezltkLsWw1o6mcs9DmcNl1=
+_fWZgms7-sHoRIE5SFc43HejpMovsXJe64wTznYUXcp2gRnp07E7IfXIQAC_lmcAE1sv9A61xhB=
+9WqHdIDWbLqpOpHIZJCpAelmAeSs33DO3jer9cGll0TtGGd-IZbnmf5hOtFcw/4wg/9eWyzB5cS=
+XyjG5tgDeK7Fw/t0/h001.GAxG-odnNSGZXIreyrZWXw8qcMPyTTTaJMd62eUV5Gs
+Headlines
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeqn1gLW40WJ7xiMvrcu7zKjFAz83iwtJVeR4=
+qgRDVqRibAKFBi8ZQsqvePfQxBV61PCSouMbhsyVvbYJaXEfR45R-5u8XMirIXAEQ9UXxboMnZx=
+W3EZeM3tYRJqj9uTQN3v-eCuvgdZalfDPFr262Jg1l9biQUL82K5rIc6-JWhEkIzytdStDrmfea=
+5mUZr7l-1n4h6kS9gxQC43Vl2eZ2X7PUXuWmkRzKWrUpV27Z5D-Yk9uNr0IJe2CGLgiMyfq/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t1/h001.u9O7diHxly9Z4_7f0b5XxPaqrl09tkHSc3Pq5P2aJy4
+Nvidia=20
+Jensen Huang to be paid $1 a year, chipmaker says in delayed filing
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3vYXv70y_ZQY8-ToL0Cyna_6AWFHA1vxqu5e=
+9Tuq2mz46DoDaDl0v6PWYuXvrzXnPSNQnG_M0dvnL4pbOgpewH1nQGYShEJGit-5HPFq9jMX7LY=
+Wn55M4LPjkXVo4iBBhzEL8fgRyx-Sqny8KJ4yp0AUIWLi-BL8lWue8EpWcJGddNY3bBZIWMn6ul=
+3-Gm4D0aWJ_pSld2IAkVq4KHe35nw/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t2/h001.qoNgnc04kp=
+TriYB4olUKALNIyNLZ1pBAgrSt-QhIm1w
+Federal Reserve=20
+Fed votes to raise interest rates for second time this year in bid to curb =
+inflation
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeJeV-8aKtvwQsI0tOzg9wyX0xmk-iWM6XhhQ=
+AoVBN5_CKe-YbXeJpNWgZ4YPYpQV4MH25bI1uz-1CgXNkbbhzKpjxaahBlVhTCZGgdqwBPCEioT=
+v-Fo-ymTNFB0q7JU9fYSVGuWxBUqJQ5oSwHihc6uCtQ-ILOe3M5DYer6hlx6jkb8M0uro6s_bnm=
+slftlot8Wdws-2i8Wa0nF7FikH-dmziQ5Rdmtm8e0EkJkFKnpw-x3cL94IRxBykUGgqB1gZ/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t3/h001.cTo93jLL3Wub1hHPp4QK5GqS69T2NTSKoLfFnyKk9hQ
+Technology=20
+Amazon trials step-climbing robot delivery dog in Texas
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3TSxBlYFHtMFE8zfpFnJnyIhvEcY3YdZjtb-=
+3cdX1JYlMoBZvRrBsZK9B5f0Pg_Kz-TMDaj2p-yzSu__24fBLeLUyOopO8H7GTItPyJvf1opXuf=
+PySo0zTRtc7DA13aGb_Fgv5Dq9nDicCimAdkA4S-524NzR3ns9Ag5I9p0AS4rJjb93XFxkI6Vd2=
+IcAgdzn3cCknAm9sUkVz7QFn299YwbAqnIir50jFQ5-YthwCIHaHiykxYeTxR0yzVhD_2hk/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t4/h001.DOOLs6dJxGGCbs-bmxOj_4J8a9MXpC8Jbm0EGPRxnJk
+Hargreaves Lansdown=20
+Hackers access Hargreaves Lansdown client data after cyber-attack
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP35s0LO9WnHdtSaQmGJP2QEb0hH9mrJm9NRRC=
+2N4QJ6aGynOb8bOX3o7w57IfPMocATDimtaPyAo6bfrwiP7g10APtQSOvc6KF0gDGVM-mLdPcN8=
+dxPO_SM8qCt6Mgs1jQ6LyrDqCwZVM9LfRzF8NTDO1F6wol7J8qDUwQPLzn_hJCUMBzXacsuPm2A=
+AISjV6Gxipv17Blf0aUkg9TBLuerSII7cOQBnzB0ISofQdYiHOftQdAv4Zn468ovLwJ_ksy4oJZ=
+fk0ixmLo0GRqgY0T-g/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t5/h001.EoEd7weNKA7FHpk2K1sO5=
+QXxhJfsIwnIOCPuOyd5gQU
+EU=20
+European Commission reveals rapid-action trade war tools including =E2=80=
+=98kill switch=E2=80=99
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP33DT09cZP_TDioFNabVVv7foixexMi2W4zV7=
+x0p-_b0Zldf6JeUHJJ0nHOBJdXQRsM-oqVsBq72iRkHOLWtrefadAayDPDmQDvRfW8YdaswlxPn=
+EVqZBOr4mvqLtZLBRZ2ucnW9G63m220nhNkp_nZ0C611x35oe1qRVibxgAnx7UJjTTGxtOP_oi0=
+jr-9eUFS9qZom85cNm8Sd9Xs4vcN9QzRyXDUEzsWDmsSyuMK_w/4wg/9eWyzB5cSXyjG5tgDeK7=
+Fw/t6/h001.WENWgOLpkgBRjAaJ1sFlUvR77cvoVx9XK56YW3f520s
+Acquisitions=20
+UK =E2=80=98robber baron=E2=80=99 takeover firm Melrose receives its own =
+=C2=A38.8bn buyout bid
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECyyyKiIcsbT_mvO_CmKOtX9BGPotneat0HyqX9rTl1oF3vnGCvxCcIyx9=
+9NW9DQ3nJdiVR4Ej0faQGnkGkwpyWMDbmr0rdc4-KL8ztYefRVHBgyvqAgzssq_1_cpz4yjjVQ_=
+k306Wa7GdTYFsDN1XyJ_IE8YYPNos6Ro5EHh5DDQHu_g9sPFERuaANl34u7RFt6211ko4FvY_Ir=
+tPRDknUK2StvQjPztxYEBfCd7qWba41N1duyBKIwByL5-gB0rc/4wg/9eWyzB5cSXyjG5tgDeK7=
+Fw/t7/h001.ppUOdHQTQV-p5oI-3zs37EXKlrtwTwrgEs14aa173mM
+AI=20
+Elizabeth Warren suggests jail time for AI executives who =E2=80=98put peop=
+le at risk=E2=80=99
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3pbtUcHuI1hELOTIm0OL9ZlDFe8iiQIx8ntO=
+-2rCrhuJOXXUxjKr39UYHt0UfM0ySdqiFrc7UFGhOl9rSnw8_dMsdwByPOwP_OXorsEgxid2GCW=
+6QZoIEe62uX_sPg6Y9Q_sh96y4OmgM7rcKN3GITzCjFbGhwVuFWyhICTZ6ggMT9-83LDQFkDqbb=
+2sbTQ9nVfi1ns8RqbPUy3Z8kIBagOy4IygF3QA1_wPTan6G8maBKTVkrhuVFZed907xMyqi/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t8/h001.899fRoqyidk7OZec9CvTFLTlQIcKZCh_Uowi8BYW2Hw
+Manufacturing=20
+JCB boss faces questioning by MPs over Russian war equipment claims
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA1Ooy93rkaihOj5kyR882o-6P1Xd0Vy0yHh2_L7ljbmJgF9y_MyotVLiY=
+YQvGZFVOpiUhB5ZbCZq3LpW0BDpFlDZtRoeEkZOUANgBRCkNJaR98vlDL7yd0Lqo3gXJGyQ_nit=
+H-caRww3enL6uUhdoODZwYo7nE9qsneCuSS4TwdSpv_uqIr_zH7t6ULpRqOmIWBh9h3kfWAgHe0=
+9Mcwsaj/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t9/h001.HIz10zO3tQhCHs-YLQiFxuFodzmoh6kk=
+54rxHvNCyDQ
+Opinion
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHECyyyKiIcsbT_mvO_CmKOtXg2SeDgSjGFbW2ZR9gQ4L6OwlguxJ0K8pe6i=
+tfkEjF62OukO7jzIHTnsfrhbCPV1XASyy9gmAu3Emo0mh2Ir00hp7nn6AKP3beQWh1TNZ6f55Sx=
+OBinQe_lZL6SGSk91wvC_kbzm9JKGY3VmoDYirVnSZc0eFB7XocwESnjQ22XSq5I73HxQFF1StP=
+DlSsjkICnil-E29T8dMD5hJjOdRhA/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t10/h001.3nw6dkTbC=
+Gy6HnpT-ZqZrK6vY7NLtGmOL_vJJQ7s8-Y
+Trump administration=20
+Is the US actually too chicken to take on China for trade?
+
+
+Media
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA6zF2K3Zs1j1jjMRo1DOg1ECRnv3_aGouj0EHsMGgaU-KNHR-5dVxAJuO=
+QOcIPsaWcOXJ0kCPrjd0StkEM87PEbLLmUeoqTMXcWZneVd8fa-MuVYrz8qLVHznsFzGfknn7yl=
+o7xmgb2bjhtQcaqU1Hb7G_yzzp3cuN9JziQU2v16iERD1bl12oRDOqwbQ94LR0fcSr638GogPcC=
+Xk5SkkQyTgkOFgSYOFHRCxMeRGHEf_ZtM-i_S45d8gU1fOP610/4wg/9eWyzB5cSXyjG5tgDeK7=
+Fw/t11/h001.nSBP0y1V2knARlS4ErJw2dFnvVAQisOXLSYBSgNhd2g
+BBC=20
+BBC will =E2=80=98cease to exist=E2=80=99 in current form without licence f=
+ee reform =E2=80=93 Lisa Nandy
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAPOtIw55BPZhMjmERn2XdsqFbCdLljs0q72DVw2OMFdQUOhsTTjsQe5jE=
+AE6STuN4wxNtcJIn4J5pUmpJlRm1bJT_Gbpv10G8qkj_wRbbob1RHYh3YeJ1tnO3hd4_I3ZVY0y=
+fGt0HMKc5gpB1u-vaeQDotS2z7bd8VQGFE4TYlTOHsXAc28dLPDxisBEVJcTDq-fso1rVisjWQz=
+7pjbuDlqPgWz2lJUBN-sieAAcshWQ/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t12/h001.WtiQ12gmQ=
+ZxIFESWPNBKzI6yjZbq7OPdWpjdBD9kotg
+Film=20
+Keira Knightley, Connor Storrie and Amanda Seyfried lead 2027 Sundance line=
+up
+
+
+Popular on business
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3ReaJw60n8CEKTZQL75IxHelz7YgAjvVUhLt=
+DVp-dRSXG1OtlT_bSGeYxTugpAdUqo304BUw0y-BwGZK8BA6O5Pea7fV5DQCV8UMOBDYviPRCpA=
+tQJ8RkwIXipxBLYdfdyhSxVcRcESK4Ru60dOGeSOhXeZTTbq-BTdHFkNkvCV5eROJwOHOBtPVLj=
+axXyfJ0tnnLyN7xT78exX9TfDmJuD0GB5O1Tc8cYRklYf8uog7rgH5vCKN7e8VzhGxQMuvZ/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t13/h001.1WZpYrneDANqKZfI5HFdoRMXSdvilZoUaEp1024Jip=
+c
+VW offers staff =E2=82=AC50,000 =E2=80=98sprint bonus=E2=80=99 to leave as =
+it struggles to compete with China
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDkF8sYnWVhj9aE8h0YK_03duuPu7pnZEcrABNA8d8bbNoaPfvWYEBhdUe=
+CJs3l0fpkSD0QW4Pwc-P_F7pjF9Oop_UR-QKTx5Na09VwC751qkABdd2o3I_tfYwzXm0ooJLa6B=
+gNq3OAuVMOzil6fpiimphFDV5q53GAWtI7Y23iOMQQtGBMmxsQRU9tTdLoaJo0aNgbwCq-f4SnC=
+l0eZCUX44wppP_QK-FyLipe2zcdFmayGD9DPVnNNu5NfuYNXz_Y_AEm5Ujl7C6hfbyszfbvGMpi=
+YwDcahIeDZDDXX5TpA/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t14/h001.v9sgbT07Xivyxh10w4Zm=
+nIq8lJMHgNLhqeEjIh0LCMU
+Meek surrender would be a bad way for Melrose to leave the FTSE 100 index
+
+Nils Pratley
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAX2I5fp6olyh5yUeClMls_kndUw_yPX0GDAN0lk3Jdz-BkH720fu_edXO=
+kBkI2p_yfLa89uCLL7e8ZSJOT3DaM0VEf8Z05G5gbMdMdHwv_6lfZdj8LMNTmqImDXt4NXuIjZI=
+ENQ0UI6P7LchUcbQHD-DJDDKrsIGPUCpcIaXITvJOXNo2ZNmP-jHJ8X6Cp1gkN-C72zXHo0Ikl4=
+pYndzWFH0QZs5Nf1Qqb_8nITCos5Sf1r8iCMeLlr588gtVOeTyM0nphYYO72K6HJeZtDXLOhprG=
+1KewlhNB-xBIfWv8Y9Azvmh_1SLi_P8YbpB9cvqlbE-JDDX8_Jkx4RTviQMn/4wg/9eWyzB5cSX=
+yjG5tgDeK7Fw/t15/h001.osLSe8EkPynBIbDo1Cq9GqAq52Wvzo4Cf-is4CfH3DQ
+Live=20
+UK house price falls most widespread since late 2023 as demand falters =E2=
+=80=93 business live
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3lJaxL5AvJle5Po9s7HsAYyuUi5hew64Bhyt=
+MhroyCQiqkU0mRt8Oz28vYTc8dfawETjYuj3_EpM5o69nckDelI56hh0z0BRvE5byF5Jj4kZNas=
+fYkTu46oKnRgef4bu1_GA-xwkk8rPsXUu3D2_xlFrnANQ_Q-l5772ds86N8skjCQyu4577itCuT=
+RDREH6RElMvuCquI0nvlMPh59IWbDXNjiJsb7tTBnkgioPNIfk/4wg/9eWyzB5cSXyjG5tgDeK7=
+Fw/t16/h001.dQNSzzGFWPfRgXK81uo9hQhHajVhGONRIZNXQNFTleo
+Is Britain=E2=80=99s power grid impossible to manage?
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3gdfYp1cJ1VvzdSUmM5WdMrjSgrkiJKNcwpi=
+A6jrWh7BEF3wp-VoC3scUdlN7BMiWnksMMHNztq7IDl6X_PNMFcq5d1FB0MWhA_72WbLyFX6cIC=
+iEKCHCSY4VyhuNeX6PG7mbafPCLU6R6excKQJ513eN50-Wa5Qjg5i4AYMXdrF-U7OsuxUI7ZaXT=
+3D0B05QbEBcb4twcCGo_unBf50-A7_oW5vNQiyHceet5-1UGWhjcybeZtedBMVZXoT4WqLl/4wg=
+/9eWyzB5cSXyjG5tgDeK7Fw/t17/h001.kceEhy8h2DRarOkadZQgafgHkut_zQfmeD6pY4ruE-=
+4
+Selling price of builder Berkeley=E2=80=99s London homes falls by almost =
+=C2=A3100,000
+
+
+Get in touch
+
+If you have any questions or comments about any of our newsletters, please =
+email
+mailto:newsletters@theguardian.com?
+newsletters@theguardian.com
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRddpDlpApKj_R14S6y4wmh7MT2ePWPzuvyVy=
+U850bsHl0Os5GKqLjBFFPOuflX8hLk2MNiyw4q7PN_Cido3HoV3dMoFYT1hqgdZLGuaC7ty2of6=
+wJpTE_4QCEaPJ36dJaInc98TIw1WAQWOrDh9JwfQR5iShECx_gI7_i7de3XNU/4wg/9eWyzB5cS=
+XyjG5tgDeK7Fw/t18/h001.hKJ4mBaLnh2MBZF9RCF3E6Z0YdBbKhFb8AWAZI2dIFg
+Manage your emails
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01Eppyv1uVRzAMNt6oNLeQG1Qf-dY1doGMVd3Y3lHQ=
+f1VHeV2C_dL-Si7E-LMePMsqX0AiT9ULTR_kX8yELWsM_Vee4HL9m9iFzJk6lifjF2tGOgjS5TI=
+qARcZbN3BfrV5-U4Qu/4wg/9eWyzB5cSXyjG5tgDeK7Fw/t19/h001.E-AGNtAZiOK-tpEhcwzf=
+1XEl4o30S0EtkRPrZgNzWOg
+Unsubscribe
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAPEMFZf0NWbPzUxR56MOtPPELqB6rrQZY_Bx_vnH8NZzQ72UzM3PSt9k6=
+hbWKhraNty3WPCEXVRp04ATAUXSiX6GRGE5PFo-ENLA4E5TxxHybxOz-no4OCQghGHBERvUWLfj=
+OoEXsdG_4BOOk2FsHUuNXN_uu4pAeb0CAYsTz-blRAr7OuhWlSA5IZmsa4pEs/4wg/9eWyzB5cS=
+XyjG5tgDeK7Fw/t20/h001.S2MaXIpoUv6zqcHRihaGE2kQuhMb-8HZodjTsYxvtQc
+Trouble viewing?
+
+You are receiving this email because you are a subscriber to Business Today=
+. Guardian News & Media Limited - a member of Guardian Media Group PLC. Reg=
+istered Office: Kings Place, 90 York Way, London, N1 9GU. Registered in Eng=
+land No. 908396
+--3b29a4673281e5853c47e1bae5fc4ee6306cac5a585eb1e89125b05d6141
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w=
+3.org/TR/REC-html40/loose.dtd">
+<html><body><img src=3D"https://ablink.editorial.theguardian.com/ss/o/u001.=
+OMpll5AjohZ3LgbA8XhVqA/4wg/9eWyzB5cSXyjG5tgDeK7Fw/ho.gif" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">Plus: the rest of this morning's headlines</div>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF </div>
+<p>
+
+
+
+
+
+
+
+
+
+
+</p>
+<title>UK house price falls most widespread since late 2023 | The Guardian<=
+/title>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+<div aria-label=3D"UK house price falls most widespread since late 2023 | T=
+he Guardian" aria-roledescription=3D"email" style=3D"background-color:#FFFF=
+FF;" role=3D"article" lang=3D"en" dir=3D"auto">
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "business-today" %} {% assign utm_campaign =
+=3D
+				"BusinessToday" %} {% assign CMP =3D "bustoday_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td>
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE EXCLUSIONS START -->
+</td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"Business Today - The Guardian" src=
+=3D"https://i.guim.co.uk/img/uploads/2025/06/30/Business.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D650&amp;s=3Df588658586252f99e04caecdb3ba7cf0" style=
+=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;wi=
+dth:100%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></tbody><=
+/table></td></tr>
+<tr><td></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"Colourfu=
+l terraced houses line Bute Esplanade in Cardiff Bay with cars parked outsi=
+dev" src=3D"https://i.guim.co.uk/img/media/047b87febe0f5ec3f1d534f274a0bcfa=
+33960534/4_108_5048_4039/master/5048.jpg?quality=3D85&amp;dpr=3D2&amp;width=
+=3D650&amp;s=3D8751a261106b0b63217f009ce86fb03c" style=3D"border:0;display:=
+block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13=
+px;" width=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<div style=3D"font-size:14px;line-height:17px;font-family:Arial, sans-serif=
+;font-weight:700;color:#052962;margin-bottom:8px">10/12/2026</div>
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 16px 0;">UK house price falls most widespread since lat=
+e 2023</h1>
+<div style=3D"font-weight:400;font-size:20px;line-height:24px;margin:0;colo=
+r:#121212"><p style=3D"margin: 0 0 16px 0;">Plus: Jensen Huang pay, US rate=
+s rise, HL cyber-attack</p></div>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 1 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Business live</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK"><tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAX2I5fp6olyh5yUeClMls_k=
+ndUw_yPX0GDAN0lk3Jdz-BkH720fu_edXOkBkI2p_yfLa89uCLL7e8ZSJOT3DaM0VEf8Z05G5gb=
+MdMdHwv_6lfZdj8LMNTmqImDXt4NXuIjZIENQ0UI6P7LchUcbQHD-DJDDKrsIGPUCpcIaXITvJO=
+XNo2ZNmP-jHJ8X6Cp1gkN-C72zXHo0Ikl4pYndzWFH0QZs5Nf1Qqb_8nITCos5Sf1r8iCMeLlr5=
+88gtVOeTyM0nphYYO72K6HJeZtDXLOhprG1KewlhNB-xBIfWv8Y9Azvmh_1SLi_P8YbpB9cvqlb=
+E-JDDX8_Jkx4RTviQMn/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h21/h001.Y4zdnURGO33uN76Id88=
+ipk6lj8nt33KaEddXAMPaDIM" style=3D"text-decoration: none; color: #0077B6;">=
+UK house price falls most widespread since late 2023 as demand falters</a><=
+/td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAX2I5fp6olyh5yUeClMls_kndUw_yPX0GDAN0lk3Jdz-BkH720fu_edXOkBkI2p_yfLa89uCL=
+L7e8ZSJOT3DaM0VEf8Z05G5gbMdMdHwv_6lfZdj8LMNTmqImDXt4NXuIjZIENQ0UI6P7LchUcbQ=
+HD-DJDDKrsIGPUCpcIaXITvJOXNo2ZNmP-jHJ8X6Cp1gkN-C72zXHo0Ikl4pYndzWFH0QZs5Nf1=
+Qqb_8nITCos5Sf1r8iCMeLlr588gtVOeTyM0nphYYO72K6HJeZtDXLOhprG1KewlhNB-xBIfWv8=
+Y9Azvmh_1SLi_P8YbpB9cvqlbE-JDDX8_Jkx4RTviQMn/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h22=
+/h001.lgC70NfupGq4Vnleg4wJ0cq-X8tnA446rLww7m3c8QM" style=3D"text-decoration=
+: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"ht=
+tps://i.guim.co.uk/img/media/3292f81167f9b914510c4388d5d6d87a3d66443b/475_0=
+_4269_3415/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D4f96e77=
+11ca3c3331a22ec27abc3e7b5" alt=3D"UK house price falls most widespread sinc=
+e late 2023 as demand falters"></a></td>
+</tr></table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 2 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Today=E2=80=99s headlines</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeq=
+n1gLW40WJ7xiMvrcu7zKjFAz83iwtJVeR4qgRDVqRibAKFBi8ZQsqvePfQxBV61PCSouMbhsyVv=
+bYJaXEfR45R-5u8XMirIXAEQ9UXxboMnZxW3EZeM3tYRJqj9uTQN3v-eCuvgdZalfDPFr262Jg1=
+l9biQUL82K5rIc6-JWhEkIzytdStDrmfea5mUZr7l-1n4h6kS9gxQC43Vl2eZ2X7PUXuWmkRzKW=
+rUpV27Z5D-Yk9uNr0IJe2CGLgiMyfq/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h23/h001.fEAidgLp=
+m1xEQSlNQMfO9nEKc0LcugM2IQ-himRM-rc" style=3D"text-decoration: none; color:=
+ #0077B6;">Jensen Huang to be paid $1 a year, Nvidia says in delayed filing=
+</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA13-uHzzNLsl3ZqJFCJlFeqn1gLW40WJ7xiMvrcu7zKjFAz83iwtJVeR4qgRDVqRibAKFBi8Z=
+QsqvePfQxBV61PCSouMbhsyVvbYJaXEfR45R-5u8XMirIXAEQ9UXxboMnZxW3EZeM3tYRJqj9uT=
+QN3v-eCuvgdZalfDPFr262Jg1l9biQUL82K5rIc6-JWhEkIzytdStDrmfea5mUZr7l-1n4h6kS9=
+gxQC43Vl2eZ2X7PUXuWmkRzKWrUpV27Z5D-Yk9uNr0IJe2CGLgiMyfq/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h24/h001.De0zsw07rpUfgd6FufW5ZQFwDOIn0LWuqob6ydvBj9o" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/a1b43c836560f7d0f025e7e43e37d7472e9=
+ef9bf/648_0_6481_5185/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D1d7a30dfd1d19fffbf9c04d941adcea3" alt=3D"Jensen Huang to be paid $1 a y=
+ear, Nvidia says in delayed filing"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3v=
+YXv70y_ZQY8-ToL0Cyna_6AWFHA1vxqu5e9Tuq2mz46DoDaDl0v6PWYuXvrzXnPSNQnG_M0dvnL=
+4pbOgpewH1nQGYShEJGit-5HPFq9jMX7LYWn55M4LPjkXVo4iBBhzEL8fgRyx-Sqny8KJ4yp0AU=
+IWLi-BL8lWue8EpWcJGddNY3bBZIWMn6ul3-Gm4D0aWJ_pSld2IAkVq4KHe35nw/4wg/9eWyzB5=
+cSXyjG5tgDeK7Fw/h25/h001.Avb2KX6lKbpxCaQXHpBgSOG6vla5iJJGfBR6AbhfNK4" style=
+=3D"text-decoration: none; color: #0077B6;">Fed votes to raise interest rat=
+es for second time this year in bid to curb inflation</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3vYXv70y_ZQY8-ToL0Cyna_6AWFHA1vxqu5e9Tuq2mz46DoDaDl0=
+v6PWYuXvrzXnPSNQnG_M0dvnL4pbOgpewH1nQGYShEJGit-5HPFq9jMX7LYWn55M4LPjkXVo4iB=
+BhzEL8fgRyx-Sqny8KJ4yp0AUIWLi-BL8lWue8EpWcJGddNY3bBZIWMn6ul3-Gm4D0aWJ_pSld2=
+IAkVq4KHe35nw/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h26/h001.3yE1MOouRG0fjr54VjYpaJCyz=
+k-OIM-str-Y44slpS0" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/e7=
+75d7c1d92457939118a449ae566f81ede4cc7d/0_0_1920_1536/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3D183ad63975a008a2f2aa778ff4376678" alt=3D=
+"Fed votes to raise interest rates for second time this year in bid to curb=
+ inflation"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgZM0T79bJAv3aYOpqxip-g=
+bZPforOBWdTJPoEXLjeX4RH8JeCDGwFQAQS70T98RK6sXytTOEe-JT4piexSu-xQ-u4osDPP0VE=
+a6xKDTKxeZtHkbCDsllA62cDwQF4y39Nm2VNTfRnqlVXJupJFv58HO4yFiOpxzbAgCzu4b8wiwx=
+7syj-JasYQCFBTMJrim0Gvf-7yq984DcIeasayZIqBnicKLVcRUUYl04kcTAmRwsGEav3CSp6dx=
+oXTTGMqvDZQ-I95IjvVDYIHHPfgSxf/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h27/h001.ais8JzI5=
+5cLXqemFEZRUJs565obAd0k_XfSbevVl-I0" style=3D"text-decoration: none; color:=
+ #0077B6;">More than 2,600 jobs will be created in UK by Indian firms after=
+ trade trip, Healey says</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgZM0T79bJAv3aYOpqxip-gbZPforOBWdTJPoEXLjeX4RH8JeCDGwFQAQS70T98RK6sXytTOE=
+e-JT4piexSu-xQ-u4osDPP0VEa6xKDTKxeZtHkbCDsllA62cDwQF4y39Nm2VNTfRnqlVXJupJFv=
+58HO4yFiOpxzbAgCzu4b8wiwx7syj-JasYQCFBTMJrim0Gvf-7yq984DcIeasayZIqBnicKLVcR=
+UUYl04kcTAmRwsGEav3CSp6dxoXTTGMqvDZQ-I95IjvVDYIHHPfgSxf/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h28/h001.GebdVveCgpfMSJyeNUUsAzqg-n9T9w1iEuCBAB8T1_w" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/cba5775fd310a480d296e009dcea40eba1e=
+1eb52/374_0_3736_2989/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D16569cdbe625d0edd243758b417d07ad" alt=3D"More than 2,600 jobs will be c=
+reated in UK by Indian firms after trade trip, Healey says"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3T=
+SxBlYFHtMFE8zfpFnJnyIhvEcY3YdZjtb-3cdX1JYlMoBZvRrBsZK9B5f0Pg_Kz-TMDaj2p-yzS=
+u__24fBLeLUyOopO8H7GTItPyJvf1opXufPySo0zTRtc7DA13aGb_Fgv5Dq9nDicCimAdkA4S-5=
+24NzR3ns9Ag5I9p0AS4rJjb93XFxkI6Vd2IcAgdzn3cCknAm9sUkVz7QFn299YwbAqnIir50jFQ=
+5-YthwCIHaHiykxYeTxR0yzVhD_2hk/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h29/h001.YnITBjqE=
+Uhh9B5DMBM62UwzbNwgHHrW7rnrCnt3FIQY" style=3D"text-decoration: none; color:=
+ #0077B6;">Hackers access Hargreaves Lansdown client data after cyber-attac=
+k</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3TSxBlYFHtMFE8zfpFnJnyIhvEcY3YdZjtb-3cdX1JYlMoBZvRrB=
+sZK9B5f0Pg_Kz-TMDaj2p-yzSu__24fBLeLUyOopO8H7GTItPyJvf1opXufPySo0zTRtc7DA13a=
+Gb_Fgv5Dq9nDicCimAdkA4S-524NzR3ns9Ag5I9p0AS4rJjb93XFxkI6Vd2IcAgdzn3cCknAm9s=
+UkVz7QFn299YwbAqnIir50jFQ5-YthwCIHaHiykxYeTxR0yzVhD_2hk/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h30/h001.eUT-2IGqFaF0PAv8BTA_r6vgYIfnVLLscRl9fVnTJYw" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/6830d0aecc723285a68d2fd2e0a32140c9b=
+0c1d8/0_0_4083_3267/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=
+=3D259550c08505d252487268b1d6384172" alt=3D"Hackers access Hargreaves Lansd=
+own client data after cyber-attack"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP35=
+s0LO9WnHdtSaQmGJP2QEb0hH9mrJm9NRRC2N4QJ6aGynOb8bOX3o7w57IfPMocATDimtaPyAo6b=
+frwiP7g10APtQSOvc6KF0gDGVM-mLdPcN8dxPO_SM8qCt6Mgs1jQ6LyrDqCwZVM9LfRzF8NTDO1=
+F6wol7J8qDUwQPLzn_hJCUMBzXacsuPm2AAISjV6Gxipv17Blf0aUkg9TBLuerSII7cOQBnzB0I=
+SofQdYiHOftQdAv4Zn468ovLwJ_ksy4oJZfk0ixmLo0GRqgY0T-g/4wg/9eWyzB5cSXyjG5tgDe=
+K7Fw/h31/h001.4B5--doLRcw6TcFTiPhytlWNuljgW4K8Fdjk2lNSqfs" style=3D"text-de=
+coration: none; color: #0077B6;">European Commission reveals rapid-action t=
+rade war tools including =E2=80=98kill switch=E2=80=99</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP35s0LO9WnHdtSaQmGJP2QEb0hH9mrJm9NRRC2N4QJ6aGynOb8bOX=
+3o7w57IfPMocATDimtaPyAo6bfrwiP7g10APtQSOvc6KF0gDGVM-mLdPcN8dxPO_SM8qCt6Mgs1=
+jQ6LyrDqCwZVM9LfRzF8NTDO1F6wol7J8qDUwQPLzn_hJCUMBzXacsuPm2AAISjV6Gxipv17Blf=
+0aUkg9TBLuerSII7cOQBnzB0ISofQdYiHOftQdAv4Zn468ovLwJ_ksy4oJZfk0ixmLo0GRqgY0T=
+-g/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h32/h001.uNM6XcMx49_VXEZx85Ux9y08fYDNFJ8BjdGQ=
+1T_ztdw" style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160=
+" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/6b48f55c8d400=
+ab029e8035e687bdd81b2408fe0/418_0_4164_3333/500.jpg?quality=3D85&amp;dpr=3D=
+2&amp;width=3D160&amp;s=3Dc00ea09fe62a3754799c639fd06823c1" alt=3D"European=
+ Commission reveals rapid-action trade war tools including =E2=80=98kill sw=
+itch=E2=80=99"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP33=
+DT09cZP_TDioFNabVVv7foixexMi2W4zV7x0p-_b0Zldf6JeUHJJ0nHOBJdXQRsM-oqVsBq72iR=
+kHOLWtrefadAayDPDmQDvRfW8YdaswlxPnEVqZBOr4mvqLtZLBRZ2ucnW9G63m220nhNkp_nZ0C=
+611x35oe1qRVibxgAnx7UJjTTGxtOP_oi0jr-9eUFS9qZom85cNm8Sd9Xs4vcN9QzRyXDUEzsWD=
+msSyuMK_w/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h33/h001.1x5Z-Z-_XrG8Cxcnb3tuyzuUl_NNv=
+DfgTvQyApcUfLQ" style=3D"text-decoration: none; color: #0077B6;">UK =E2=80=
+=98robber baron=E2=80=99 takeover firm Melrose receives its own =C2=A38.8bn=
+ buyout bid</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP33DT09cZP_TDioFNabVVv7foixexMi2W4zV7x0p-_b0Zldf6JeUH=
+JJ0nHOBJdXQRsM-oqVsBq72iRkHOLWtrefadAayDPDmQDvRfW8YdaswlxPnEVqZBOr4mvqLtZLB=
+RZ2ucnW9G63m220nhNkp_nZ0C611x35oe1qRVibxgAnx7UJjTTGxtOP_oi0jr-9eUFS9qZom85c=
+Nm8Sd9Xs4vcN9QzRyXDUEzsWDmsSyuMK_w/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h34/h001.8YtG=
+gl8wUZKmAGqwp1I54CovlAApnCnfgaVhzhxIIXc" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/cda109379310ea513413fb4bc77a29491bf1fe5d/667_238_2969_23=
+76/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D0d42eb323747099=
+38c8c774ab91acdb4" alt=3D"UK =E2=80=98robber baron=E2=80=99 takeover firm M=
+elrose receives its own =C2=A38.8bn buyout bid"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECyyyKiIcsbT_mvO_CmKOtX9=
+BGPotneat0HyqX9rTl1oF3vnGCvxCcIyx99NW9DQ3nJdiVR4Ej0faQGnkGkwpyWMDbmr0rdc4-K=
+L8ztYefRVHBgyvqAgzssq_1_cpz4yjjVQ_k306Wa7GdTYFsDN1XyJ_IE8YYPNos6Ro5EHh5DDQH=
+u_g9sPFERuaANl34u7RFt6211ko4FvY_IrtPRDknUK2StvQjPztxYEBfCd7qWba41N1duyBKIwB=
+yL5-gB0rc/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h35/h001.4UkMK0lfWcMJn7VdiDr_Ygoh554u_=
+GTDhzKDK3DtvG0" style=3D"text-decoration: none; color: #0077B6;">Elizabeth =
+Warren suggests jail time for AI executives who =E2=80=98put people at risk=
+=E2=80=99</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HECyyyKiIcsbT_mvO_CmKOtX9BGPotneat0HyqX9rTl1oF3vnGCvxCcIyx99NW9DQ3nJdiVR4Ej=
+0faQGnkGkwpyWMDbmr0rdc4-KL8ztYefRVHBgyvqAgzssq_1_cpz4yjjVQ_k306Wa7GdTYFsDN1=
+XyJ_IE8YYPNos6Ro5EHh5DDQHu_g9sPFERuaANl34u7RFt6211ko4FvY_IrtPRDknUK2StvQjPz=
+txYEBfCd7qWba41N1duyBKIwByL5-gB0rc/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h36/h001.DPHv=
+CCShnpkePO4bhPCm7I0K3HKR5PPYMSn58LPn2tg" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/d0c3d72aac881ce577ede27afb527c851f0e2f70/370_0_3684_2949=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3Db91c66742709c81c6=
+1a194fe1cff2781" alt=3D"Elizabeth Warren suggests jail time for AI executiv=
+es who =E2=80=98put people at risk=E2=80=99"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3p=
+btUcHuI1hELOTIm0OL9ZlDFe8iiQIx8ntO-2rCrhuJOXXUxjKr39UYHt0UfM0ySdqiFrc7UFGhO=
+l9rSnw8_dMsdwByPOwP_OXorsEgxid2GCW6QZoIEe62uX_sPg6Y9Q_sh96y4OmgM7rcKN3GITzC=
+jFbGhwVuFWyhICTZ6ggMT9-83LDQFkDqbb2sbTQ9nVfi1ns8RqbPUy3Z8kIBagOy4IygF3QA1_w=
+PTan6G8maBKTVkrhuVFZed907xMyqi/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h37/h001.wbLpZbJV=
+RGRjNurZc-Bf688pEw5o-feEAprLjKREsTo" style=3D"text-decoration: none; color:=
+ #0077B6;">JCB boss faces questioning by MPs over Russian war equipment cla=
+ims</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3pbtUcHuI1hELOTIm0OL9ZlDFe8iiQIx8ntO-2rCrhuJOXXUxjKr=
+39UYHt0UfM0ySdqiFrc7UFGhOl9rSnw8_dMsdwByPOwP_OXorsEgxid2GCW6QZoIEe62uX_sPg6=
+Y9Q_sh96y4OmgM7rcKN3GITzCjFbGhwVuFWyhICTZ6ggMT9-83LDQFkDqbb2sbTQ9nVfi1ns8Rq=
+bPUy3Z8kIBagOy4IygF3QA1_wPTan6G8maBKTVkrhuVFZed907xMyqi/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h38/h001.9LcDl-Ykvt8NSMArU9pK53afJ34YPoJHgHrFR3-gQlw" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/527cfc7867acd69dfd1a1dd9ab0f4e43c2f=
+64956/543_0_2681_2144/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D12f847a2761f31616716f1d7aee44298" alt=3D"JCB boss faces questioning by =
+MPs over Russian war equipment claims"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 3 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">The agenda</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">House prices are dropping in more parts of=
+ the UK, the country=E2=80=99s surveyors are warning, as high borrowing cos=
+ts dampen demand.</p>
+<p style=3D"margin: 0 0 16px 0;">A new poll of surveyors has found that hou=
+se price falls became more widespread across the UK in November, as buyer i=
+nquiries weakened for the third month running.</p>
+<p style=3D"margin: 0 0 16px 0;">The latest UK Residential Market Survey fr=
+om the Royal Institution of Chartered Surveyors (RICS), released this morni=
+ng, found that prices are falling fastest in London and the South of Englan=
+d, but kept rising in Scotland and Northern Ireland.</p>
+<p style=3D"margin: 0 0 16px 0;">The jump in mortgage rates this year, with=
+ fixed-rate deals costing almost 6%, is deterring potential buyers, even as=
+ falling house prices make homes more affordable.</p>
+<p style=3D"margin: 0 0 16px 0;">Rics=E2=80=99s measure of house prices fel=
+l to minus 41 in November, from minus 37 in the previous month. That=E2=80=
+=99s the lowest reading since late 2023, and shows that prices fell at a fa=
+ster rate last month.</p>
+<p style=3D"margin: 0 0 16px 0;">Every English region recorded a negative b=
+alance for new buyer inquiries, Rics says, a sign of weakening demand.</p>
+<p style=3D"margin: 0 0 16px 0;">Surveyors are pessimistic about the outloo=
+k too =E2=80=93 with sales expected to weaken further over the next three m=
+onths.</p>
+<p style=3D"margin: 0 0 16px 0;">Rics=E2=80=99s head of research and market=
+ analytics, Tarrant Parsons, said: =E2=80=9CThe November survey results poi=
+nt to a further loss of momentum across the residential sales market. Fixed=
+ mortgage rates now average close to 6%, which is compounding affordability=
+ pressures at a time when buyer confidence is already fragile.</p>
+<p style=3D"margin: 0 0 16px 0;">=E2=80=9CWhat=E2=80=99s more, sentiment to=
+wards the near-term outlook has deteriorated, with current weakness expecte=
+d to persist over the coming months. Looking further ahead, conditions shou=
+ld begin to settle once the most intense phase of adjustment to the higher =
+rate environment passes. That said, any genuine recovery will likely hinge =
+on a more favourable lending environment emerging.=E2=80=9D</p>
+<p style=3D"margin: 0 0 16px 0;">This is the latest in a series of signs th=
+at the UK housing market is deteriorating.</p>
+<p style=3D"margin: 0 0 16px 0;"><a href=3D"https://ablink.editorial.thegua=
+rdian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAGuhuxEiJrTz4=
+U3aOD1ELkwrkU-m5DKJXFYdNqkLn4WdczIFXfpvGCl3RKExsUbOVDYc8HpLHqMwXm40Yx9eRax7=
+4g257Kq8h8rVlEPB5SEVSgMJvkIBrpoL_0P0GEGcZRcd7YiO86jJh4abf25agLu6vAQ47lpwA_o=
+KBNm6ilyYay1eBUV_FUJFLXcxjI99_c6FB3jhIvVLWxEUOC-WhKfi6VMIwungwX2H_VHasCZBlx=
+M8lDdelkA0-MwDX4CfA/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h39/h001.LuH0ZCeS2Zm-8K4uHDy=
+g39ATXBa38sybx4hAGngAC8E" style=3D"color: #0077B6;">Last week, Nationwide r=
+eported</a> that house prices on its index stagnated in November. And on Mo=
+nday, <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLM=
+EmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAGuhuxEiJrTz4U3aOD1ELkCqSvhCt6Lvv1Cjq4C9=
+vDSJUUK4sYwnfRWJ-HNgPdjsTpfeg5p8VrosjzPTaOk3COsSfLI7TRRKGrs4NaEnRPKHYDOZona=
+w17ATvb74cz5P5OgLo2NWMh-sXre4JNrTQgNatAtbjoC0LHQudLuCgr6fEJ0_EeEus4x7oU7KfD=
+HwJWK3q3nmLfe1S1P-EmUCI8yZBWvbzyhYGoDrku-3oFtYKH5McDneepeQmIm0PrDbiLMB7eus1=
+EcQUIG2wPaKJGz-YdkhZYkNl6ZYEkERU3kTL0UhIdb2-U-Ge2O9EmjDs/4wg/9eWyzB5cSXyjG5=
+tgDeK7Fw/h40/h001.5naW4MZeGMM-ynhyTlyzXvz_D2k16Z1odda9gzh1rJM" style=3D"col=
+or: #0077B6;">Halifax said </a>prices were 0.7% lower than a year ago.<stro=
+ng><br><br></strong></p>
+<hr class=3D"dinkus" style=3D"border-color: #052962; border-width: 4px; bor=
+der-style: solid; max-width: 280px; margin: 16px 0 10px;">
+<p style=3D"margin: 0 0 16px 0; font-size: 24px; line-height: 28px; padding=
+-bottom: 16px; margin-bottom: 8px;"></p>
+<p style=3D"margin: 0 0 16px 0;"><strong>Today=E2=80=99s key events</strong=
+></p>
+</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Georgia, s=
+erif;font-size:16px;font-weight:400;line-height:22px;text-align:left;color:=
+#121212;"><table style=3D"width:100%" role=3D"presentation"><tbody>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><em><strong style=3D"color: #052962; font-style=
+: normal; font-weight: 700;">11am GMT:</strong></em> Turkey interest rate d=
+ecision</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><em><strong style=3D"color: #052962; font-style=
+: normal; font-weight: 700;">1.30pm GMT:</strong></em> US inflation report =
+for November</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><em><strong style=3D"color: #052962; font-style=
+: normal; font-weight: 700;">1.30pm GMT:</strong></em> US initial jobless c=
+laims</p></td></tr>
+</tbody></table></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">We=E2=80=99ll be tracking a=
+ll the main events throughout the day <a href=3D"https://ablink.editorial.t=
+heguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAX2I5fp6=
+olyh5yUeClMls_kndUw_yPX0GDAN0lk3Jdz-BkH720fu_edXOkBkI2p_yfLa89uCLL7e8ZSJOT3=
+DaM0VEf8Z05G5gbMdMdHwv_6lfZdj8LMNTmqImDXt4NXuIjZIENQ0UI6P7LchUcbQHD-DJDDKrs=
+IGPUCpcIaXITvJOXNo2ZNmP-jHJ8X6Cp1gkN-C72zXHo0Ikl4pYndzWFH0QZs5Nf1Qqb_8nITCo=
+s5Sf1r8iCMeLlr588gtVOeTyM0nphYYO72K6HJeZtDXLOhprG1KewlhNB-xBIfWv8Y9Azvmh_1S=
+Li_P8YbpB9cvqlbE-JDDX8_Jkx4RTviQMn/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h41/h001.OKDV=
+rA5CWgB7RHQCIYgtg-jie3LTySV7dlJ9Dgj-qmE" style=3D"color: #0077B6;">on our b=
+usiness live blog</a> =E2=80=A6</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]-->
+
+
+
+<table width=3D"100%">
+  <tbody>
+			<tr>
+				<td>
+					<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0"=
+ role=3D"presentation" align=3D"center">
+						<!-- Padding -->
+						<tr>
+							<td class=3D"img pb-20" style=3D"font-size:0pt; line-height:0pt; tex=
+t-align:left; padding-bottom: 20px;">&nbsp;</td>
+						</tr>
+						<tr>
+							<td style=3D"border-right: 5px solid #FFE500; border-bottom: 5px sol=
+id #FFE500;" align=3D"center">
+								<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D=
+"0" align=3D"center">
+									<tr>
+										<td style=3D"border: 5px solid #052962" bgcolor=3D"#000000">
+											<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" role=3D"presentation">
+												<!-- Hero image -->
+												<tr>
+													<td valign=3D"top" colspan=3D"3" align=3D"center">
+														<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001=
+.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEATp7LSxFGFMzdur0XaSMbi/4wg/9eWyz=
+B5cSXyjG5tgDeK7Fw/h42/h001.m0Sd-9kVWabsWAocCNpk7Fr1CbrbwYd7O42B_QvgKKY" tar=
+get=3D"_blank">
+															<img width=3D"128" style=3D"width: 100%; height: auto; displ=
+ay: block; max-width: 600px; " border=3D"0" src=3D"https://cdn.braze.eu/app=
+boy/communication/assets/image_assets/images/6b12a6b888721d00a481658a/origi=
+nal.jpg?1796384439" alt=3D"The Long Read Ad">
+														</a>
+													</td>
+												</tr>
+												<tr>
+													<!-- Header -->
+													<td width=3D"100%" colspan=3D"3" valign=3D"top" style=3D"paddi=
+ng: 10px 10px 0px 10px" bgcolor=3D"#ffffff">
+														<table style=3D"width:100%;">
+															<tr>
+																<td align=3D"left">
+																	<p style=3D"font-family: 'GuardianTextEgyptian', Georgia, =
+serif; color:#000000; font-size: 20px; line-height: 24px; text-align:left; =
+margin: 0;">
+                                    <strong>Watch now for free</strong>
+                                  </p>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<!-- Body copy -->
+													<td width=3D"100%" colspan=3D"3" valign=3D"top" style=3D"paddi=
+ng: 10px 10px 10px 10px" bgcolor=3D"#ffffff">
+														<table style=3D"width:100%;">
+															<tr>
+																<td align=3D"left">
+																	<p style=3D"font-family: 'GuardianTextEgyptian', Georgia, =
+serif; color:#000000; font-size: 16px; line-height: 22px; text-align:left; =
+margin: 0;">
+																	You can now watch NAZA, the award-winning documentary prod=
+uced by the Guardian, for free at <a href=3D"https://ablink.editorial.thegu=
+ardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBnaaWCoWIpzf=
+2Q8M5-CnAI-6dWAM3EF1dnFTOqecCnIg/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h43/h001.GngM3E=
+MOV5pn9Fv_AqUX5l8ees-LA0vjiXe5Mr3DH_Y">theguardian.com/NAZA</a>. The film d=
+etails the systems behind Israel=E2=80=99s mass killings in Gaza. Produced =
+with the team behind the Zone of Interest and directed by Oscar-winning fil=
+m-makers Yuval Abraham and Rachel Szor, the critically acclaimed documentar=
+y includes testimony from 24 Israeli military insiders, shot at night on th=
+e rooftops of Tel Aviv. Abraham and Szor are the two Israeli directors of t=
+he four behind No Other Land, which won the Oscar for best documentary in 2=
+025. NAZA has been released in cinemas in more than 47 countries.<strong></=
+strong>
+                                  </p>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<!-- CTA -->
+													<td valign=3D"middle" colspan=3D"3" style=3D"padding: 10px 0px=
+ 10px 10px" bgcolor=3D"#ffffff">
+														<table align=3D"left" role=3D"presentation" width=3D"100%" ce=
+llpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%">
+															<tr>
+																<td valign=3D"middle" align=3D"left">
+																	<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" ro=
+le=3D"none" align=3D"left" style=3D"border-collapse: separate !important;">
+																		<tr>
+													<td>
+														<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001=
+.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEATp7LSxFGFMzdur0XaSMbi/4wg/9eWyz=
+B5cSXyjG5tgDeK7Fw/h44/h001.2TxeNacVT65fllbxSjADgKqsb9gg4A2t3qWlKafvpEU" tar=
+get=3D"_blank" style=3D"padding: 10px 0px 10px 10px; background-color:#0529=
+62; border-radius: 40px; color: #ffffff; font-family: 'Guardian Text Sans R=
+egular', Arial, sans-serif; font-size: 16px; line-height: 24px; text-align:=
+ center; text-decoration: none; min-width: auto; padding: 10px 15px; -webki=
+t-text-size-adjust: none; white-space: nowrap; mso-hide: all;">
+																				<strong>Watch now</strong></a>
+													</td>
+																		</tr>
+																	</table>
+																</td>
+															</tr>
+														</table>
+													</td>
+										=09
+										=09
+		</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<img src=3D"https://email.mvt.theguardian.com/1.gif?identity_id=3D13579145&=
+amp;variant=3DEditorial_NAZAWatchNowDec26w&amp;send_id=3D6b1a5cc153a5784ee6=
+8bf60ee3372afa&amp;position=3Dfooter&amp;" alt=3D"" width=3D"1" height=3D"1=
+" border=3D"0" style=3D"display:block!important;height:1px!important;width:=
+1px!important;border-width:0!important;margin-top:0!important;margin-bottom=
+:0!important;margin-right:0!important;margin-left:0!important;padding-top:0=
+!important;padding-bottom:0!important;padding-right:0!important;padding-lef=
+t:0!important"><table role=3D"presentation"><tbody><tr><td><div style=3D"he=
+ight:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">In focus</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDhzZH9d_IujWLojMSjSaD7v=
+rJCzqjKQpvxuOFXEwh10sEz1jPcDQKtLfS6Ckbh8nidcxSou3qsr58I0oUjA3tGIUea2uMAchXd=
+wPbUebNlEirbtdkz6nHQIwGDKKB_e3q5EEUWFhI2Zkh6UWFBDlKHXrZpQLLBjaLxIWncciPAe4J=
+bD9KmRRa6yVWDvTBS-YR6ihtsm0VMEqSZHs7w1FWCFpiPPSdnMiau4judgZsD4mJR--BD7Lf89k=
+Jw3a5ukvkvibk5pbmybvcDmldzXVzH/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h45/h001.XUm50cO8=
+8_VH4lKPfOnm1ZSwQFQQzWjtYi5xN04ETFI" style=3D"text-decoration: none; color:=
+ #0077B6;">=E2=80=98Why am I doing your job for you?=E2=80=99 How the music=
+ industry is exploiting unpaid fans for their expertise</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDhzZH9d_IujWLojMSjSaD7vrJCzqjKQpvxuOFXEwh10sEz1jPcDQKtLfS6Ckbh8nidcxSou3q=
+sr58I0oUjA3tGIUea2uMAchXdwPbUebNlEirbtdkz6nHQIwGDKKB_e3q5EEUWFhI2Zkh6UWFBDl=
+KHXrZpQLLBjaLxIWncciPAe4JbD9KmRRa6yVWDvTBS-YR6ihtsm0VMEqSZHs7w1FWCFpiPPSdnM=
+iau4judgZsD4mJR--BD7Lf89kJw3a5ukvkvibk5pbmybvcDmldzXVzH/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h46/h001.NauY2OSjtqO2MfYqovN_TxpD9cxIzVu-IZjx_mFGZGY" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/d3973151a1ff5385d379f4367af4f13c570=
+813e9/0_0_3265_2612/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=
+=3D0ce9f2af959f51d225b1a068b0f14b9c"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEASsMeo6JYwAtFxBW2ZSQBIW=
+9-0AXnSY93igS6fGLjJlL_itwQB6ErqT9XRV-rs5pgQRG0m_R9dyiDKPyduAe6ibCE1tdTb4I8c=
+xM5fgoslVNuQSWRgHE5qVI0fO5Fqb5jmUjL_umwaOLOKWbPBbOIs39Ix780MUE33YFqGWCY0L_C=
+iOVhQ-p2cimOzrfKAF_qUDWB-uXES-dsgb9pP4cIj17O1uyz4dr3X4Mbpo-lV7dbRk0RyTt8PvL=
+TZKgeRqjhzImlT1xa018YCek4V4VwthYhvuDwQcujSH4ls8JZLXQ/4wg/9eWyzB5cSXyjG5tgDe=
+K7Fw/h47/h001.22rg-iQ4Xnx3e_8Dvx3zSFe6ekj8YN9H8ddRbehb93Y" style=3D"text-de=
+coration: none; color: #0077B6;">In South Korea, one family turns a field o=
+f cabbages into a year of kimchi</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEASsMeo6JYwAtFxBW2ZSQBIW9-0AXnSY93igS6fGLjJlL_itwQB6ErqT9XRV-rs5pgQRG0m_R9=
+dyiDKPyduAe6ibCE1tdTb4I8cxM5fgoslVNuQSWRgHE5qVI0fO5Fqb5jmUjL_umwaOLOKWbPBbO=
+Is39Ix780MUE33YFqGWCY0L_CiOVhQ-p2cimOzrfKAF_qUDWB-uXES-dsgb9pP4cIj17O1uyz4d=
+r3X4Mbpo-lV7dbRk0RyTt8PvLTZKgeRqjhzImlT1xa018YCek4V4VwthYhvuDwQcujSH4ls8JZL=
+XQ/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h48/h001.DXTZ4GWS8MYzFJelV0F5mE2BR6fbAdfhG_Ki=
+Jax_Nb0" style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160=
+" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/c2ade91e0b7c2=
+a9861880f3e30498c89efc689fe/456_0_3333_2667/500.jpg?quality=3D85&amp;dpr=3D=
+2&amp;width=3D160&amp;s=3D2bd593809a2b7e2b196e4b6668a3bd96"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAGuhuxEiJrTz4U3aOD1ELkA=
+J8O-1bQVaC8ld5rP0vCrHUpucdItfnEgxSKZTQn126YaZkdpJZ9PHuADVG7QO3g-q3ezvD7fnvY=
+fB84nVHCOqyueP7SSUWhq2X42vwJu68fqlYxfSqia_Sd-OkJGyn80jJZE31zpjy6sBGo-beMzBc=
+CsD_BBMhL9wosSOIIPDoqckupKHw1NwNKM3ga5lILEzdh0d1xHatNxW8PrY8ydFV9bLblE8peFQ=
+Q14UOXYNw/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h49/h001.EugtwSdOh4MwNF_l5jX5gGj6bo1WL=
+WHzxkyQMBCRe2E" style=3D"text-decoration: none; color: #0077B6;">=E2=80=98I=
+t=E2=80=99s hard to accept=E2=80=99: UK tenants despair as rising rents pus=
+h buying a home further away</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAGuhuxEiJrTz4U3aOD1ELkAJ8O-1bQVaC8ld5rP0vCrHUpucdItfnEgxSKZTQn126YaZkdpJZ=
+9PHuADVG7QO3g-q3ezvD7fnvYfB84nVHCOqyueP7SSUWhq2X42vwJu68fqlYxfSqia_Sd-OkJGy=
+n80jJZE31zpjy6sBGo-beMzBcCsD_BBMhL9wosSOIIPDoqckupKHw1NwNKM3ga5lILEzdh0d1xH=
+atNxW8PrY8ydFV9bLblE8peFQQ14UOXYNw/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h50/h001.GlTg=
+Wvg9XLvTp9pfLDwVDY9-oyO9vC8OX5ZFrmtWUeE" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/c26ab49c2e475959fc02113c79b22f38b99596d3/633_0_2939_2352=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D7cf1b2ba85684c834=
+35561051f545565"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAPFOEbS0A-Y73Yarb9TN402=
+IRxCk5KHnHI4jlUUyGpDF0ZfCkSKEj2QWWsVI2fEon7-6S-X1q41VGA_Q-kk0mwQu54xfergYZp=
+lDiDUyje6M56JmkhOwGcfqlbXJJ3-kYB4-R-raL_nIrgTX_3jqYUvQf1pKsJSFMR3Ns1_kaEbuW=
+p0Uj1pCZfhxqbqROpN3hQx1Q3QBki5PVgjSlUIurTqFRG7eySlLxXExAooWAWDSckNtaFrH6ob-=
+_ks-7gzi8/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h51/h001.W4x8Zut08IerjKUEEe0E0dg9NWAPP=
+0nwgkL4aSY6iH4" style=3D"text-decoration: none; color: #0077B6;">What are O=
+nlyFans creators really selling?</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAPFOEbS0A-Y73Yarb9TN402IRxCk5KHnHI4jlUUyGpDF0ZfCkSKEj2QWWsVI2fEon7-6S-X1q=
+41VGA_Q-kk0mwQu54xfergYZplDiDUyje6M56JmkhOwGcfqlbXJJ3-kYB4-R-raL_nIrgTX_3jq=
+YUvQf1pKsJSFMR3Ns1_kaEbuWp0Uj1pCZfhxqbqROpN3hQx1Q3QBki5PVgjSlUIurTqFRG7eySl=
+LxXExAooWAWDSckNtaFrH6ob-_ks-7gzi8/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h52/h001.JYhu=
+Iriix9OngRKb9OoYCR_lLdgXda1FWxPbCXDXJ-U" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/fc36049038b01b422a04a8503af12536fe60e446/94_0_4018_3214/=
+500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D63d45b5ccd8d509a77=
+bd22928e296a8e"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDZEjAZSKsqWXkCFAOjV8kNO=
+361_d-9d7x1Zru3zubnEKBOBmoEAAjhoIj0nFw9wsP3Io5rzHi8Cc0rYCs-i4jbem6TCJvuN6OJ=
+GL7qsVTlNxg8ydy2gCeBs8oMgS3o6dxcYtMOVkjcq5teddDWgd7VAtZxLeIrwLAZ0D3mIhXBTte=
+goUbjzGGZMs7HnEVaZZZWDHkZmfgOMfe8KK7ELDkoosGTx-BlQXWYvHTYV_35KHuaiJidRwPCVR=
+N-Ln1z-EUsoxzAI7rNQePMnOhkPx11/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h53/h001.hu-ZmN4j=
+llFwn-XsJZoJTOn4Lap7Hgnusv4X0uTIYmA" style=3D"text-decoration: none; color:=
+ #0077B6;">The return of bartering =E2=80=93 why are preppers stocking up o=
+n cigarettes and alcohol?</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDZEjAZSKsqWXkCFAOjV8kNO361_d-9d7x1Zru3zubnEKBOBmoEAAjhoIj0nFw9wsP3Io5rzHi=
+8Cc0rYCs-i4jbem6TCJvuN6OJGL7qsVTlNxg8ydy2gCeBs8oMgS3o6dxcYtMOVkjcq5teddDWgd=
+7VAtZxLeIrwLAZ0D3mIhXBTtegoUbjzGGZMs7HnEVaZZZWDHkZmfgOMfe8KK7ELDkoosGTx-BlQ=
+XWYvHTYV_35KHuaiJidRwPCVRN-Ln1z-EUsoxzAI7rNQePMnOhkPx11/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h54/h001.xT5-8Ucmxcg01Zhmnm-JJEwH5_HezrREO8bDEItj05c" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/09cc80209daae4b98a3b698f06d78df4ae8=
+73a54/0_0_5000_4000/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=
+=3D0e30176859e99914a78e48f5f0ea00c9"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Opinion &amp; analysis</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECpQ6xbu-H9ziF5vbtAkWOCT=
+vXA33zlRIxTu5Vijl6NFDPoCMekHQ5vTbBB8TbFUamkm0Oih7Y10Lo0EUDLxYuabJc67Upl2zOA=
+dOzyoKjekrXi09r5p9rv3iIcxBqR_gTGIwJYVazlB8yyP2FUA2D25W7C_X8r4d7sWOwCrbEh5u0=
+4wUGFF2D6wQO4R_UEfurRxys4UNlmOYls-lLQaML3zZaCwJAURBxetYt0dd0BUh1fi_a56WmoHR=
+Ae2PDjewEEuu0m3pQXONxNoZIbxMTN/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h55/h001.01qFItpS=
+-BEr-gWeKNuIRh9quUrKWj-C9sLeVkPmIqc" style=3D"text-decoration: none; color:=
+ #0077B6;">So many hopes now ride on Andy Burnham=E2=80=99s 10-year plan. I=
+ fear they will be dashed | Larry Elliott</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HECpQ6xbu-H9ziF5vbtAkWOCTvXA33zlRIxTu5Vijl6NFDPoCMekHQ5vTbBB8TbFUamkm0Oih7Y=
+10Lo0EUDLxYuabJc67Upl2zOAdOzyoKjekrXi09r5p9rv3iIcxBqR_gTGIwJYVazlB8yyP2FUA2=
+D25W7C_X8r4d7sWOwCrbEh5u04wUGFF2D6wQO4R_UEfurRxys4UNlmOYls-lLQaML3zZaCwJAUR=
+BxetYt0dd0BUh1fi_a56WmoHRAe2PDjewEEuu0m3pQXONxNoZIbxMTN/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h56/h001.bJMzlqYa6HL22AL_aaR3TFP62yIm0hh3i2nSRFlfGsc" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/38e79b92fafb85be414cc865c0d4dbc3a92=
+92794/633_278_5144_4114/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&am=
+p;s=3D723db1e86da506501a5eb3bb4c7229b2"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDkF8sYnWVhj9aE8h0YK_03d=
+uuPu7pnZEcrABNA8d8bbNoaPfvWYEBhdUeCJs3l0fpkSD0QW4Pwc-P_F7pjF9Oop_UR-QKTx5Na=
+09VwC751qkABdd2o3I_tfYwzXm0ooJLa6BgNq3OAuVMOzil6fpiimphFDV5q53GAWtI7Y23iOMQ=
+QtGBMmxsQRU9tTdLoaJo0aNgbwCq-f4SnCl0eZCUX44wppP_QK-FyLipe2zcdFmayGD9DPVnNNu=
+5NfuYNXz_Y_AEm5Ujl7C6hfbyszfbvGMpiYwDcahIeDZDDXX5TpA/4wg/9eWyzB5cSXyjG5tgDe=
+K7Fw/h57/h001.v_HOJNnfaDQRu5FNyYkVij6v_lYHlZiGZg6VWf9bJtw" style=3D"text-de=
+coration: none; color: #0077B6;">Meek surrender would a bad way for Melrose=
+ to leave the FTSE 100 index | Nils Pratley</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDkF8sYnWVhj9aE8h0YK_03duuPu7pnZEcrABNA8d8bbNoaPfvWYEBhdUeCJs3l0fpkSD0QW4P=
+wc-P_F7pjF9Oop_UR-QKTx5Na09VwC751qkABdd2o3I_tfYwzXm0ooJLa6BgNq3OAuVMOzil6fp=
+iimphFDV5q53GAWtI7Y23iOMQQtGBMmxsQRU9tTdLoaJo0aNgbwCq-f4SnCl0eZCUX44wppP_QK=
+-FyLipe2zcdFmayGD9DPVnNNu5NfuYNXz_Y_AEm5Ujl7C6hfbyszfbvGMpiYwDcahIeDZDDXX5T=
+pA/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h58/h001.-p6Ye-JTZE2F0bRD_aaENzIUzTc6Y8m2x2lh=
+yqdAf5U" style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160=
+" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/e501e4eb06c30=
+d93d790cbd75ad7b53724741ad4/499_0_4399_3518/500.jpg?quality=3D85&amp;dpr=3D=
+2&amp;width=3D160&amp;s=3D2cadea81aedf591d3f3e348b0f91e321"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECpQ6xbu-H9ziF5vbtAkWOCz=
+2elRUdBCnT8pXHnDAD-rxeiL2iX4ogLZZzj95UIwysI64zERQEze3DT4J8sYUZ6z6G2pfmfqXI0=
+NXNSAB6BPpQnyoIyPlb6aTnU8asQhUXBU9jdi1UwHjgHEz-YPOdr8oPQFpMbU6haX_LflRC049M=
+z-ePIHKZKRksSz10tPYGKJRvQeifk_B2qbVefwOXfgYc5Kf6xpchkYsRlTJ-sRC5MK8ohC7trqU=
+nTb-sL_TI/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h59/h001.NT4hG_wvafpxgOa1k8_Ekb41vBN9w=
+M5wRPAafwMyX8U" style=3D"text-decoration: none; color: #0077B6;">The row ab=
+out =E2=80=98new homes v wildlife=E2=80=99 was bogus. Now I see it was abou=
+t datacentres all along | George Monbiot</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HECpQ6xbu-H9ziF5vbtAkWOCz2elRUdBCnT8pXHnDAD-rxeiL2iX4ogLZZzj95UIwysI64zERQE=
+ze3DT4J8sYUZ6z6G2pfmfqXI0NXNSAB6BPpQnyoIyPlb6aTnU8asQhUXBU9jdi1UwHjgHEz-YPO=
+dr8oPQFpMbU6haX_LflRC049Mz-ePIHKZKRksSz10tPYGKJRvQeifk_B2qbVefwOXfgYc5Kf6xp=
+chkYsRlTJ-sRC5MK8ohC7trqUnTb-sL_TI/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h60/h001.DsSp=
+Ss2_3WkC5EBaz7fS77f5VxtiDwjm21A9jZAsNuo" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/fcbe6a8fd002f5ac7731f573e7f3f10b36aabfa3/966_0_6827_5464=
+/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D63bddac6f5e323b3e=
+41987b10a13f642"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDkF8sYnWVhj9aE8h0YK_03d=
+uuPu7pnZEcrABNA8d8bbHnasVgdTL0WVO3r2c-9vgPcqpKwZ2FV63q5ACJG4MMJjzyuxmG0dlW8=
+NQ9eZR32CW5uuQkFDwnzs0cfljqTb6ztV4xwhaNPDI50HQzuSZfbV95RbvFXNAI5W31nLT5j9_o=
+15QlFo_R9pKhk0sQYhZM5dOIfAKMRDydtq1YXRqwUApEGqcZ_6oatY82u31tOk7ypsF_vnprcfI=
+u6toQsZxnRLwjSKQmpHZ-JT843rEcRMuxxX3W1TId-Unm-ooJGORoZY0ifJ5Pk0vLUP2kO798cL=
+-3GBGgbi1peatnBf2fC/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h61/h001.v7X0dV73PAKgjSbo3C9=
+vjV1c6LOEN7D2QBRdrpg1OlE" style=3D"text-decoration: none; color: #0077B6;">=
+Labour should be bolder than the Tories with stamp duty on shares =E2=80=93=
+ just abolish it | Nils Pratley</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDkF8sYnWVhj9aE8h0YK_03duuPu7pnZEcrABNA8d8bbHnasVgdTL0WVO3r2c-9vgPcqpKwZ2F=
+V63q5ACJG4MMJjzyuxmG0dlW8NQ9eZR32CW5uuQkFDwnzs0cfljqTb6ztV4xwhaNPDI50HQzuSZ=
+fbV95RbvFXNAI5W31nLT5j9_o15QlFo_R9pKhk0sQYhZM5dOIfAKMRDydtq1YXRqwUApEGqcZ_6=
+oatY82u31tOk7ypsF_vnprcfIu6toQsZxnRLwjSKQmpHZ-JT843rEcRMuxxX3W1TId-Unm-ooJG=
+ORoZY0ifJ5Pk0vLUP2kO798cL-3GBGgbi1peatnBf2fC/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h62=
+/h001.QZT8a7g8GMUVw1zkKlqwTGYlbc8vB-cOTg0knqHFcS8" style=3D"text-decoration=
+: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"ht=
+tps://i.guim.co.uk/img/media/c19210e0910d72c420e364d75ac252e1c09b46f9/546_0=
+_4434_3547/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3De3ffc60=
+6a3939cd34ea161d95d8c5e87"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECpQ6xbu-H9ziF5vbtAkWOC3=
+Ih9VW-OpDz2kE86DcJqFbUuAo73kTEVPcF_1ihezE1O92L1f3SjVB-xtoHFqo53ETd30KFiPan7=
+0jKT2ybfuvXe86utdolz48xO8UkUpvvyE-Qwbz2J976dmzY_ZB--IXhPin0gv3yl1XNOP594i_g=
+c_dNCaEP91BRo3elkKQ9JehS4fwg0mHqZYAF9DUWpBhXlivkL4v-RAhdy0a_u52oTbg7LMSN-UU=
+OSI6dGh_q9o7Mt_gWUbFowMrwpY5CT/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h63/h001.NADh4gA8=
+slpPojSNF4yQ0XjyK8bVHqbMBXGoXKsI0XY" style=3D"text-decoration: none; color:=
+ #0077B6;">Trump called TikTok a national security threat. He sure seems le=
+ss worried about Nvidia | Arwa Mahdawi</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HECpQ6xbu-H9ziF5vbtAkWOC3Ih9VW-OpDz2kE86DcJqFbUuAo73kTEVPcF_1ihezE1O92L1f3S=
+jVB-xtoHFqo53ETd30KFiPan70jKT2ybfuvXe86utdolz48xO8UkUpvvyE-Qwbz2J976dmzY_ZB=
+--IXhPin0gv3yl1XNOP594i_gc_dNCaEP91BRo3elkKQ9JehS4fwg0mHqZYAF9DUWpBhXlivkL4=
+v-RAhdy0a_u52oTbg7LMSN-UUOSI6dGh_q9o7Mt_gWUbFowMrwpY5CT/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h64/h001.uMPCpUR7SIz03dhsSJgi-H3dBFQfD2dSNBlWsHhvnl0" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/6d0ff01421a67851b84684127b9714cd956=
+978b7/729_0_3438_2752/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3Dbf70c7784ecd9cd751f8f8ce75135c18"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 6 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">In case you missed it</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAhzD0WUI17vwhqJTqDOvEGR=
+ux5cdat-qzk8OBPR9QQI3pZCIpaMBK5dnHzdNNXr6yDCaETJYmEZ-C1wmPMtkGxwTyOqcrGy_Av=
+bx_MbqCHvY7v7Brpm9bEs-QwE-Ff4Sfi3oOa-9-bG93yCMSd6_oDaXLNb4m_9nne_FLQlZ4_6pK=
+wy9iSzbCBDtecgzupmhmKDftCKOVPHOCT8er06-_PaxnMYKOZCfHXthC27yxIDG-i-NgI4kfALA=
+hDLlRqvXoJsxw-3jAbuBf5guZipTlpUI6q5QMUq64WDE8RGJbZ1wgY6zzP8oIfozSw88F3VM4/4=
+wg/9eWyzB5cSXyjG5tgDeK7Fw/h65/h001.B7_-E4EQoIGK-1NK25xsmNRdC4A5HX5Czif26WxC=
+WR4" style=3D"text-decoration: none; color: #0077B6;">Top retailers sold re=
+al ostrich feathers labelled as fake, investigation finds</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAhzD0WUI17vwhqJTqDOvEGRux5cdat-qzk8OBPR9QQI3pZCIpaMBK5dnHzdNNXr6yDCaETJYm=
+EZ-C1wmPMtkGxwTyOqcrGy_Avbx_MbqCHvY7v7Brpm9bEs-QwE-Ff4Sfi3oOa-9-bG93yCMSd6_=
+oDaXLNb4m_9nne_FLQlZ4_6pKwy9iSzbCBDtecgzupmhmKDftCKOVPHOCT8er06-_PaxnMYKOZC=
+fHXthC27yxIDG-i-NgI4kfALAhDLlRqvXoJsxw-3jAbuBf5guZipTlpUI6q5QMUq64WDE8RGJbZ=
+1wgY6zzP8oIfozSw88F3VM4/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h66/h001.AcjsIVWTKqeFuPH=
+9QB-biiPn7XzgIUy1pF1ZbJ7l5aA" style=3D"text-decoration: none; color: #0077B=
+6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/im=
+g/media/34de1a5bcb6cb6ffc5df5bb9a18e6650cbab8747/0_0_1385_1108/500.jpg?qual=
+ity=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3Dd75742edacd4c25969d2ff2e42bf17=
+9d"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAuG0RqCca7fIwka-i3erzpW=
+VbG1C2XPoAF5-soouRvHu41JJ2sBk6uMMDxcMXbDznx6B2n63rjEPCJBAPKLOzz52fBU1drKU6J=
+6Ak0FU2gTBr6K8B2iqqaufyAvWbAzdfokVgUUvTyd2lpgPtpWOKF3SV1XxbQ5MA-l331ahAtVKd=
+ttsQEdfQbBjjN00Lwqf-U88cwEiSJ0JO7P_xdihQOGbGwL-jRDQQoagli2U2sR8nTjJGf0qNKOY=
+oBUrMWgZKyXfQi6BXm2zVBIjCVQOaNwDeFHKFAuM0NSHt5Dlu2X0yYhL3xG2ugYZdwrNARRpg/4=
+wg/9eWyzB5cSXyjG5tgDeK7Fw/h67/h001.aOdUb13317z-s5cYtOq69J3UoWsaj1k2N3uRt3FW=
+iNk" style=3D"text-decoration: none; color: #0077B6;">Datacentre in east Lo=
+ndon will be financed using crypto firm linked to Donald Trump</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAuG0RqCca7fIwka-i3erzpWVbG1C2XPoAF5-soouRvHu41JJ2sBk6uMMDxcMXbDznx6B2n63r=
+jEPCJBAPKLOzz52fBU1drKU6J6Ak0FU2gTBr6K8B2iqqaufyAvWbAzdfokVgUUvTyd2lpgPtpWO=
+KF3SV1XxbQ5MA-l331ahAtVKdttsQEdfQbBjjN00Lwqf-U88cwEiSJ0JO7P_xdihQOGbGwL-jRD=
+QQoagli2U2sR8nTjJGf0qNKOYoBUrMWgZKyXfQi6BXm2zVBIjCVQOaNwDeFHKFAuM0NSHt5Dlu2=
+X0yYhL3xG2ugYZdwrNARRpg/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h68/h001.vGiHOjSIlelO80S=
+d-fiIoJQ20qFSoGHjHemf_xoV1WM" style=3D"text-decoration: none; color: #0077B=
+6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/im=
+g/media/5e4995a896e3c857e647f342a61e99386d8893db/45_0_3078_2461/500.jpg?qua=
+lity=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D34f1b17fb9ffbf36363ba3c534d2a=
+939"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3g=
+dfYp1cJ1VvzdSUmM5WdMrjSgrkiJKNcwpiA6jrWh7BEF3wp-VoC3scUdlN7BMiWnksMMHNztq7I=
+Dl6X_PNMFcq5d1FB0MWhA_72WbLyFX6cICiEKCHCSY4VyhuNeX6PG7mbafPCLU6R6excKQJ513e=
+N50-Wa5Qjg5i4AYMXdrF-U7OsuxUI7ZaXT3D0B05QbEBcb4twcCGo_unBf50-A7_oW5vNQiyHce=
+et5-1UGWhjcybeZtedBMVZXoT4WqLl/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h69/h001.881iwpxs=
+wJIU0udD6O1A17xMJato5O1x-jIStLbPtW4" style=3D"text-decoration: none; color:=
+ #0077B6;">Selling price of builder Berkeley=E2=80=99s London homes falls b=
+y almost =C2=A3100,000</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3gdfYp1cJ1VvzdSUmM5WdMrjSgrkiJKNcwpiA6jrWh7BEF3wp-Vo=
+C3scUdlN7BMiWnksMMHNztq7IDl6X_PNMFcq5d1FB0MWhA_72WbLyFX6cICiEKCHCSY4VyhuNeX=
+6PG7mbafPCLU6R6excKQJ513eN50-Wa5Qjg5i4AYMXdrF-U7OsuxUI7ZaXT3D0B05QbEBcb4twc=
+CGo_unBf50-A7_oW5vNQiyHceet5-1UGWhjcybeZtedBMVZXoT4WqLl/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h70/h001.eDyZuMhMeT8HThLWf5r-JKTqn78AVhAeLnQEKOTwrUY" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/e3efe6b3eeebf24bd9c51eaefa05fc6ef55=
+de8a2/751_15_2803_2244/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp=
+;s=3D3a83f032d156a3a52be22963c2415a01"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEA13-uHzzNLsl3ZqJFCJlFeH=
+Lm7kGHU1S6DFB8s2D2ncPvFcUOCgboxhAyKN0lupVrI5ycEy3ugGuOVZwe24L7eoKdWPrFRiFfd=
+Myv5POOGdAWieBJI-Zmcds--veNI9cu1jWg5ZTOil18bMhV_iH4ou9wXOcWYZs4vO0geUv9UTLt=
+9F9KS3jX6HNmW7TcjplPiKgOxxbQnqhbzBXcp06PxUzGx_cHhFph7FGWKf8lG9w/4wg/9eWyzB5=
+cSXyjG5tgDeK7Fw/h71/h001.NnPO0U5NSyvnBXL9Xm8vKsxZu3tB3NusKqRmlLAM4Vk" style=
+=3D"text-decoration: none; color: #0077B6;">Spotify cuts hundreds of jobs a=
+s it reshapes operations amid AI push</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEA13-uHzzNLsl3ZqJFCJlFeHLm7kGHU1S6DFB8s2D2ncPvFcUOCgboxhAyKN0lupVrI5ycEy3u=
+gGuOVZwe24L7eoKdWPrFRiFfdMyv5POOGdAWieBJI-Zmcds--veNI9cu1jWg5ZTOil18bMhV_iH=
+4ou9wXOcWYZs4vO0geUv9UTLt9F9KS3jX6HNmW7TcjplPiKgOxxbQnqhbzBXcp06PxUzGx_cHhF=
+ph7FGWKf8lG9w/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h72/h001.uDl_ZaIf9q8lDCMkbiaBzJH0o=
+38jvnvPhf07W-iSm78" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/aa=
+0f6d995448360899574f5f8c796f57ef688aa8/498_0_4168_3334/500.jpg?quality=3D85=
+&amp;dpr=3D2&amp;width=3D160&amp;s=3Ddf15cbb54e6f78610456e7526021e1cb"></a>=
+</td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAsxWg7d8sWyUjf1CJIvNP3R=
+eaJw60n8CEKTZQL75IxHelz7YgAjvVUhLtDVp-dRSXG1OtlT_bSGeYxTugpAdUqo304BUw0y-Bw=
+GZK8BA6O5Pea7fV5DQCV8UMOBDYviPRCpAtQJ8RkwIXipxBLYdfdyhSxVcRcESK4Ru60dOGeSOh=
+XeZTTbq-BTdHFkNkvCV5eROJwOHOBtPVLjaxXyfJ0tnnLyN7xT78exX9TfDmJuD0GB5O1Tc8cYR=
+klYf8uog7rgH5vCKN7e8VzhGxQMuvZ/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h73/h001.5oOTPaiw=
+IYO8nWZvdQA0i7mGoGWn_ufILzA51Zz6CfU" style=3D"text-decoration: none; color:=
+ #0077B6;">VW offers staff =E2=82=AC50,000 =E2=80=98sprint bonus=E2=80=99 t=
+o leave as it struggles to compete with China</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEAsxWg7d8sWyUjf1CJIvNP3ReaJw60n8CEKTZQL75IxHelz7YgAjvVUhLtDVp-dRSXG1OtlT_b=
+SGeYxTugpAdUqo304BUw0y-BwGZK8BA6O5Pea7fV5DQCV8UMOBDYviPRCpAtQJ8RkwIXipxBLYd=
+fdyhSxVcRcESK4Ru60dOGeSOhXeZTTbq-BTdHFkNkvCV5eROJwOHOBtPVLjaxXyfJ0tnnLyN7xT=
+78exX9TfDmJuD0GB5O1Tc8cYRklYf8uog7rgH5vCKN7e8VzhGxQMuvZ/4wg/9eWyzB5cSXyjG5t=
+gDeK7Fw/h74/h001.ppyDxyDgo4ep-kw9_F9zH9DDBhHnN6jYWQ1SbqxkZec" style=3D"text=
+-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:160px=
+" src=3D"https://i.guim.co.uk/img/media/eec9349fabdd9aa24539f6be1b7c5e6e675=
+26051/150_0_5173_4137/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;=
+s=3D3f72500631f68c654b91242fb537be5a"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px">
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE START -->
+
+
+
+<!-- SUPPORTERS END -->
+
+
+<!-- SINGLES START -->
+</div></td></tr></tbody></table>
+<!--[if mso | IE]></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:newsletters@thegu=
+ardian.com" style=3D"text-decoration: underline; color: #0077B6;">newslette=
+rs@theguardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBlRXChRrlHyDctO_P2Zbh9p=
+lbV80YNrvo448hA-8nHnw5yIfcSl9vdFq2mte8wfqQrbgpJobZQxrqxn8S8PAaE42CWfkf45LL0=
+GI8oaFuOYkslnWAocv_eJa3BY3s0eret6dpC1ppaiAghG8R4F5kDmyjTZzRk6V55fGWssTevGA/=
+4wg/9eWyzB5cSXyjG5tgDeK7Fw/h75/h001._pes5kajPZQipfXsoRgmYvi2FB_elI1WPVdCg5w=
+98v8" target=3D"_blank" style=3D"color: #0077B6;"><img alt=3D"https://www.t=
+heguardian.com/uk" src=3D"https://cdn.braze.eu/appboy/communication/assets/=
+image_assets/images/614211d0ff8fcb5f969e0ccd/original.png?1631719888" style=
+=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;wi=
+dth:100%;font-size:13px;" width=3D"169" height=3D"auto"></a></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRddpDlpApKj_R14S6y4wmh7MT=
+2ePWPzuvyVyU850bsHl0Os5GKqLjBFFPOuflX8hLk2MNiyw4q7PN_Cido3HoV3dMoFYT1hqgdZL=
+GuaC7ty2of6wJpTE_4QCEaPJ36dJaInc98TIw1WAQWOrDh9JwfQR5iShECx_gI7_i7de3XNU/4w=
+g/9eWyzB5cSXyjG5tgDeK7Fw/h76/h001.TOQSmVnmzDqwroZyqDHH-GCa7_VsOlIltgXMWrkxF=
+H8" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decor=
+ation: none; color: #0077B6;">Manage your emails</a> | <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdD=
+evU7uuHt6K_5zaO_ntyE7Unu01Eppyv1uVRzAMNt6oNLeQG1Qf-dY1doGMVd3Y3lHQf1VHeV2C_=
+dL-Si7E-LMePMsqX0AiT9ULTR_kX8yELWsM_Vee4HL9m9iFzJk6lifjF2tGOgjS5TIqARcZbN3B=
+frV5-U4Qu/4wg/9eWyzB5cSXyjG5tgDeK7Fw/h77/h001.FgM7VJmBJEeYnB7VFyyKH53ftPhdG=
+UW7X5CIElhuJcM" style=3D"font-family: Guardian Text Sans, Arial, sans-serif=
+; text-decoration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ Business Today. Guardian News &amp; Media Limited - a member of Guardian M=
+edia Group PLC. Registered Office: Kings Place, 90 York Way, London, N1 9GU=
+. Registered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</div> =20
+</body></html>
+
+--3b29a4673281e5853c47e1bae5fc4ee6306cac5a585eb1e89125b05d6141--
