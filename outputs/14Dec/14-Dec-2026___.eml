@@ -1,0 +1,981 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:1b44:b0:322:ebb3:6db6 with SMTP id u4csp2859133ltx;
+        Sun, 13 Dec 2026 09:05:35 -0800 (PST)
+X-Received: by 2002:a17:903:2986:b0:2e9:5178:4e83 with SMTP id d9443c01a7336-2f49acfc6bemr28794195ad.38.1797181535547;
+        Sun, 13 Dec 2026 09:05:35 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797181535; cv=none;
+        d=google.com; s=arc-20260327;
+        b=mg0hcHYlUuADUbdHR9WicNWHk45rr6CO3R1ZUF1u8vhWcJPAIuVsoYS0Pdjda5QRpf
+         qx70MBagN02MfcLfEBMjgT/jXcnu1P5gRe243xBX2tZSWG2+su8Ic6cv9dmiBIItLI9f
+         Kqko2xN3Wx1rp2qLYalkn9Ee+B5/txLq4Xa1BfeFT1EDoRPmQmKYtFx4ZVJrrixthWdD
+         MvsUkZRRD/CXgbSZK9BA/+YzwyMb6qj5iiPaZ4NLOjSYbcZl/N2MLzFZ4cJw/HfuG5Za
+         5nwa15rWDYXaQ8czJ+3bA8x3MfmkksPPjVhbCDFfcUO/m6Rcj8lU++dqvsc8L+YNv0ki
+         QWzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:sid:list-unsubscribe-post:list-unsubscribe:feedback-id:reply-to
+         :subject:message-id:mime-version:from:date:dkim-signature
+         :dkim-signature;
+        bh=P1/z8t8QtcUFdTxVv/n3c68qTCvyWuGQf2iZug/PWvo=;
+        fh=jrx+lUhO3s8RUxG4dyw+/qFPQymPln0RKxjtVH+hfbQ=;
+        b=YQUMTKyd5OJ4MYTdDJmQqoi2bayosPDFVskE8ga7crH4r9yJVbrjS50KMKOzS9AXFp
+         RohVWhN6TyXK8rQmj+JFB5NOB6QtCXJPgEUQpOxZLri9OCNBV+kylKhEZDppG8+yf0dp
+         BVNRFDKmueEI2auyUL7kn4ZYoXmUkcI+okadICRKDWl/Wp6+N64Xj51pOOW/RfWwe4Qa
+         iKacb3QyPceyFYOvlq6Ngaff59HVT+6nnUeVlHWFzPcjxGIvGAVdToRytuk3J2fGD1tK
+         8RvMbnhfNWE5tky6tnAja6Ahlkh1Vo0mpvv4OC+A472WUxvXmI2gT+h1984uZxcUSbah
+         Fofw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=Tm3FYR9O;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=g2DcUKcD;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+Return-Path: <bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com>
+Received: from o173.ptr3349.dupple.com (o173.ptr3349.dupple.com. [159.183.14.9])
+        by mx.google.com with ESMTPS id d9443c01a7336-2f4b306a39bsi56906965ad.58.2026.12.13.09.05.35
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 09:05:35 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) client-ip=159.183.14.9;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=Tm3FYR9O;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=g2DcUKcD;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dupple.com;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=c12; t=1797181477;
+	bh=P1/z8t8QtcUFdTxVv/n3c68qTCvyWuGQf2iZug/PWvo=;
+	b=Tm3FYR9OkvXUICNV1/pI0DUKlUz1UeAxQh4KBo+nw0NOrfimoVhdkONfD33mRKDyZUwX
+	qqx9cv4oBImEIZfZLEXlY5IA3WWGwMy+JzSNV+PG2EGl0SVwK3wOXHFsszQOCWOQb4R9U+
+	xAWEmxjhSk3GC0+0vmfak+DccT2cLtRsg9Fpcq4T2WChN4SC2HSVwetGuPR9pTMUmenJhx
+	kWW3SgpHkDwG1676aD+onCC6h5mDWhCGq32e2hQdPgOwU6FeOc603CSGfwzQRdO636xemy
+	wHLG+IBuXUs7SzqDNrp8xJrJD6UXdo7IHlUpFghCzFJ0orcBniUH6hSu3e5Ru45g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=smtpapi; t=1797181477;
+	bh=P1/z8t8QtcUFdTxVv/n3c68qTCvyWuGQf2iZug/PWvo=;
+	b=g2DcUKcDpClZnAhQo4HNzIGRk9nj2n03/b4MUlw3rB61ntqwh5SRaTa+pWiarTr4WW4/
+	rIo7xhZfgvpIaMnfGem9dlBmV1QkYF/+9sHMO+LkdcOKBZGTt+B2VGfdSj8vTeBBWBRk3V
+	jl/SnBjMopTfIVGONr73MCTDxG2/hzH1g=
+Received: by recvd-77b4bc4fd4-skfvx with SMTP id recvd-77b4bc4fd4-skfvx-1-6B1ED01C-E1
+	2026-12-13 17:04:28.456298869 +0000 UTC m=+235284.475743088
+Received: from MzM2NjM1OTA (unknown)
+	by geopod-ismtpd-8 (SG) with HTTP
+	id 24WlLd7NQsWnweW6ZBRdiw
+	Sun, 13 Dec 2026 17:04:28.407 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=5ecf72e12fa077bbe3bbd0f1d4de845e4aef23b36c677c3909f1c49ef97b
+Date: Sun, 13 Dec 2026 17:04:37 +0000 (UTC)
+From: Techpresso <techpresso@dupple.com>
+Mime-Version: 1.0
+Message-ID: <24WlLd7NQsWnweW6ZBRdiw@geopod-ismtpd-8>
+Subject: =?UTF-8?B?4piV77iP?= Your coding agent works alone
+Reply-To: Techpresso <techpresso@dupple.com>
+Feedback-ID: 
+ =?us-ascii?Q?de1e5b78-4497-4359-b251-4dc732645b4c=3Anewsletter=3Ab6a4c1fc-1841-?=
+ =?us-ascii?Q?4a3f-940b-517d28802c88=3A4e135834b6572b1?=
+List-Unsubscribe:
+ <mailto:b6a4c1fc-1841-4a3f-940b-517d28802c88+7f1e699b-f828-4e39-b237-1956acec541c+de1e5b78-4497-4359-b251-4dc732645b4c+s52db9a80dc72fcbcbd964fc6@unsub.beehiiv.com>,
+ <https://archive.techpresso.co/unsubscribe/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoic3Vic2NyaWJlcl91bnN1YnNjcmliZSIsInN1YnNjcmliZXJfaWQiOiI3ZjFlNjk5Yi1mODI4LTRlMzktYjIzNy0xOTU2YWNlYzU0MWMiLCJwdWJsaWNhdGlvbl9pZCI6ImI2YTRjMWZjLTE4NDEtNGEzZi05NDBiLTUxN2QyODgwMmM4OCIsInBvc3RfaWQiOiJkZTFlNWI3OC00NDk3LTQzNTktYjI1MS00ZGM3MzI2NDViNGMiLCJsYXN0X3Jlc291cmNlX2d1aWQiOiJQb3N0OmRlMWU1Yjc4LTQ0OTctNDM1OS1iMjUxLTRkYzczMjY0NWI0YyJ9.dupPJOLEbsbg_wlGAvQOUeZp5j1GLP3JQB3Zd88jYrk>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+sId: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-beehiiv-ids: 
+ =?us-ascii?Q?{=22account=5Fname=22=3A=22https=3A=2F=2Farchive=2Etechpresso=2Eco=2F=22=2C=22campaign=5Fid=22?=
+ =?us-ascii?Q?=3A=22de1e5b78-4497-4359-b251-4dc732645b4c=22?=
+ =?us-ascii?Q?=2C=22category=22=3A=22newsletter=22=2C=22email=5Fgenerat?=
+ =?us-ascii?Q?ed=5Fat=22=3A1797181468=2C=22user=5Fid=22=3A=22b6a4c1fc-1?=
+ =?us-ascii?Q?841-4a3f-940b-517d28802c88=22}?=
+x-beehiiv-type: newsletter
+x-list-id: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-list-owner: <mailto:techpresso@dupple.com>
+x-newsletter: https://archive.techpresso.co/p/your-coding-agent-works-alone
+x-newsletter-id: https://archive.techpresso.co/
+x-newsletter-signup: https://archive.techpresso.co/subscribe
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ENpDAl9abzC4gkP=2Fwdc9sdMX7F7Sf0gsOJFAPB+ShOHY2Na645FkSqc7s0?=
+ =?us-ascii?Q?6vmMrllPpdt1pwhF+JYpDE6qNivlBg4m0pbsyx4?=
+ =?us-ascii?Q?5=2Fu843mIh4pba0QhNZMN6V3P3Mzqpk=2FoeAH1RKc?=
+ =?us-ascii?Q?pazI=2FZHO2OIozt5pxyGsfekxVU+hK29ptakySLl?=
+ =?us-ascii?Q?N+zEecf45YoFXNWR6rYU95F1e7qnEPpoabFqX7p?=
+ =?us-ascii?Q?KMCU9O+6qT8RX8hi=2FHXz9JQU1S8I6wnKh=2FCXE2o?=
+ =?us-ascii?Q?bSGe?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprD1ZcmFObA4po1bG?=
+ =?us-ascii?Q?aUE6gycFEDRSMl8IKGiEeWnjXxoKIxR0adwO8+n?=
+ =?us-ascii?Q?96JKysxjaaTDh9MC8GVxb7NFahsSNrM4SIGQ2b5?=
+ =?us-ascii?Q?qj78EYXut0qVbv6QV+SzBFNQoFrxhs8tP5s0PS0?=
+ =?us-ascii?Q?pOiRj55dhrI15CHmWGneibW8NZzhSJm2X72CkPU?=
+ =?us-ascii?Q?uUZBdyyGe+i7yW0EtNMub1x4Ktv5sl=2FqhXmS2W5?=
+ =?us-ascii?Q?0FvjBb0CXNfVMpWootFUg=2FUlfjbdpPE6G4qDulS?=
+ =?us-ascii?Q?=2F4njbALChapk6Py813AYs1d=2FZXgmJ7VvRlmuZAG?=
+ =?us-ascii?Q?37kQ9zoE5aGdYL0pV1OKaUhzPQ2Yek+2fCCEXwv?=
+ =?us-ascii?Q?OVt47kdrYRn6pyQRfswQ6qCpeX9DZ+f0poAzEu4?=
+ =?us-ascii?Q?zAwc=2FW1ateMJToj62ysYYMZ5ViAflcWPQ+VYuW5?=
+ =?us-ascii?Q?YoubCj96Gw3Wb8nBPoy3RpX52eLPwtny82sHg5o?=
+ =?us-ascii?Q?PACDeebE83RjYO=2FCwev5K7Uxec?=
+To: "mike.mcconigley@gmail.com" <mike.mcconigley@gmail.com>
+X-Entity-ID: u001.pDaU04KXtP4jR7IszE/fPA==
+
+--5ecf72e12fa077bbe3bbd0f1d4de845e4aef23b36c677c3909f1c49ef97b
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/ceb9e7fb-840e-4=
+0fe-be88-336e6045da9f/image.png?t=3D1761918072)
+Caption:=20
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/bda9a3d7-5220-4=
+57e-b133-915708869bbd/bca8c07e-7a1d-4f55-a843-7058444f656d.png?t=3D17963218=
+81) [Together with Switch AI]
+Follow image link: (https://devtoolsacademy.link/Tech)
+Caption:=20
+
+----------
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/c19a1c89-016c-4=
+6d6-9c85-7fc7440774bc/4aca1315-30cc-4a06-9380-d4a2a53bec19.jpeg?t=3D1796322=
+494) [Your coding agent works alone, together with Switch]
+Follow image link: (https://devtoolsacademy.link/Tech)
+Caption:=20
+
+=20
+
+Hi there,
+
+  =20
+
+If you write code for a living, there's a good chance an AI agent now does =
+a fair share of it with you. Stack Overflow asked about this in April, and =
+**59% **of respondents said they **use agents at work**, almost double the =
+31% who said so a year earlier. Daily use went from 14% to 37% over the sam=
+e period.
+
+  =20
+
+The number that caught our eye was a smaller one: 69% of people run a singl=
+e agent, on their own. You open a session, you and the agent get somewhere,=
+ and everything you worked out together stays in that window.
+
+ =20
+
+## **What's happening**
+
+ =20
+
+Think about the last bug you chased with Claude Code or Codex. You probably=
+ went through a few wrong guesses before landing on the real cause, and by =
+the end the agent knew a lot about the problem: what you tried, what broke =
+along the way, and why the fix works. Then a colleague picks up the review =
+the next morning, and none of that comes with it, because it lives in a ses=
+sion on your laptop.
+
+  =20
+
+On a team where everyone runs their own agents, that adds up quickly. Decis=
+ions and findings end up spread across dozens of conversations nobody else =
+can open, and whenever someone wants to try a new model or a different agen=
+t, which happens a lot this year, they start again from scratch.
+
+  =20
+
+## **Where it breaks**
+
+=20
+
+Writing the code has sped up a lot, but handing work to someone else is abo=
+ut as slow as it ever was. People paste chat logs into Slack, write up what=
+ the agent did, or jump on a call to walk a teammate through it, and a real=
+ share of the week goes into passing context around rather than building an=
+ything.
+
+   =20
+
+That's the gap Switch is going after: getting your agents into the conversa=
+tion your team is already having.
+
+  =20
+
+## **Why Switch**
+
+=20
+
+[Switch](https://devtoolsacademy.link/Tech) is open source and brings the a=
+gents your team already runs, like Claude Code, Codex, Cursor or your own, =
+into the chat tools you already use: Slack, Microsoft Teams, Discord, Matte=
+rmost and Telegram.
+
+   =20
+
+* Every channel becomes a room where people and agents read the same messag=
+es, decisions and files.
+
+* Room instructions, docs and linked rooms keep every agent briefed, even o=
+ne that joins later.
+
+* Switch the agent or the model, and keep the room's context.
+
+* Free to self-host, with your context staying yours.
+
+   =20
+
+**How teams use it**
+
+* **Bug triage in Slack:** tag the bug agent, and it investigates, suggests=
+ a likely fix and opens the ticket.
+
+
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/95ca2346-e533-4=
+e7c-bc5b-e393f4cd3154/switch-main-room-slack.png?t=3D1796382613)
+Caption:=20
+
+* **Ask the codebase:** a Claude Code agent on your repo answers the team's=
+ questions from the current code.
+
+* **PRs with a human in the loop:** a Codex agent drafts the pull request, =
+and you approve each step.
+
+   =20
+
+The Switch team works this way itself: **5 developers and 45 AI agents**, [=
+all in Slack](https://www.switchagents.ai/blog-posts/our-team-is-now-compos=
+ed-of-5-devs-and-45-agents-all-in-slack). A bug manager agent triages a rep=
+ort and opens a ticket, a developer's agent fixes the bug and opens a pull =
+request, and the developer steps in for the two calls that need human judgm=
+ent: the review and the release.
+
+   =20
+
+More than 5,000 developers have starred Switch on GitHub since it launched =
+in July.
+
+    =20
+
+[**=E2=86=92 Star Switch on GitHub**](https://devtoolsacademy.link/Tech)
+
+     =20
+
+Louis, Laura & the =E2=98=95=EF=B8=8F **Techpresso** team
+
+
+----------
+
+
+
+=20
+
+
+=E2=80=94=E2=80=94=E2=80=94
+
+You are reading a plain text version of this post. For the best experience,=
+ copy and paste this link in your browser to view the post online:
+https://archive.techpresso.co/p/your-coding-agent-works-alone
+
+--5ecf72e12fa077bbe3bbd0f1d4de845e4aef23b36c677c3909f1c49ef97b
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html><html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xml=
+ns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com=
+:office:office" style=3D"font-size:16px;"><head></head><head><meta charset=
+=3D"utf-8"/><!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=
+=3D"IE=3Dedge"/><!--<![endif]--><meta name=3D"viewport" content=3D"width=3D=
+device-width,initial-scale=3D1"/><meta name=3D"x-apple-disable-message-refo=
+rmatting"/><meta name=3D"format-detection" content=3D"telephone=3Dno,addres=
+s=3Dno,email=3Dno,date=3Dno,url=3Dno"/><meta name=3D"color-scheme" content=
+=3D"light"/><meta name=3D"supported-color-schemes" content=3D"light"/><titl=
+e>=E2=98=95=EF=B8=8F Your coding agent works alone</title><!--[if mso]><xml=
+><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInc=
+h></o:OfficeDocumentSettings></xml><![endif]--><style>
+  :root { color-scheme: light; supported-color-schemes: light; }
+  body { margin: 0; padding: 0; min-width: 100%!important; -ms-text-size-ad=
+just: 100% !important; -webkit-transform: scale(1) !important; -webkit-text=
+-size-adjust: 100% !important; -webkit-font-smoothing: antialiased !importa=
+nt; }
+  .body { word-wrap: normal; word-spacing:normal; }
+  table.mso { width: 100%; border-collapse: collapse; padding: 0; table-lay=
+out: fixed; }
+  img { border: 0; outline: none; }
+  table {  mso-table-lspace: 0px; mso-table-rspace: 0px; }
+  td, a, span {  mso-line-height-rule: exactly; }
+  #root [x-apple-data-detectors=3Dtrue],
+  a[x-apple-data-detectors=3Dtrue],
+  #MessageViewBody a { color: inherit !important; text-decoration: inherit =
+!important; font-size: inherit !important; font-family: inherit !important;=
+ font-weight: inherit !important; line-height: inherit !important; }
+  span.MsoHyperlink { color: inherit !important; mso-style-priority: 99 !im=
+portant; }
+  span.MsoHyperlinkFollowed { color: inherit !important; mso-style-priority=
+: 99 !important; }
+  .a { background-color:#f4f7fa; }
+  .b { background-color:#ffffff; }
+  .c  { background-color:#ffffff; }
+ =20
+ =20
+ =20
+ =20
+ =20
+ =20
+  h1, h1 a, h2, h2 a, h3, h3 a, h4, h4 a, h5, h5 a, h6, h6 a, ul, li, ol, p=
+, p a { margin: 0;padding: 0; }
+ =20
+  h2 { font-family:'Merriweather','DejaVu Serif',Georgia,serif;font-weight:=
+400;font-size:20px;color:#000000;line-height:1.5;padding-bottom:0px;padding=
+-top:0px;mso-margin-top-alt:0px;mso-margin-bottom-alt:0px }
+ =20
+ =20
+ =20
+ =20
+  p { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,sans-seri=
+f;font-weight:400;color:#000000;font-size:16px;line-height:1.5;padding-bott=
+om:0px;padding-top:0px;mso-margin-top-alt:0px;mso-margin-bottom-alt:0px; }
+  p a, .e a, ul a, li a, .h a, .h2 a, .h3 a { word-break:break-word;color:#=
+3A2CFD !important;text-decoration:underline;text-decoration-color:#3A2CFD; =
+}
+ =20
+ =20
+  p span[style*=3D"font-size"] { line-height: 1.6; }
+  .f p { font-size:12px;line-height:15px;color:#000000;padding:0;mso-margin=
+-top-alt:0px;mso-margin-bottom-alt:0px; }
+  .f p a { color:#000000 !important; }
+  .f p a, .i p a, .i2 p a, .i3 p a, .h p a, .h2 p a, .h3 p a { text-decorat=
+ion:underline; }
+ =20
+ =20
+ =20
+  .w p { font-size:12px;line-height:15px;font-weight:400;color:#979797; }
+  .w p a { text-decoration: underline !important;color:#979797 !important; =
+}
+  ul { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,sans-ser=
+if;margin:0px 0px 0px 25px !important;padding:0px !important;color:#000000;=
+line-height:24px;list-style-type:disc !important;font-size:16px; }
+  ul > li { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,san=
+s-serif;margin:10px 0px 0px 0px !important;padding: 0px 0px 0px 0px !import=
+ant; color: #000000; }
+ =20
+  li > p, li p { font-family:'Inter',-apple-system,BlinkMacSystemFont,Robot=
+o,sans-serif;font-size:16px;font-weight:400;line-height:24px;padding:0px;ms=
+o-margin-top-alt:0px;mso-margin-bottom-alt:0px; }
+  li.listItem p { word-break:break-word; }
+  .copyright a {color: inherit !important; text-decoration: none !important=
+; font-size: inherit !important; font-family: inherit !important; font-weig=
+ht: inherit !important; line-height: inherit !important;}
+ =20
+  @media only screen and (max-width:667px) {
+    .aa, .w100pc { width: 100% !important; }
+    .bb, .bb td { max-width: 100% !important; }
+    .bb img { max-width: 100% !important; height: auto !important; }
+    .dd { overflow-wrap: break-word !important; }
+   =20
+    .ee { padding-top:10px !important;padding-bottom:10px !important; }
+    .mob-stack {width:100% !important;display:block !important;}
+    .mob-w-full {width:100% !important;}
+   =20
+   =20
+   =20
+   =20
+    .bodyWrapper { padding:5px 4px 5px 4px !important; }
+   =20
+  }
+  @media screen and (max-width: 480px) {
+    u + .a .gg { width: 100% !important; width: 100vw !important; }
+  }
+    #header td {
+padding: 0 !important;
+}
+
+.bodyWrapper .f {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+        html,
+        body,
+        .document {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+           =20
+            text-rendering: optimizeLegibility;
+        }
+
+        li {
+            margin-top: 7.5px;
+            margin-bottom: 5px;
+        }
+
+        ul,
+        ol {
+            margin-left: 5px;
+            padding-left: 0;
+
+        }
+
+        img {
+            border: 0;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        table,
+        td {
+           =20
+           =20
+        }
+
+        body,
+        table,
+        td,
+        a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        p {
+            margin: 0;
+        }
+
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* ANDROID CENTER FIX */
+        div[style*=3D"margin: 16px 0;"] {
+            margin: 0 !important;
+        }
+
+        /* MEDIA QUERIES */
+
+        @media only screen and (max-width: 640px) {
+            #pad-mobile {
+                display: block !important;
+            }
+
+            #pad-desktop {
+                display: none !important;
+            }
+        }
+
+        @media all and (max-width:639px) {
+            .wrapper {
+                width: 100% !important;
+                border: none !important;
+            }
+
+            .container {
+                width: 100% !important;
+                min-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .row {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            .col-mobile {
+                width: 20px !important;
+            }
+
+            .col {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .mobile-center {
+                text-align: center !important;
+                float: none !important;
+            }
+
+            .mobile-mx-auto {
+                margin: 0 auto !important;
+                float: none !important;
+            }
+
+            .mobile-left {
+                text-align: center !important;
+                float: left !important;
+            }
+
+            .img {
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .ml-btn {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            *[class=3D"mobileOff"] {
+                width: 0px !important;
+                display: none !important;
+            }
+
+            *[class*=3D"mobileOn"] {
+                display: block !important;
+                max-height: none !important;
+            }
+
+            .mlContentTable {
+                width: 100% !important;
+                min-width: 10% !important;
+                margin: 0 !important;
+                float: none !important;
+            }
+
+            .mlContentButton a {
+                display: block !important;
+                width: auto !important;
+            }
+
+            .mlContentOuter {
+                padding-bottom: 0px !important;
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                padding-top: 0px !important;
+            }
+
+            .mlContentSurvey {
+                float: none !important;
+                margin-bottom: 10px !important;
+                width: 100% !important;
+            }
+
+            .multiple-choice-item-table {
+                width: 100% !important;
+                margin-bottom: 20px !important;
+                min-width: 10% !important;
+                float: none !important;
+            }
+        }
+       =20
+
+        @media screen {
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+        }
+</style><!--[if mso]><style type=3D"text/css">
+    h1, h2, h3, h4, h5, h6 {font-family: Arial, sans-serif !important;}
+    body, table, td, p, a, span {font-family: Arial, sans-serif !important;=
+}
+    sup { font-size: 100% !important;vertical-align: .5em !important;mso-te=
+xt-raise: -1.5% !important;line-height: 0 !important; }
+    ul { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ul li { margin-left: 0px !important; mso-special-format: decimal; }
+    ol { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ol li { margin-left: 0px !important; mso-special-format: decimal; }
+    li.listItem { margin-left:15px !important; margin-top:0px !important; }
+    li.listItem p { mso-line-height-alt:150.0%; }
+    .paddingDesktop { padding: 10px 0 !important; }
+    .edm_outlooklist { margin-left: -20px !important; }
+    .embedImage { display:none !important; }
+</style><![endif]--><!-- __merge_tags_in_links__ --><style>
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3ic=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmT=
+CUG35AvE.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDrOSA=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmQ=
+lV235AvE.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyeAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dpRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTch9tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcB9xRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcPtxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuBWYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTccNxRhJWF.woff2') format('woff2')}
+</style></head><body class=3D"a" style=3D"margin:0px auto;padding:0px;word-=
+wrap:normal;word-spacing:normal;background-color:#f4f7fa;"><div role=3D"art=
+icle" aria-roledescription=3D"email" aria-label=3D"email_name" lang=3D"en" =
+style=3D"font-size:1rem"><div style=3D"display:none;max-height:0px;overflow=
+:hidden;"> Agent use at work nearly doubled this year. Most of those agents=
+ still work in a private chat. &#160;&#8204;&#160;&#8204;&#160;&#8204;&#160=
+;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#=
+160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204=
+;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8=
+204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;=
+&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#1=
+60;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;=
+&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#82=
+04;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&=
+#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#16=
+0;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&=
+#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#820=
+4;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#=
+8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160=
+;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#=
+160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204=
+;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8=
+204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204; </div><table role=
+=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" align=3D"center" ce=
+llpadding=3D"0" class=3D"gg"><tr><td align=3D"center" valign=3D"top"><table=
+ role=3D"none" width=3D"670" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" class=3D"aa" style=3D"width:670px;table-layout:fixed;"><tr><td class=3D"=
+bodyWrapper" align=3D"center" valign=3D"top" style=3D"padding:5px 5px 5px 5=
+px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center"><tr><td align=3D"center" valign=3D"top" sty=
+le=3D"border-width:1px 1px 0px 1px;border-style: solid; border-color: #e2e2=
+e2;border-radius:10px 10px 0px 0px;background-color:#ffffff;" class=3D"c"><=
+table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpaddi=
+ng=3D"0" align=3D"center"><tr id=3D"header"><td style=3D"padding:0px 5px 0p=
+x 5px;"><div style=3D"padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspa=
+cing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td class=3D"f" align=3D"=
+right" valign=3D"top"><p> &nbsp; <a data-read-online-tooltip=3D"true" href=
+=3D"https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn=
+4SqdyL9PaGe3U5xo644M6lawg1GXBRlRhYjTG0f5j0b3YnmRnTU30dlI6t7NWPEIQ3WT2PNp8Tm=
+0QyxhUgJi7doxFwPO0cioG7OY0kEtTQKrEDcfWJ463bNd0YMPa-AeVLaOc5-9Dk/4wj/WA2c1W6=
+SR5yImmJnHPR-DA/h0/h001.YF396-DtTZx-qQFfbzotQca0WGE9Zf2M3RA3vAXfFHE">Read o=
+nline</a></p></td></tr><tr><td style=3D"line-height:0;"><div data-open-trac=
+king=3D"true"> <img src=3D"https://elink640.dupple.com/ss/o/u001.kx4FDdYgvR=
+FCigX2_M8XKA/4wj/WA2c1W6SR5yImmJnHPR-DA/ho.gif" alt=3D"" width=3D"1" height=
+=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !important;bor=
+der-width:0 !important;margin-top:0 !important;margin-bottom:0 !important;m=
+argin-right:0 !important;margin-left:0 !important;padding-top:0 !important;=
+padding-bottom:0 !important;padding-right:0 !important;padding-left:0 !impo=
+rtant;"/> </div></td></tr></table></div></td></tr><tr id=3D"content-blocks"=
+><td class=3D"email-card-body" align=3D"center" valign=3D"top" style=3D"pad=
+ding-bottom:0px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspac=
+ing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td class=3D"dd" align=3D"=
+left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p s=
+tyle=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D=
+"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:bre=
+ak-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><t=
+r><td align=3D"center" valign=3D"top" style=3D"padding-bottom:0px;padding-l=
+eft:5px;padding-right:5px;padding-top:0px; " class=3D"dd"><table role=3D"no=
+ne" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"=
+margin:0 auto 0 auto;"><tr><td align=3D"center" valign=3D"top" class=3D"bb"=
+ style=3D"width:260px;"><img src=3D"https://media.beehiiv.com/cdn-cgi/image=
+/fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,quality=3D80,width=3D192=
+0,height=3D3840/uploads/asset/file/ceb9e7fb-840e-40fe-be88-336e6045da9f/ima=
+ge.png?t=3D1761918072" alt=3D"" height=3D"auto" width=3D"260" style=3D"disp=
+lay:block;width:100%;" border=3D"0"/></td></tr></table></td></tr><tr><td al=
+ign=3D"center" valign=3D"top" style=3D"padding-bottom:0px;padding-left:5px;=
+padding-right:5px;padding-top:0px; " class=3D"dd"><table role=3D"none" bord=
+er=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"margin:0=
+ auto 0 auto;"><tr><td align=3D"center" valign=3D"top" class=3D"bb" style=
+=3D"width:260px;"><a href=3D"https://elink640.dupple.com/ss/c/u001.eA4BJlw1=
+jawIyadcQA4lRJ91vLf3lfUejlwihoGMM28TWhflO9SGl6ZQcDaYUFfiWarPC7OnwgTBzAnNKds=
+u1cPmJu6JwvwP87TKklKvJad2stBsTaW38-PMauQsaXXT/4wj/WA2c1W6SR5yImmJnHPR-DA/h1=
+/h001.SzxYuGtUWNHrBplfgz481eIQMi5SDWdf_BUTFLbLy1A" rel=3D"noopener noreferr=
+er nofollow" style=3D"text-decoration:none;" target=3D"_blank"><img src=3D"=
+https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,oner=
+ror=3Dredirect,quality=3D80,width=3D1920,height=3D3840/uploads/asset/file/b=
+da9a3d7-5220-457e-b133-915708869bbd/bca8c07e-7a1d-4f55-a843-7058444f656d.pn=
+g?t=3D1796321881" alt=3D"Together with Switch AI" height=3D"auto" width=3D"=
+260" style=3D"display:block;width:100%;" border=3D"0"/></a></td></tr></tabl=
+e></td></tr><tr><td><table role=3D"none" width=3D"100%" border=3D"0" cellsp=
+acing=3D"0" cellpadding=3D"0" style=3D""><tr><td bgcolor=3D"transparent" st=
+yle=3D"background-color:transparent;padding:50.0px 0px 15.0px 0px;box-sizin=
+g:border-box;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=
+=3D"0" cellpadding=3D"0" style=3D"table-layout:fixed;"><tr><td width=3D"40"=
+ style=3D"line-height:1px;font-size:1px;width:40px;"> &nbsp; </td><td><tabl=
+e role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" style=3D"table-layout:fixed;"><tr><td align=3D"center" valign=3D"top=
+" style=3D"padding-bottom:0px;padding-left:5px;padding-right:5px;padding-to=
+p:0px; " class=3D"dd"><table role=3D"none" border=3D"0" cellspacing=3D"0" c=
+ellpadding=3D"0" class=3D"bb" style=3D"margin:0 auto 0 auto;"><tr><td align=
+=3D"center" valign=3D"top" class=3D"bb" style=3D"width:570px;"><a href=3D"h=
+ttps://elink640.dupple.com/ss/c/u001.eA4BJlw1jawIyadcQA4lRJ91vLf3lfUejlwiho=
+GMM28TWhflO9SGl6ZQcDaYUFfi7PH9zblSC4dR4vet0iGreMDb7nPD9SDoGTbnXweivz2gqnu1m=
+IxP2ByMCnlX0Qiw/4wj/WA2c1W6SR5yImmJnHPR-DA/h2/h001.V663lyW03dtEEGf9FfiOJPOQ=
+8yl3V0cRav8NTEr9cug" rel=3D"noopener noreferrer nofollow" style=3D"text-dec=
+oration:none;" target=3D"_blank"><img src=3D"https://media.beehiiv.com/cdn-=
+cgi/image/fit=3Dscale-down,format=3Dauto,onerror=3Dredirect,quality=3D80,wi=
+dth=3D1920,height=3D3840/uploads/asset/file/c19a1c89-016c-46d6-9c85-7fc7440=
+774bc/4aca1315-30cc-4a06-9380-d4a2a53bec19.jpeg?t=3D1796322494" alt=3D"Your=
+ coding agent works alone, together with Switch" height=3D"auto" width=3D"5=
+70" style=3D"display:block;width:100%;" border=3D"0"/></a></td></tr></table=
+></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;tex=
+t-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%=
+;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"paddi=
+ng:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-hei=
+ght-alt:150.0%;"> Hi there, </p></td></tr><tr><td class=3D"dd" align=3D"lef=
+t" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p styl=
+e=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd=
+" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-=
+word;"><p style=3D"mso-line-height-alt:150.0%;"> If you write code for a li=
+ving, there&#39;s a good chance an AI agent now does a fair share of it wit=
+h you. Stack Overflow asked about this in April, and <b>59% </b>of responde=
+nts said they <b>use agents at work</b>, almost double the 31% who said so =
+a year earlier. Daily use went from 14% to 37% over the same period. </p></=
+td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-a=
+lign:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;">=
+ =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:=
+0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-height=
+-alt:150.0%;"> The number that caught our eye was a smaller one: 69% of peo=
+ple run a single agent, on their own. You open a session, you and the agent=
+ get somewhere, and everything you worked out together stays in that window=
+. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0p=
+x;text-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:1=
+50.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" valign=3D=
+"top" style=3D"color:#000000;font-weight:400;padding:0px 0px;text-align:lef=
+t;"><h2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:150.0%;"=
+><b>What&#39;s happening</b></h2></td></tr><tr><td class=3D"dd" align=3D"le=
+ft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p sty=
+le=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"d=
+d" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break=
+-word;"><p style=3D"mso-line-height-alt:150.0%;"> Think about the last bug =
+you chased with Claude Code or Codex. You probably went through a few wrong=
+ guesses before landing on the real cause, and by the end the agent knew a =
+lot about the problem: what you tried, what broke along the way, and why th=
+e fix works. Then a colleague picks up the review the next morning, and non=
+e of that comes with it, because it lives in a session on your laptop. </p>=
+</td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text=
+-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;=
+"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"paddin=
+g:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-heig=
+ht-alt:150.0%;"> On a team where everyone runs their own agents, that adds =
+up quickly. Decisions and findings end up spread across dozens of conversat=
+ions nobody else can open, and whenever someone wants to try a new model or=
+ a different agent, which happens a lot this year, they start again from sc=
+ratch. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0=
+px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-height-=
+alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" vali=
+gn=3D"top" style=3D"color:#000000;font-weight:400;padding:0px 0px;text-alig=
+n:left;"><h2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:150=
+.0%;"><b>Where it breaks</b></h2></td></tr><tr><td class=3D"dd" align=3D"le=
+ft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p sty=
+le=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"d=
+d" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break=
+-word;"><p style=3D"mso-line-height-alt:150.0%;"> Writing the code has sped=
+ up a lot, but handing work to someone else is about as slow as it ever was=
+. People paste chat logs into Slack, write up what the agent did, or jump o=
+n a call to walk a teammate through it, and a real share of the week goes i=
+nto passing context around rather than building anything. </p></td></tr><tr=
+><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;w=
+ord-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p=
+></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;tex=
+t-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%=
+;"> That&#39;s the gap Switch is going after: getting your agents into the =
+conversation your team is already having. </p></td></tr><tr><td class=3D"dd=
+" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-=
+word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><=
+td class=3D"dd" align=3D"left" valign=3D"top" style=3D"color:#000000;font-w=
+eight:400;padding:0px 0px;text-align:left;"><h2 style=3D"color:#000000;font=
+-weight:400;mso-line-height-alt:150.0%;"><b>Why Switch</b></h2></td></tr><t=
+r><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;=
+word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </=
+p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;te=
+xt-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0=
+%;"><a href=3D"https://elink640.dupple.com/ss/c/u001.eA4BJlw1jawIyadcQA4lRJ=
+91vLf3lfUejlwihoGMM28TWhflO9SGl6ZQcDaYUFfi8h34WfdHCegcnMoMpV7sukYPqsNKX4EMe=
+jioMLcGqpV7pFFhoufoz2tGVxmyhaXA/4wj/WA2c1W6SR5yImmJnHPR-DA/h3/h001.m0woGH8u=
+RHReKTLF_o9nwMjm2hI0cn0dtDL7-Z-5lZ4">Switch</a> is open source and brings t=
+he agents your team already runs, like Claude Code, Codex, Cursor or your o=
+wn, into the chat tools you already use: Slack, Microsoft Teams, Discord, M=
+attermost and Telegram. </p></td></tr><tr><td class=3D"dd" align=3D"left" s=
+tyle=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D=
+"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td style=3D"paddin=
+g:2px 0px 2px 0px;" class=3D"ee"><div style=3D"margin-left:0;" class=3D"edm=
+_outlooklist"><ul style=3D"font-weight:400;list-style-type:disc;margin-bott=
+om:12px !important;margin-top:12px !important;padding:0;"><li class=3D"list=
+Item ultext"><p style=3D"text-align:left;"> Every channel becomes a room wh=
+ere people and agents read the same messages, decisions and files. </p></li=
+><li class=3D"listItem ultext"><p style=3D"text-align:left;"> Room instruct=
+ions, docs and linked rooms keep every agent briefed, even one that joins l=
+ater. </p></li><li class=3D"listItem ultext"><p style=3D"text-align:left;">=
+ Switch the agent or the model, and keep the room&#39;s context. </p></li><=
+li class=3D"listItem ultext"><p style=3D"text-align:left;"> Free to self-ho=
+st, with your context staying yours. </p></li></ul></div></td></tr><tr><td =
+class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-b=
+reak:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td=
+></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-ali=
+gn:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"><b=
+>How teams use it</b></p></td></tr><tr><td style=3D"padding:2px 0px 2px 0px=
+;" class=3D"ee"><div style=3D"margin-left:0;" class=3D"edm_outlooklist"><ul=
+ style=3D"font-weight:400;list-style-type:disc;margin-bottom:12px !importan=
+t;margin-top:12px !important;padding:0;"><li class=3D"listItem ultext"><p s=
+tyle=3D"text-align:left;"><b>Bug triage in Slack:</b> tag the bug agent, an=
+d it investigates, suggests a likely fix and opens the ticket. </p><p style=
+=3D"text-align:left;"></p></li></ul></div></td></tr><tr><td align=3D"center=
+" valign=3D"top" style=3D"padding-bottom:0px;padding-left:5px;padding-right=
+:5px;padding-top:0px; " class=3D"dd"><table role=3D"none" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"margin:0 auto 0 auto;=
+"><tr><td align=3D"center" valign=3D"top" class=3D"bb" style=3D"width:570px=
+;"><img src=3D"https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,for=
+mat=3Dauto,onerror=3Dredirect,quality=3D80,width=3D1920,height=3D3840/uploa=
+ds/asset/file/95ca2346-e533-4e7c-bc5b-e393f4cd3154/switch-main-room-slack.p=
+ng?t=3D1796382613" alt=3D"" height=3D"auto" width=3D"570" style=3D"display:=
+block;width:100%;" border=3D"0"/></td></tr></table></td></tr><tr><td style=
+=3D"padding:2px 0px 2px 0px;" class=3D"ee"><div style=3D"margin-left:0;" cl=
+ass=3D"edm_outlooklist"><ul style=3D"font-weight:400;list-style-type:disc;m=
+argin-bottom:12px !important;margin-top:12px !important;padding:0;"><li cla=
+ss=3D"listItem ultext"><p style=3D"text-align:left;"><b>Ask the codebase:</=
+b> a Claude Code agent on your repo answers the team&#39;s questions from t=
+he current code. </p></li><li class=3D"listItem ultext"><p style=3D"text-al=
+ign:left;"><b>PRs with a human in the loop:</b> a Codex agent drafts the pu=
+ll request, and you approve each step. </p></li></ul></div></td></tr><tr><t=
+d class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word=
+-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></=
+td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-a=
+lign:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;">=
+ The Switch team works this way itself: <b>5 developers and 45 AI agents</b=
+>, <a href=3D"https://elink640.dupple.com/ss/c/u001.QT9-cN0mZn-HYCKnMP3yhaG=
+hpOdCa_xVR4Le0133Vi9ahdy0j1YIB_GPgoPRi2yu1VKN6T93O7WbBffJa4byZJwG2LFkoSFN7K=
+-Ssg_lGcZ0_atmssARC-Ve-2Jwy5qQTu4Ust8ZBHmCRo46HlhO9berfubAmb89uTJUt7e7ubusx=
+E6wPkLTVPG4vTLOwtzujmFbuAqbA8_QEvHuOX4edQ/4wj/WA2c1W6SR5yImmJnHPR-DA/h4/h00=
+1.bmmMld6DvOYGakcwiCmkxWNrB9zMPsoiCGQ82yo-sTg">all in Slack</a>. A bug mana=
+ger agent triages a report and opens a ticket, a developer&#39;s agent fixe=
+s the bug and opens a pull request, and the developer steps in for the two =
+calls that need human judgment: the review and the release. </p></td></tr><=
+tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left=
+;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 <=
+/p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;t=
+ext-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.=
+0%;"> More than 5,000 developers have starred Switch on GitHub since it lau=
+nched in July. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"p=
+adding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line=
+-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"le=
+ft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p sty=
+le=3D"mso-line-height-alt:150.0%;"><a href=3D"https://elink640.dupple.com/s=
+s/c/u001.eA4BJlw1jawIyadcQA4lRJ91vLf3lfUejlwihoGMM28TWhflO9SGl6ZQcDaYUFfiRs=
+xxwptzazeuHoWfHsBTo32yM9B7sQ38xML21X-Hnt-taG1X-GHyd00_FpmUSVWX/4wj/WA2c1W6S=
+R5yImmJnHPR-DA/h5/h001.30GB2fjQfFsv30dAQL0N0xzLwoasLIYHy4uKbI0f53I"><b>=E2=
+=86=92 Star Switch on GitHub</b></a></p></td></tr><tr><td class=3D"dd" alig=
+n=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"=
+><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td cla=
+ss=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-brea=
+k:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Louis, Laura & the=
+ =E2=98=95=EF=B8=8F <b>Techpresso</b> team </p></td></tr></table></td><td w=
+idth=3D"40" style=3D"line-height:1px;font-size:1px;width:40px;"> &nbsp; </t=
+d></tr></table></td></tr></table></td></tr><tr><td class=3D"dd" align=3D"le=
+ft" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p sty=
+le=3D"mso-line-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd"=
+ align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-w=
+ord;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr></tabl=
+e></td></tr></table></td></tr><tr><td align=3D"center" valign=3D"top"><tabl=
+e role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center"><tr><td class=3D"b" align=3D"center" valign=3D"top"=
+ bgcolor=3D"#ffffff" style=3D"padding:0px 0px 0px 0px;border-style:solid;bo=
+rder-width: 0px 1px 1px 1px;border-color: #e2e2e2;border-bottom-left-radius=
+:10px;border-bottom-right-radius:10px;"><table role=3D"none" width=3D"100%"=
+ border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td =
+height=3D"10" style=3D"line-height:1px;font-size:1px;height:10px;"> &nbsp; =
+</td></tr><tr><td class=3D"w" align=3D"center" valign=3D"top" style=3D"padd=
+ing:0px 20px 20px 20px;"><table role=3D"none" width=3D"100%" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td align=3D"center=
+" valign=3D"top"><p style=3D"font-family:'Inter',-apple-system,BlinkMacSyst=
+emFont,Roboto,sans-serif;color:#979797!important;"> Update your <a href=3D'=
+https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn4Sqd=
+yL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqWVle_RcT5MS39JuaeizaffO1Volya7OCwumM3=
+gRj631tmgCgQW3bU6E5jQhmPDSinam4OoBcSPBhTV8QnQrNd0oPtPW9ppPiRVCQvaahYsgyX4R7=
+8hyTAdnrRZ_7MUR5W7SIghHxdW7ybfHvmNuWd2kC8cvh1tlj8talDBx-7K42vRVG94wd17o_Hbf=
+FYttBxW9sfwa2rlBMC-tfHiJlt7-rRZO1QObW_hGxRY-4PP4D7UNY9fWogth4jwauarsDDUwfdW=
+VoK3Q/4wj/WA2c1W6SR5yImmJnHPR-DA/h6/h001.YqfLiO9AOFXESgFLkHuTQkYxuCLR3kGbeJ=
+4EHziygIo' style=3D'text-decoration:underline;text-decoration-color:#979797=
+!important;color:#979797!important;'>email preferences</a> or unsubscribe <=
+a class=3D"link" href=3D"https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ=
+_6S42yjMx5WJcaM96W2Xn4SqdyL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqWVle_RcT5MS3=
+9JuaeizaffO1Volya7OCwumM3gRj631tmgCgQW3bU_cplehpEFNW3cul9OQYOrwGrKpxSOP00Ym=
+o-3kUL_s-dfoGNbU8oGIcYgo9CDrtj71FwXSZy4e3emNt2lpCg9GyZgZAaMxeVNzpk5z7rGeSe9=
+5U57zhjSGyFy_cSqCKdzrElIxrHsyra67lhHpiuvsktszHhEym1jwV8tOCNW3Qnh1GPNNpvPCKV=
+Zl6FIK1WIn4oPdp8wl4Ptnxljm442Sd7Httj0d7VwHneoeAaY1_94GJgrX9AE9Joi7gwJmoFVfq=
+68KsTPlqPK6li5hV8nSZ518Dfk_5y5NPoBi990Yc/4wj/WA2c1W6SR5yImmJnHPR-DA/h7/h001=
+.TMh9l5FoIePje0RHe9PNeaZyv_h8OuWxKPe0JmuN0dE" style=3D"text-decoration:unde=
+rline;text-decoration-color:#979797!important;color:#979797!important;"> he=
+re</a></p><p class=3D"copyright" style=3D"font-family:'Inter',-apple-system=
+,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!important;"> &copy; 202=
+6 =E2=98=95=EF=B8=8F Techpresso </p><p style=3D"font-family:'Inter',-apple-=
+system,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!important;"> 228 =
+Park Ave S, #29976, New York, New York 10003, United States </p></td></tr><=
+tr><td align=3D"left" valign=3D"top" height=3D"2" style=3D"height:2px;line-=
+height:1px;font-size:1px;mso-line-height-rule:exactly;"><a href=3D'https://=
+elink640.dupple.com/ss/c/u001.LhM5HfnofgYVXeEuZRPepcJPItFI2hvN_ne7Y-mcvv_JT=
+EeE4Hwlt4gQhA6Ndt3x6I3GHr-ucHSrPXv7RLzTbOb29fliUcsc8sChMhKRyVM/4wj/WA2c1W6S=
+R5yImmJnHPR-DA/h8/h001.sN6b2aV3J5tfIHJPsv8Eepnlr24FJ8l2ugsjgQgRK60' style=
+=3D"color: #ffffff !important; cursor: default; font-size: 1px; text-decora=
+tion: none;"></a></td></tr><tr><td align=3D"left" valign=3D"top" height=3D"=
+2" style=3D"height:2px;"><a href=3D'https://email.beehiivstatus.com/ec41dd4=
+a450f3115b025132d8571fccc9429af4d/hclick' clicktracking=3D"off" style=3D"co=
+lor: #ffffff !important; cursor: default; font-size: 1px; text-decoration: =
+none;"></a></td></tr></table></td></tr></table></td></tr></table></td></tr>=
+</table></td></tr></table></td></tr></table></div></body></html>
+--5ecf72e12fa077bbe3bbd0f1d4de845e4aef23b36c677c3909f1c49ef97b--

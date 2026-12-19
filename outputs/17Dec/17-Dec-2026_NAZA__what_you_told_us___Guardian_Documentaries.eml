@@ -1,0 +1,760 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:1b44:b0:322:ebb3:6db6 with SMTP id u4csp6866367ltx;
+        Wed, 16 Dec 2026 08:28:05 -0800 (PST)
+X-Received: by 2002:a05:6214:19cf:b0:924:cac:e1b4 with SMTP id 6a1803df08f44-924366de7c2mr49358176d6.23.1797437291890;
+        Wed, 16 Dec 2026 08:08:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797437291; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nYnKWqPfald8+GExagPgui8uXWztuYXKt8MWQGibLXXMRBuaH+REAa9Yhx7236RPQN
+         IDhpToZUIp3si6/3YkB04j+UIAgzcAJAW4j6LIfSmxU/MuFcF+DCDsHBUky7fZZh9Mon
+         Skx5Y5lOBd4B1QpkyB5cll9sApUL369/p6cct9HXhVe8p7mQiOtcE0JUK0rEODD+aTZF
+         m5HOcEC7Bhz6YsRV3zI7CbJoff4t0A4Nh9/8+LFnhTVXkUaoqm+SUM5a3OLVEE+Y1onG
+         WBpwjXDcubISO5xSQkMg5KD+TexDjnh7QdayExfmoQZBjkqQFfSJ/b6gfU8UJDedMA/t
+         cj2Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=qmZx6kxPAqa7oEPgFgvNYjfJjmNSApZFiNC7BhCNR3g=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=F/9nzWT6mePd0y5fVbYkj65728xkSjPeD6WUbXU97S4G5Zh91TgrcWgGXsuJxwScr1
+         mBpjnIbjRXsH4yaTa9Pmq2NPPc2POHar72cE5dHD3F23DVYPz0NqJY2Ib+6UDCQuowqy
+         7L56Kto4S2BDWMrC7aYtEhHYMQ2IjZBY4xNI3j95rDoERh49fLxA8NConKKDFlNmb2Wv
+         d06DQR8zlFMXsblSLosLLSY4AsjblRUKbyVMRJucYnC0NBHbo0k/W8/9xByjpqty98Cl
+         OgMmkbsqCNYqLMT3vwfF/REZYP6QrkHiic8cgGlqkbqJBfMPAawWkFt/kOuCCR8PUITt
+         Ahmw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=oi0I8alC;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=vWU+B71o;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o4890.abmail.editorial.theguardian.com (o4890.abmail.editorial.theguardian.com. [223.165.120.202])
+        by mx.google.com with ESMTPS id 6a1803df08f44-924358a75c0si34509696d6.515.2026.12.16.08.08.11
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 08:08:11 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) client-ip=223.165.120.202;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=oi0I8alC;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=vWU+B71o;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 223.165.120.202 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1797437291;
+	bh=qmZx6kxPAqa7oEPgFgvNYjfJjmNSApZFiNC7BhCNR3g=;
+	b=oi0I8alCLlfK9d+anMO4ZlRzZbgcRXUI85cGQJYmPfYVJ1EJtzVbPIJYFpU1zZE7FdZo
+	z3JTq8Ktc4pY0YWZ984WUrt/gTp+qjch/4T88E+8qtW7dmM5czHVCg9WZkHrJXOYutDV/H
+	mg6sHmiUesCK1c33NcILtLFRjQz+HXGP0EbC/lDBxHd1chRjx/j9Yl8iAioauE8UwTVmJF
+	hGhddtSbft4sJsBj6BugGuDIIo9jYjE80+E7E2/xXiLwcYOW9dNITxs8JZ9OeNfG9/DxE7
+	v+jwC+mCowBENZA3nJOyiK+Lbq/LEmpzBaCAX2fI+EntdAwPCyux/Yjt2YRijcWw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1797437291;
+	bh=qmZx6kxPAqa7oEPgFgvNYjfJjmNSApZFiNC7BhCNR3g=;
+	b=vWU+B71o86Kcdnj17v/cgV4FYYr5aIDXyxnv6zS0ssaNoVLA+JTi7zFUWr+3wcS86pjw
+	qvwNktle1s1Z0rUxtMz4c6/ZP/UTWsscKp1/5K2d/SV5r/k7eVg3oajaiiLkN07pr+Z+2J
+	BCii9LidAKdjUWKJWlMCykx2H+8y5apvU=
+Received: by recvd-548c99c75f-kprmq with SMTP id recvd-548c99c75f-kprmq-1-6B22B76B-33
+	2026-12-16 16:08:11.118984142 +0000 UTC m=+491900.390636702
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-13 (SG) with HTTP
+	id 3nQQeB7vRL6vHSi-luD98A
+	Wed, 16 Dec 2026 16:08:11.071 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=1cba213bfa71cfa669d38784a01c72353e99523836d40c2612cfad25b4e7
+Date: Wed, 16 Dec 2026 16:08:11 +0000 (UTC)
+From: Paul Lewis <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <3nQQeB7vRL6vHSi-luD98A@geopod-ismtpd-13>
+Subject: NAZA: what you told us | Guardian Documentaries
+Reply-To: info@editorial.theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1797437290/0f4b29be3d897691ca70011c936d38a1fea12494>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E6ul7+ZWiH5HbHONueu9AYkJFhr8x9uLs9Hf8wmV5dA2WheskgCOsoIrUp?=
+ =?us-ascii?Q?ajyQqqfaC0Ooxz8ipbbjwljFA5cTa8K4+Gn1yzG?=
+ =?us-ascii?Q?PinCMnW4YC06kXBft5NCo74eZNA7wlMsof+J1ib?=
+ =?us-ascii?Q?BSNvHFdzp2fObVOaB0yWrUjk31a+tthBVPL+ZZb?=
+ =?us-ascii?Q?4EEN8od0UBMV3RLYtEt9PHZyyHhIP0A5ZSZP8Ws?=
+ =?us-ascii?Q?sHUNUGN3zXIYx1LXYv=2F7n++U8bTmqIuuO8pTjUu?= =?us-ascii?Q?lu+J?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXKyHVr=2FTA2tNrUBjirOV1P7CnmsTsZ8OE?=
+ =?us-ascii?Q?rxcsxvdXWEmhnTtxgU1TAICvsZsJfM8hub8aUKu?=
+ =?us-ascii?Q?1gqoLNWRjT0psjhoxLW8kyJ1LRSscFRZHZlQx3H?=
+ =?us-ascii?Q?5qUOaUA5bfQ1f39yRy4mbV79TQutdKK082d2nfn?=
+ =?us-ascii?Q?Eq=2F4b+tKjEuQCtsL5DO3t5qkRNRIT7gsYYNyPI7?=
+ =?us-ascii?Q?8JZ2OnrTLLSQ3auHQu4Ds3yiwEJTbyo2DazZHBA?=
+ =?us-ascii?Q?dK2T1C8mc689tqLWD5o=2FIp4gt8O=2Flkg0FFjEhSn?=
+ =?us-ascii?Q?uJMbw9nUC84dZ=2FtviPB2bx7cwqNNc=2FhL3c12axk?=
+ =?us-ascii?Q?7Ep=2F5GCb3vSQvlYz7ZMWkDfv1+wt+I6Wcklf6Yd?=
+ =?us-ascii?Q?EuvDgZlA9KKsWb3IeAudjD2Ej3U0Z9UqEkVtcsy?=
+ =?us-ascii?Q?FDOCqpMqx++EL81jtpXzKW6fTk=2FpRBMVMT58zwp?=
+ =?us-ascii?Q?jr4yikGe+FqYTKfIgdYZKHKjF=2FAeRsXGepLY=2FbG?=
+ =?us-ascii?Q?I2Zs7UdoQ=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--1cba213bfa71cfa669d38784a01c72353e99523836d40c2612cfad25b4e7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+
+
+
+Documentaries | The Guardian
+
+
+Hello!
+
+
+Our latest film,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA-GE40wmHFhKMci4WzukYQ42ph8soqNjU8SNZUoLRsqpbIaOVEnVzPorx=
+QJLyo0I8HmnkzESbtFg4I0kUixCKjZxFoXlniHZViNrJXLtylGeki50W5ZO2Tvqt0fEohMS9Vjt=
+KkhcpLox2MYd8HgX1J6ZIj3AdOJ3m0RBKEsmkHgcl8TQrBcIRnkEAzLHgOXh9Ja91gBDGlW_l3C=
+KDfdD_1hSx-SYhXC38cSWHIgiS3kDtVg1kEvcxzTalp06VYBBuydrnrmnjqkOYxAIcmT7-lgWeg=
+Dnf5K-aSBYnS51T4mQ/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t0/h001.dUGrDG_0GGSWTIJmTEPkq=
+s1X-4ESZPdYM-jrw7wC-_M
+The Things We Don=E2=80=99t Say
+, invites the audience into an intimate therapy circle in Rwanda, where a g=
+roundbreaking workshop confronts the generational trauma of those born just=
+ after the 1994 genocide against the Tutsi. Emilienne, a mother, therapist =
+and genocide survivor, leads a young group through the pain of a generation=
+ and helps them to imagine a future free from the taboo of being conceived =
+through rape. In a circle of supportive peers, members of the group open up=
+ about their individual stories and the burden of family secrets, and face =
+their struggles together.
+
+
+=E2=80=9CI made this film independently so that I had the freedom to show t=
+he complexities of modern life, where love and lightness persist even amid =
+fractured, painful relationships in need of healing,=E2=80=9D said film-mak=
+er
+Ornella Mutoni
+. She was supported by our friends at the
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR4ZP=
+1gyqhAsLasCOQZP3rmRIuuIpnx7Yrsxnp7-5_OEMLKSe00bvj2Qz9O4lzyNJm_TNe1W2m85tDrU=
+221eaHK-AWMqsoTIZB_PFcYQzlesBSqSnzeRAym-1cXDUdY8qdut6PCWc0HAgKrVvpLP3DIgBDM=
+GcXYjsnNCM9ctdx_1Z9rNHeg1mzMaxDDMruWyRnUoQp457ohYXp0rGrxjltf4/4wm/DmfPBNTaT=
+7Wc3TCeDBAbCw/t1/h001.TxDVLnVcElsrUsGsm4PhBmco6zrFvaLaX6L13z2-_w4
+Audible Aesthetica Listening pitch
+.
+
+
+Ornella
+returned to Rwanda, the country of her birth, 30 years after fleeing to Eur=
+ope as a baby. This formative trip included extensive research documenting =
+how a society can attempt to rehabilitate after the violence of a genocide.=
+ I spoke to her about what an international community can learn from Rwanda=
+=E2=80=99s 30 years of healing.
+
+
+Thank you for watching.
+
+
+Jess Gormley
+
+Executive Producer, Guardian Documentaries
+
+
+Why did you decide to make this film?
+
+
+Ornella Mutoni:
+I wanted to return to my motherland Rwanda to answer some of the questions =
+I had been asking: how do people coexist after so much violence? How long d=
+oes it take to heal? What is being passed on to the next generation? I felt=
+ it was important to highlight the legacy of mass violence 30 years on and =
+wanted to explore how the post-genocide generation is reconciling with its =
+past and carrying their country=E2=80=99s history. It felt equally importan=
+t to look at where the reconciliation process may have fallen short and hig=
+hlight the people who I felt may have been overlooked.
+
+
+How were you able to gain access to such an intimate setting, and what safe=
+guarding did you have in place for the participants?
+
+
+OM:
+On my first research trip in 2022, I met Emilienne Mukansoro, the therapist=
+ in the film with whom I built a trusted bond. Emilienne let me in to one o=
+f her healing circles with people my age =E2=80=93 and as a survivor of the=
+ genocide as well, it helped me connect with all the contributors. They und=
+erstood that I also carried Rwanda=E2=80=99s history with me and the sensit=
+ivities of this story. Safeguarding measures were so important for this fil=
+m. Thanks to the
+https://ablink.editorial.theguardian.com/ss/c/u001.pukHoRYe7TiUOlF_IY_t7Kve=
+ZC7bRiSOgIFfZ7gOQ0XPnUy8s2jqzyOtrCHkJTmXpyAafHFKwa8swD9nIPjgpdIYEmvDvHqEx57=
+newPLFPpZ4TtuhD2YK6_ySGXfcIc1VhFhd4to6sP7_pWR0MnMv9D7qJbL81H_JU7kLtJbcxnCn2=
+QPTeiSJ0DbUJPkQ27g33iVUZo7xFa0nFcxs4xC1g/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t2/h001=
+.SsXvA_lVy-SAtb3Ume1omXMq2yaa6jmskPjLu7qUggg
+OKRE fund
+we were able to work with a trauma therapist from Rwanda called Fran=C3=A7o=
+ise Muramateke, who was able to create a safeguarding policy for this parti=
+cular film and offer therapy sessions if any of the crew or contributors ne=
+eded it from pre to post-production.
+
+
+What was your most memorable filming day?
+
+
+OM:
+The traditional =E2=80=9Cbaby shower=E2=80=9D ceremony of Seraphine, one of=
+ the participants from the workshop, was very moving. We had not expected t=
+o film this as it was organised spontaneously by Emilenne because Seraphine=
+ had never been given a traditional baby shower, due to the complications o=
+f her family=E2=80=99s story and her feeling abandoned by them. It was beau=
+tiful to show up with our cameras and be pleasantly surprised to see many p=
+eople from her village come, sing and dance for her and finally give her th=
+e welcome to motherhood that she had been yearning for.
+
+
+What are some of your key learnings from your wider research, returning to =
+Rwanda 30 years after you left?
+
+
+OM:
+There are so many great initiatives in Rwanda to help people reconcile, esp=
+ecially for survivors and perpetrators to coexist peacefully. However, I al=
+so learned that the post-genocide generation often carries silent burdens -=
+ unspoken struggles that stem from the difficult things their parents went =
+through. It showed me a glimpse of how much work is needed for the cycles o=
+f trauma to end, and the important role that therapeutic settings like Emil=
+ienne=E2=80=99s can play in helping people express their experiences to eac=
+h other.
+
+
+What do you hope an international audience will take away from this film?
+
+
+OM:
+Generational trauma can affect all of our lives, and make us think about th=
+e conversations we wish we could have, the burdens we wish we could share. =
+While the stories in the film are unique to Rwanda, it also speaks to a str=
+uggle with identity, which I hope is relatable to those battling with stigm=
+as of their own. It also shines a light on the legacy of mass violence and =
+how these events continue to affect generations decades later, as well as t=
+he challenges and possibilities of healing. Rape is still being used as a w=
+eapon of war. I hope this film can help raise awareness of this and inspire=
+ more dialogue about de-stigmatising those affected.
+
+
+Latest releases
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDTXcaAbtsM2XY__icY39BF2OJY9Y5d7Sl7YvfQ-bQOBa2Hk_G5QcIpA7k=
+cPpFju7GzCoM0Vtjw55wzfhJwIN4NQLgR1TeOv4gjA6xKCZ6VezaNeHDbLIatrTwXM6fjMHATF2=
+BpCzUTRxQMuPUf4UFRo6nt4WXC2YeeqqsUZ7TGKzr80COjTPoI2b-G6b1DTCRNCuWxEcoQk87Dt=
+jIG9k28rdBTLSGWClLXsw1aa9d_h2tuDZwXnx7Bj5TD8P17IDXJufwNJCMFLccqW5I1f8I4kvPd=
+9xdrejBOQzKF467Kknh_epvN7PMzJXvtxFwtj3Y/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t3/h001.=
+cN7wzi1DueDBWYFSF7q5IJKT35Wfogmx_WapnXvSnWU
+We Did Not Consent=20
+A restaging of Britain=E2=80=99s undercover police scandal
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDXO7IHw0ZIeYh9itQ7t833XcyEQb1bmxjRb-JrG4C47hJlcu8iAGwXl7c=
+so7frOoaRSxUBR2zQLCFMaP-T_kAMQPsFiC4J-V9GCzwjyPYTqsN68TbVlwhfsoInl1FLqc1GVp=
+IMQmBfXLplL8Ut6s03CConFBYIlxXFw_rb6zxl5Stkuz5NpKQvMFq5cmacqEyfgONDk46HyRN03=
+gJmiCMIif2igguamAIqboRItvDKaM_xZOaj9PuBZel-bfY57cDI7lKbg1NHL37CkcNyckLRjKHR=
+IfsS30UgHMmkceUPzAEcfz94ZEcTtNDh84SpsX0/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t4/h001.=
+JIlfUgg3PJjuExfVJP9HwdWEU7u3l-ixfvTKyq4lQ1g
+Guardians of the Gibbons=20
+Animal-human harmony hangs in the balance
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDsoZCWvK4sTOve_ozbbDPQMGzmTts5-1Q5EUw3_p3Vp9BvjuN3SJ5zV2o=
+C0LSv41PNyfGAvfxd7HLvIyC1J2_q7mKilSXRgUxu70gTFvoc08BxX-EVpiHbkQZIRIJNYqcZAK=
+szDRzsidT_jMXuwR9k0MvOXvg8ci9JkJ56Mz_IYjMhowmw-epChdHJdVUMMsw65eQd1SHpUYEhF=
+wgF2JJlx0fuWbWGc2loMg8oucX7Q00MAXew2eiSSNHoFPLuCKfXB-UTb-ozo-PixpMRUa68lvuf=
+diGGbnKqS7DeBmUnWBzABF8w0rE4owhc_x1dMqM/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t5/h001.=
+l1YsthxDrqlZbU78WG4iFe8bnAjV0nmlgXTJxvQYGvU
+Frozen in Time=20
+The motherhood dilemma for single women in China
+
+
+What we're watching
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IR9NJ=
+KsxYgqJheqAQJ2aJHuDeb0O6OtyA6ZUEQtZLAPYxqyIUpdf45wytBIXfMmpEmUjnoMQKc_JDZic=
+LE3R4hoYp5FshXBUTS955CMlxhDCP5tCL48nssZcdBVpecoqq0Me7hPrI6LG5If3-BMzykJs1fF=
+faMMrAaTRofEqt8kb5201L2XeplFgxPiPx8Y6TFEw2UNlFXcpjjUdD0FsH_Lo/4wm/DmfPBNTaT=
+7Wc3TCeDBAbCw/t6/h001.9YkmGHg57qKYxGTHknvfULJCZdpj0zLsDa8U_PWY_KA
+The Medallion=20
+Director Ruth Hunduma was a teenager when her mother passed down her medall=
+ion, etched with a golden portrait of Nefertiti. In this short film from St=
+ory Compound and the New Yorker, Hunduma and her mother return to Ethiopia =
+and trace her mother's story as a survivor of the Red Terror genocide, with=
+ the medallion as a symbol of beauty, strength and a connection to the past=
+.
+
+
+Get in touch
+
+If you have any questions or comments about any of our newsletters, please =
+email
+mailto:newsletters@theguardian.com?
+newsletters@theguardian.com
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRbkm1o3GL9qymab1OMS5g_rnEjBbXJtAZXDq=
+Tbh1MZCAZ3cQ9KToaGT50Y9HafJuKf7XsN9AEefOgk8uf-V7Vgme1GWoRFb90SpIcmHZa6dHhYS=
+GxoONY8meUIXiYZBkgPt8EFF_oGUc-7PTGOkbldGwOhRp9K-j_mAoIQAnQ_uo/4wm/DmfPBNTaT=
+7Wc3TCeDBAbCw/t7/h001.5qIxrCuVaceq5_GI-3G_xWwRZoLsjnmFpM00xdIRWjo
+Manage your emails
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01EppyvmhggLz1IdQDLFO54KpS4yWIRcVGLu1f6L-5=
+n3g-7vC2pIcucEs8A_3zmG39JbuQ2UKt-nHaFBPNoO8F1yum8so_OiNkJiPv2V1V3RRfX7zcAcp=
+o8hS8VnH5IiGI9EZqu/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t8/h001.L8udNe8q6yrgcq5uNDNt3=
+-WcB-H2CBNg4TGYyMryo0U
+Unsubscribe
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEA79L79NRSXB-NTmdf9E5g1NQNGDseT91Xs0jpXx9XEoa00_A3EVuUp9l_=
+MVobVOJoqTsrwu98899dd47ALoxOySfOwlF7GmvTLUDx42fdJqZepPrEZnPNVvGsKcxr52KUnqr=
+StFIqOyGjG9FzXHpiLkLu4OlVlzq7hx1TDdint_ysrPIziovxTu4N6NLS96S3RzHLkjZSlzT1KU=
+mT1ZE57/4wm/DmfPBNTaT7Wc3TCeDBAbCw/t9/h001.JApk8rntwHJPuRrMCmJePtE4zAsJO6ez=
+Qq8eTGY7Rm4
+Trouble viewing?
+
+You are receiving this email because you are a subscriber to Documentaries.=
+ Guardian News & Media Limited - a member of Guardian Media Group PLC. Regi=
+stered Office: Kings Place, 90 York Way, London, N1 9GU. Registered in Engl=
+and No. 908396
+--1cba213bfa71cfa669d38784a01c72353e99523836d40c2612cfad25b4e7
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w=
+3.org/TR/REC-html40/loose.dtd">
+<html><body><img src=3D"https://ablink.editorial.theguardian.com/ss/o/u001.=
+OMpll5AjohZ3LgbA8XhVqA/4wm/DmfPBNTaT7Wc3TCeDBAbCw/ho.gif" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">How our new film is impacting our audience</div>
+<p>
+
+
+
+
+
+
+
+
+
+
+</p>
+<title>How NAZA is impacting our audience | The Guardian</title>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+<div aria-label=3D"How NAZA is impacting our audience | The Guardian" aria-=
+roledescription=3D"email" style=3D"background-color:#FFFFFF;" role=3D"artic=
+le" lang=3D"en" dir=3D"auto">
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "documentaries" %} {% assign utm_campaign =
+=3D
+				"GuardianDocumentaries" %} {% assign CMP =3D "docos_email" %} {% captur=
+e
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td>
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE EXCLUSIONS START -->
+
+
+<!-- SUPPORTERS END -->
+
+
+<!-- SINGLES START -->
+</td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"NAZA and Documentaries updates - Th=
+e Guardian" src=3D"https://i.guim.co.uk/img/uploads/2025/02/26/Docs_-_banne=
+r.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D650&amp;s=3D4c2c5f041f23b5cb4f1c=
+3a1050ba67c3" style=3D"border:0;display:block;outline:none;text-decoration:=
+none;height:auto;width:100%;font-size:13px;" width=3D"598" height=3D"auto">=
+</td></tr></tbody></table></td></tr>
+<tr><td></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"NAZA" sr=
+c=3D"https://i.guim.co.uk/img/media/caa74cf521f4808e3e296588f49c22f1a7ff852=
+d/0_0_3750_3000/master/3750.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D650&am=
+p;s=3D51f194de44e8a5fe0da950fb112a383e" style=3D"border:0;display:block;out=
+line:none;text-decoration:none;height:auto;width:100%;font-size:13px;" widt=
+h=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<div style=3D"font-size:14px;line-height:17px;font-family:Arial, sans-serif=
+;font-weight:700;color:#866D50;margin-bottom:8px">16/12/2026</div>
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 0px 0;">How NAZA is impacting our audience</h1>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 1 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:0px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:16=
+px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, s=
+erif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr>
+<td valign=3D"top"><span style=3D"font-size:24px;font-style:italic;font-fam=
+ily:Georgia, serif;font-weight:400;line-height:140%;color:#866D50">Paul Lew=
+is, head of investigations</span></td>
+<td width=3D"110" height=3D"90" style=3D"line-height:0;font-size:0"><img sr=
+c=3D"https://i.guim.co.uk/img/uploads/2017/12/28/Paul_Lewis,_L.png?quality=
+=3D85&amp;dpr=3D2&amp;width=3D120&amp;s=3Db44c947003d4014e5b9b0de6dd05df69"=
+ alt=3D"Paul Lewis, head of investigations" width=3D"110" height=3D"90"></t=
+d>
+</tr></table></td></tr>
+<tr><td style=3D"border-top:2px dashed;border-top-color:#999999;background-=
+color:#FFFFFF;padding-bottom:8px">=C2=A0</td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Last week, the Guardian launched the docum=
+entary film NAZA for <strong><a href=3D"https://ablink.editorial.theguardia=
+n.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECKcIs0l3-4nb5XUI1=
+Rhzy-rWAg4rq_nFw9EHHyTWqSkU5HHgK9-ZRm-ooq3BKmk_Z-rjOCVtbPyiq-UUSjxx5YiD_FC6=
+z42WRu5XN0kd8HUWZAd91vhkU46WvTvRADwYIkVrmg9o6te1GOpqitEiSfh7XYer2WaogJV1zPs=
+ofjReknZRMDPmreWI3pL2zmBrSRurMH0VXLKPH1rie8MdY1sDSg3xQQrFUrggkAkSo2ArfDYDvk=
+yE3_1IY3pumZHCI/4wm/DmfPBNTaT7Wc3TCeDBAbCw/h10/h001.kwcdPYpjR7ozCM_PiF--Gyv=
+ntkGS8bUiGoGNlH2WE4Y" style=3D"color: #0077B6;">free on our website</a></st=
+rong>.</p>
+<p style=3D"margin: 0 0 16px 0;">It has so far been viewed more than 7m tim=
+es in hundreds of countries around the world. (A further 1.6 million people=
+ saw it in cinemas in recent months.) I wanted to share with you a small ha=
+ndful of the comments sent by people who chose to support our work after wa=
+tching NAZA:</p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI saw NAZA on Saturday and im=
+mediately came home and subscribed for one year. Thank you for the courage =
+to put the good name of the Guardian behind this essential work.=E2=80=9D</=
+em><br><strong>Supporter in Finland</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CIndependent journalism has ne=
+ver been more crucial. The Guardian has been my point of reference for many=
+, many years now. I would specifically like to say THANK YOU for giving peo=
+ple a way to watch NAZA.=E2=80=9D<br></em><strong>Supporter in Italy</stron=
+g></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI saw NAZA last night and was=
+ heartbroken, horrified by the systematic mass murder of innocent people in=
+ Gaza (it brought light and coherence to the horrific events in the news). =
+Thank you for your support to this excellent film and to the incredibly cou=
+rageous directors, Rachel Szor and Yuval Abraham.=E2=80=9D<br></em><strong>=
+Guardian supporter</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CThank you for your work on NA=
+ZA </em><em>=E2=80=93 it truly matters. I am deeply grateful.=E2=80=9D<br><=
+/em><strong>Supporter in Greece</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI am incredibly grateful for =
+your journalism. Your support of NAZA is heroic and I want to support it.=
+=E2=80=9D<br></em><strong>Guardian supporter</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI have considered supporting =
+the Guardian for a while (sorry, I live on a low income so it couldn=E2=80=
+=99t be more) but tonight I watched NAZA and felt moved to send something t=
+o support your efforts.=E2=80=9D<br></em><strong>Supporter in New Zealand</=
+strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CThe most important film of th=
+is decade so far.=E2=80=9D<br></em><strong>Supporter in United Kingdom</str=
+ong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CThank you for showing NAZA on=
+ YouTube. That took courage that we need in these times. The Guardian is th=
+e best and most trustworthy newspaper in the world.=E2=80=9D</em><br><stron=
+g>Supporter in the United States</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI have just seen NAZA. I am f=
+labbergasted. Although we need to see more movies like this, I am sad that =
+we need them.=E2=80=9D</em><br><strong>Supporter in Brazil</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CReleasing NAZA for free to th=
+e entire world was impressive and deserving of every penny I donated.=E2=80=
+=9D<br></em><strong>Supporter in the United States</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><em>=E2=80=9CI just finished watching NAZA=
+. It does need to be seen, by anyone who can possibly be reached.=E2=80=9D<=
+/em><br><strong>Supporter in the United States</strong></p>
+<p style=3D"margin: 0 0 16px 0;"><strong>If you=E2=80=99re not already a Gu=
+ardian supporter and would like to back work like this, either with a one-o=
+ff amount or a monthly subscription, <a href=3D"https://ablink.editorial.th=
+eguardian.com/ss/c/u001.zFrJr-OAD6MUXPGxMNJG7JWM3rcrR0R48aTRSRaOx3IF5rKLrpZ=
+7i5OYjw2FpxFpAFCGJ3RrPpxurKDXdpA_BnpoSfplZoe4FK6KFCtcVQD2KO161MnLUiHDlviIeR=
+M0t0JJLh2C6UDWdwz1KMR62fNQqM9zbfXimaR8FJDVW-DovoYdmkmFzG2HPyRrNbitokTrrhFl7=
+NRKMEmJwSr3MRx0iwLRpvasXx0J-smFMpd3q5RL8JseKcLYogWvy2DT5E-ZeOCJVI6apADh9nTX=
+ilc1hnZ_vt1QGFgwbH-C3GWxhRTit_TbI_yurH2kDeSSTcec-BONgiDO0j-WjwDMIe1KLbfGIt4=
+-6a2n7YAoefoHZTGUmc_h3Q_0emkGAmotduUPViym0g0-9tiWRuMVtiKouwmxO0EA-rHEtslsDg=
+ymKV5p2BGzXDvqeOleTtgVaPwTGix_wJ9HLvZattBKZw/4wm/DmfPBNTaT7Wc3TCeDBAbCw/h11=
+/h001.961qoH3RHbsy1HL0FrDQQargNdVS1kPgUGwHFASX2iQ" style=3D"color: #0077B6;=
+">you can do so here</a>.</strong></p>
+<p style=3D"margin: 0 0 16px 0;">Thank you for being with us,</p>
+<p style=3D"margin: 0 0 16px 0;">Paul</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px"></div></td></tr></tbody>=
+</table>
+<!--[if mso | IE]></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:newsletters@thegu=
+ardian.com" style=3D"text-decoration: underline; color: #0077B6;">newslette=
+rs@theguardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBlRXChRrlHyDctO_P2Zbh9Y=
+u5ZtkF_dAksg6Ws5siOq5imrKCenCAJzwixdxz_n8mN0Xr1lLcllh3WEdJnwVCUJ-sl9leJN_V8=
+OG6N-U1Aq_ITPP_QmoZppbuoykqQiVCdc-RX3yUabx0o2Z9mqlUcdN3e1GnTbmNYVzC8xF9jQ0c=
+pYx_rw0EB57A-Cj2YJWk/4wm/DmfPBNTaT7Wc3TCeDBAbCw/h12/h001.nAovOcEEeSbpYVX2W0=
+2o5waYUGXGVv1_A-mo03mdPy0" target=3D"_blank" style=3D"color: #0077B6;"><img=
+ alt=3D"https://www.theguardian.com/uk" src=3D"https://cdn.braze.eu/appboy/=
+communication/assets/image_assets/images/614211d0ff8fcb5f969e0ccd/original.=
+png?1631719888" style=3D"border:0;display:block;outline:none;text-decoratio=
+n:none;height:auto;width:100%;font-size:13px;" width=3D"169" height=3D"auto=
+"></a></td></tr></tbody></table></td></tr></tbody></table></td></tr></tbody=
+></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRbkm1o3GL9qymab1OMS5g_rnE=
+jBbXJtAZXDqTbh1MZCAZ3cQ9KToaGT50Y9HafJuKf7XsN9AEefOgk8uf-V7Vgme1GWoRFb90SpI=
+cmHZa6dHhYSGxoONY8meUIXiYZBkgPt8EFF_oGUc-7PTGOkbldGwOhRp9K-j_mAoIQAnQ_uo/4w=
+m/DmfPBNTaT7Wc3TCeDBAbCw/h13/h001.fAe19k80o1up_p0sfE1UQ_rhuV1IEiaSsyQJ5RXem=
+qs" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decor=
+ation: none; color: #0077B6;">Manage your emails</a> | <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdD=
+evU7uuHt6K_5zaO_ntyE7Unu01EppyvmhggLz1IdQDLFO54KpS4yWIRcVGLu1f6L-5n3g-7vC2p=
+IcucEs8A_3zmG39JbuQ2UKt-nHaFBPNoO8F1yum8so_OiNkJiPv2V1V3RRfX7zcAcpo8hS8VnH5=
+IiGI9EZqu/4wm/DmfPBNTaT7Wc3TCeDBAbCw/h14/h001.hTzdKkepw_bIvpbSlrcca88MPaC5P=
+2C5tHB1outOXBs" style=3D"font-family: Guardian Text Sans, Arial, sans-serif=
+; text-decoration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ NAZA and Documentaries updates. Guardian News &amp; Media Limited - a memb=
+er of Guardian Media Group PLC. Registered Office: Kings Place, 90 York Way=
+, London, N1 9GU. Registered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</div>    </body></html>
+
+--1cba213bfa71cfa669d38784a01c72353e99523836d40c2612cfad25b4e7--

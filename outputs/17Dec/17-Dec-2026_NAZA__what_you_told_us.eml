@@ -1,0 +1,3007 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:1b44:b0:322:ebb3:6db6 with SMTP id u4csp6419584ltx;
+        Wed, 16 Dec 2026 02:09:10 -0800 (PST)
+X-Received: by 2002:a17:90b:1649:b0:3a8:59d3:530f with SMTP id 98e67ed59e1d1-3b94c9d48d0mr1534906a91.57.1797415749789;
+        Wed, 16 Dec 2026 02:09:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797415749; cv=none;
+        d=google.com; s=arc-20260327;
+        b=h0qX3EqSEz3d9dDAzwNAuakGE7ZZLZSL7YJVqA7NUFCM7daWuFppnyDXiTYlDVl+S1
+         aQ/J6UVqrBPZuuhufKkLmiP2M+GGU2duCBT5FkryoHkA6855Wq0qNzxrWC3vbxgrexKB
+         VLY1BI2g3EsEpMaeDvGONUktTYfhSw+jGDZuPkduAWW74d4Ad0ltqopevZS8/9A2WmMn
+         QSS9UigeFmLkH4Oy/ZiotVHJPhHyzMerLHwIss7wf+C0uihwC1489mqbHlW1aD/DjquU
+         7qRynUCB0BiBP9sHlnQ4OmvK6Yfaw/2Ef51MNNPxGw0AHWU7X+xwLRUZQpKsIiLf6yCl
+         BdLA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=u+qjMMTJHF2vpiObIb5Mwp5WgZyUUK/67XcTI8WHn9Y=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=nt2GENw55aAXs68nTcsd8H+twL5E1gC8zee40Mbg2vkkrYvxocOo2v6N+lTZvD1DjS
+         LQSq95kIReWYDyFG7DhmW48t0RSeYLwtlgtFcQAg4xBFyjYQ3cFQNg0LvqnkJhaGulMu
+         2+0uVKhhhO1RspDzpmOEcgxz216Uw2Pdbj6YRoEQZHTcIp1xbBsROmj4+IaKACK4p76C
+         gTGCst/WQR/U5etgaKKSixY8UPTCiEgkIeeM947HbL5yCWi+HcKdRQ+eNOHCelOjoaHY
+         NSQO3cdHhYD1HeUJoMTJygiAn4GYatIQ/KX5LdE0+H1muDNlc4DPAzLDm82RHgH0C5nr
+         EI1w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.theguardian.com header.s=s1 header.b=Hp1eMVOX;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=CvjI8vtv;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com designates 167.89.5.112 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com>
+Received: from o1264.abmail.email.theguardian.com (o1264.abmail.email.theguardian.com. [167.89.5.112])
+        by mx.google.com with ESMTPS id 98e67ed59e1d1-3b934dd41acsi8789155a91.21.2026.12.16.02.09.09
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 02:09:09 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com designates 167.89.5.112 as permitted sender) client-ip=167.89.5.112;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.theguardian.com header.s=s1 header.b=Hp1eMVOX;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=CvjI8vtv;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com designates 167.89.5.112 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.email.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1797415748;
+	bh=u+qjMMTJHF2vpiObIb5Mwp5WgZyUUK/67XcTI8WHn9Y=;
+	b=Hp1eMVOXN6CGfDJtZHyaFIoZe3KmKXRiGF1e5oYvtHOoJgXPWZA/2TWOWTwvFr9w4d03
+	Aij4XJXFeemY7Czre1lOVR+pZv8qUWcTQSsBXNGZShQ33Dgpl8oIGHwFQOmzOfDlfu93EJ
+	+wiMXMYiFk5cKimI9VPpkiuMlUxTI3maIi1Uf0DOgPnp4oXKm/PHck7LD2oN+O95B00u1L
+	B3xx8NrWeOVJkniEwipW1QKxNyGY+CX2g2/PPyMlhc6UwANo5tSwcrnyuh+2h4Q9y5qyPp
+	GfaJ9+OxsTV0DnyTfHajvmpz2CjO3CwvUhdUxR4wBAIe8mbD9MdKD9UbN0BsULRA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1797415748;
+	bh=u+qjMMTJHF2vpiObIb5Mwp5WgZyUUK/67XcTI8WHn9Y=;
+	b=CvjI8vtvXV+e+SqzFCguGjm9ZzVhcuVBNyJ9IMuTHd6SgVJlGD42QXWtTZA6iwLv6+5A
+	P25xY0GYCou0tKStDErKsXU+dZ5OpQAfNJqH4M+T7CDX8BdXKhQma7UrqFr2PDlRSTW8F9
+	S1bAiw0ZQSus3x36CqaGXMVtMkQSAwJmM=
+Received: by recvd-5ff877d4c8-sf98z with SMTP id recvd-5ff877d4c8-sf98z-1-6B226344-79
+	2026-12-16 10:09:08.815090236 +0000 UTC m=+469584.979406842
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-12 (SG) with HTTP
+	id PYJf02YySBayOAi3HRwq_w
+	Wed, 16 Dec 2026 10:09:08.742 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=4483115719bcee8752d34f56622cea739a0494ee2688d3a5fcc2bf3ad3da
+Date: Wed, 16 Dec 2026 10:09:08 +0000 (UTC)
+From: Paul Lewis | The Guardian <info@email.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <PYJf02YySBayOAi3HRwq_w@geopod-ismtpd-12>
+Subject: NAZA, what you told us
+Reply-To: gnm.no.reply@theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1797415747/ff870925e5ab69e5e39935810113bad68a0667e7>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E6ul7+ZWiH5HbHONueu9AYjFVDh6N=2F5qmTae4siemEwgqeTKOdaSs=2Fi0l3?=
+ =?us-ascii?Q?DemE=2FmxS6686jkZZcEsvDG6Vpz2kJODeI+PORBX?=
+ =?us-ascii?Q?ocj8I02sN3NUclo3lCiRRD6DEbx6BmLOOBYQ2Wo?=
+ =?us-ascii?Q?=2F1VyWCCqfYeR3IifUj6L1IR1N6p7Bi1JVHQ4WoV?=
+ =?us-ascii?Q?WO=2FdTJFAMh5bGpJJN32eQqJKkRa7KfwlY7TiOZP?=
+ =?us-ascii?Q?JvdYzMamLqPieT+9WfMowklfaIldmSDrasW3jwO?=
+ =?us-ascii?Q?epF1ZA+fGbR0i7VZ3Ua9pol2+A=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXaHZ3RVfxV=2FCqp7OUJfN0VGt3E8xEUDKO?=
+ =?us-ascii?Q?Mxrs2OMln5jvKHW4xaCMU2CeB9tPvViRh272Jex?=
+ =?us-ascii?Q?NzJp7AhQARbfWlQeGfCJaqu7Wlj+5YRbO5FaBeZ?=
+ =?us-ascii?Q?iqiiOSwEzZ6qmBpgT=2F0b5cn9wZ4+8XyV9G8vQv7?=
+ =?us-ascii?Q?jy2nqShOEW0hkTZCPh4LrAtWviNzH3eIc2cxODH?=
+ =?us-ascii?Q?ugVe59MTQcdUVyVI1msS=2FHNaP2irTEQgAMmyGXX?=
+ =?us-ascii?Q?ZEBKSLRA1=2FbUf26DMRJ9=2Frq0DGPCYtJ5=2FdfMUZ3?=
+ =?us-ascii?Q?skRILgX=2FATew4VwSKza+BgHw3f81YEoRbocTW8F?=
+ =?us-ascii?Q?HMxu3sk65jqeio1YBYj=2Fn2Lxu29ADYXk2ApIjJc?=
+ =?us-ascii?Q?QmA+ejaikJBEfgq5WpiDJo21d+76ikFWPqO4Ioi?=
+ =?us-ascii?Q?O4jouRpJO1X3E0ruPy0V3AmwACuEM4YTIs=2FIeup?=
+ =?us-ascii?Q?QVPUtFl6iCNDiFX6aJ51KXTxWJsnwglOs4Eixyz?=
+ =?us-ascii?Q?wKjWwNNy=2FQgufE5c2p3B2HG4Gd9ncjHhVbQQMj4?=
+ =?us-ascii?Q?5hgGLkjkHPinm60SufS1KJEm0sVuIRT6X68isM=2F?=
+ =?us-ascii?Q?ktC3gQKj2DSjM=2FNk=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--4483115719bcee8752d34f56622cea739a0494ee2688d3a5fcc2bf3ad3da
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+[
+[The Guardian]
+](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZ=
+Q7fIEMgszcCSneHEA-7bK_9U2r8DUetJI9gYPY/4wm/0CnwJcAnTw-noQXwncTlrw/t0/h001.2=
+9vTHkRvPXJfByRNj4INLtkHEJ8rYvHZik8AXIlRTi0
+
+[
+[The Guardian]
+](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZ=
+Q7fIEMgszcCSneHECbVsGCrwnioCbTEq9bMbLefguC3HFurmlJQjkpiVvFtmAF8friT3zmOCUdX=
+_sRB8WVwRbRZwI9KrjvH5VjYmZg/4wm/0CnwJcAnTw-noQXwncTlrw/t1/h001.j9wcqJDyq106=
+Hyo59UXsG1eYACiBM1L-iHizOsoyw1U
+[
+Paul Lewis,
+Head of investigations, the Guardian=20
+](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZ=
+Q7fIEMgszcCSneHEA-7bK_9U2r8DUetJI9gYPY/4wm/0CnwJcAnTw-noQXwncTlrw/t2/h001.E=
+Ipy-uhZNmoHw8ekRB_LD63zem2SAkUAwy84TjWrwmo
+
+[
+[Editor]
+](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZ=
+Q7fIEMgszcCSneHEA-7bK_9U2r8DUetJI9gYPY/4wm/0CnwJcAnTw-noQXwncTlrw/t3/h001.M=
+Tcomm9E9T_vuZlDPjal-1IpzdFjec34xXROfIxnm3A
+=20
+=20
+=20
+ Dear supporter,=20
+
+
+Last week, the Guardian launched the documentary film NAZA for [free on our=
+ website](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG1=
+8IRyTNtZQ7fIEMgszcCSneHECKcIs0l3-4nb5XUI1Rhzy-rWAg4rq_nFw9EHHyTWqSkU5HHgK9-=
+ZRm-ooq3BKmk_Z-rjOCVtbPyiq-UUSjxx5YiiZNx6DqCHuzROBZ2qEuUQ/4wm/0CnwJcAnTw-no=
+QXwncTlrw/t4/h001.G8QPhVfphEkArSf632D7zSIvRPNwWChOyiJ81snNZjg
+
+It has so far been viewed more than seven million times in
+hundreds of countries around the world. (A further 1.6 million
+saw it in cinemas in recent months.) I wanted to share with you,
+below, a small handful of the comments sent by people who chose
+to support our work after watching NAZA.
+=E2=80=9CI saw NAZA on Saturday and immediately came home and subscribed
+for one year. Thank you for the courage to put the good name of
+the Guardian behind this essential work.=E2=80=9D
+Supporter in Finland
+=E2=80=9CIndependent journalism has never been more crucial. The Guardian
+has been my point of reference for many, many years now. I would
+specifically like to say THANK YOU for giving people a way to
+watch NAZA.=E2=80=9D
+Supporter in Italy
+=E2=80=9CI saw NAZA last night and was heartbroken, horrified by the
+systematic mass murder of innocent people in Gaza (it brought
+light and coherence to the horrific events in the news). Thank
+you for your support to this excellent film and to the incredibly
+courageous directors, Rachel Szor and Yuval Abraham.=E2=80=9D
+Guardian supporter
+=E2=80=9CNAZA is what pushed me to divert money in your direction.
+Incredibly important.=E2=80=9D
+Guardian supporter
+=E2=80=9CThank you for your work on NAZA - it truly matters. I am deeply
+grateful.=E2=80=9D
+Supporter in Greece
+=E2=80=9CI am incredibly grateful for your journalism. Your support of
+NAZA is heroic and I want to support it.=E2=80=9D
+Guardian supporter
+=E2=80=9CI have considered supporting the Guardian for a while (sorry I
+live on a low income so it couldn=E2=80=99t be more) but tonight I
+watched NAZA and felt moved to send something to support your
+efforts.=E2=80=9D
+Supporter in New Zealand
+=E2=80=9CThe most important film of this decade so far.=E2=80=9D
+Supporter in the United Kingdom
+=E2=80=9CI can only give you =E2=82=AC10.40 because I=E2=80=99m poor, but I=
+ want to thank
+you for your freely sharing of NAZA.=E2=80=9D
+Supporter in France
+=E2=80=9CThank you for showing NAZA on YouTube. That took courage that we
+need in these times. The Guardian is the best and most
+trustworthy newspaper in the world.=E2=80=9D
+Supporter in the United States
+=E2=80=9CI have just seen NAZA. I am flabbergasted. Although we need to
+see more movies like this, I am sad that we need them.=E2=80=9D
+Supporter in Brazil
+=E2=80=9CReleasing NAZA for free to the entire world was impressive and
+deserving of every penny I donated.=E2=80=9D
+Supporter in the United States
+=E2=80=9CI just finished watching NAZA. It does need to be seen, by
+anyone who can possibly be reached.=E2=80=9D
+Supporter in the United States
+[We are incredibly grateful for your existing support of the Guardian. Your=
+ monthly contribution helps fund projects like NAZA as well as all of our i=
+nvestigative journalism. If you can, please consider increasing your suppor=
+t, perhaps to something like =C2=A320 each month.](
+https://ablink.email.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDurkkha6=
+yRzDsqJ00e0uaN7BbXOl9ru98Tgma6-AT4ci/4wm/0CnwJcAnTw-noQXwncTlrw/t5/h001.xdE=
+VTDFMwrPko6NjDXN7qGlDAX9oJpHzYW03IIJo43Q
+?)
+
+[
+ Increase your support
+
+](
+https://ablink.email.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDurkkha6=
+yRzDsqJ00e0uaN7BbXOl9ru98Tgma6-AT4ci/4wm/0CnwJcAnTw-noQXwncTlrw/t6/h001.6cN=
+L-cFGcPd1YrOM0B07oYYNPRVv0iYE1TGLzNlwDME
+?)
+Thank you for being with us,
+Paul
+
+[The Guardian](https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuif=
+c_XG18IRyTNtZQ7fIEMgszcCSneHEA-7bK_9U2r8DUetJI9gYPY/4wm/0CnwJcAnTw-noQXwncT=
+lrw/t7/h001.WymHHQ0U3kQd2JWwMRDzrOQCf-jgOSAXRQHsIJqwaHA
+
+Help ( https://ablink.email.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFD=
+urkkha6yRzDsqJ00e0uaN5BVS8qlDScPaTtRf_cROJKqYjJ37iyoRP1vzekqkjAYA/4wm/0CnwJ=
+cAnTw-noQXwncTlrw/t8/h001.O0bhkqMJ31bZmN_BY9z7KswVkPqUgwZ-I__4lfdYWd4 ) |
+Manage your emails ( https://ablink.email.theguardian.com/ss/c/u001.HT6_61r=
+cAeQ71YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmR62ctFzZ4ftuBDrOniP=
+U5fw/4wm/0CnwJcAnTw-noQXwncTlrw/t9/h001.3-dkym0kAKXBU4Zsg-lX0ix7APfyRxNls_N=
+HtOZGmRw )  | Privacy Policy=20
+( https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZ=
+Q7fIEMgszcCSneHEDCIyUu-oc9H2J5KlmxTJ1rz9EuV2e_Fl7oAzVWH9YW8w/4wm/0CnwJcAnTw=
+-noQXwncTlrw/t10/h001.yDH8i6K2RGW6hQB9b6oq9DMv2m51REfP6i_lYnSUS78 )
+
+You are receiving this email to tell you
+about Guardian products and further ways to support our
+independent journalism. If you no longer wish to receive emails
+like this, you can unsubscribe here (
+https://ablink.email.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43Aa=
+H4pdDevU7uuHt6K_5zaO_ntyE7Unu01EppyvZHtvVGAYiib0cuXOo7mfzZMy8B0cFHt_OUnCly9=
+3TkC93IZ9rHOnKsBymetS4YDK7LEHuFaF6TVLKsPTqZKIsBuTjCcIv2Zi71YcPmgcDT5OeHU9S1=
+olupv7q1cwE9qUq5O-YV8v1KSL0dSDR6c8EA/4wm/0CnwJcAnTw-noQXwncTlrw/t11/h001.LE=
+4PZrUQ2uFtReHNFCm5vwa34-h5b-_6oswE1jfmpgk ), or to stop receiving all
+emails from the Guardian, you can do so by logging into your
+account ( https://ablink.email.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfB=
+FwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmR62ctFzZ4ftuBDrOniPU5fw/4wm/0C=
+nwJcAnTw-noQXwncTlrw/t12/h001.tSLH_bsNDT_1vcKuEe8NXTUs-x4eg9JRB8Ija53qAIM )=
+ and
+managing your email preferences.
+
+Guardian News & Media Limited - a member of Guardian Media Group
+PLC. Registered Office: Kings Place, 90 York Way, London N1 9GU=20
+( https://ablink.email.theguardian.com/ss/c/u001.SuMpm1IH9cIVBKyOtJ6VPWb-Uy=
+oRsRQMLuGvKj_cABfUaYOLxarL7ADlDmqHNtEH/4wm/0CnwJcAnTw-noQXwncTlrw/t13/h001.=
+rorWeCto5982vT9evLSY3tQHvedM_NV_VI3oR01lu-g ). Registered in England No. 90=
+8396
+--4483115719bcee8752d34f56622cea739a0494ee2688d3a5fcc2bf3ad3da
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"en" dir=3D"ltr" xmlns:v=3D"urn:schemas-microsoft-com:vml" xml=
+ns:o=3D"urn:schemas-microsoft-com:office:office" style=3D"-ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; color-scheme: light dark; suppor=
+ted-color-schemes: light dark;">
+
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<style>body {
+margin: 0; padding: 0; -webkit-font-smoothing: antialiased; -moz-font-smoot=
+hing: antialiased; -o-font-smoothing: antialiased; mso-line-height-rule: ex=
+actly;
+}
+@font-face {
+font-family: 'GH Guardian Headline'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GHGuardianHeadline-Bold.woff2') format('woff2=
+'); font-weight: 700; font-style: normal;
+}
+@font-face {
+font-family: 'GH Guardian Headline'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GHGuardianHeadline-BoldItalic.woff2.woff2') f=
+ormat('woff2'); font-weight: 700; font-style: italic;
+}
+@font-face {
+font-family: 'GH Guardian Headline'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GHGuardianHeadline-Regular.woff2') format('wo=
+ff2'); font-weight: 400; font-style: normal;
+}
+@font-face {
+font-family: 'GH Guardian Headline'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GHGuardianHeadline-RegularItalic.woff2') form=
+at('woff2'); font-weight: 400; font-style: italic;
+}
+@font-face {
+font-family: 'GH Guardian Headline Light'; src: url('https://assets.guim.co=
+.uk/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHea=
+dline-Light.woff2') format('woff2'); font-weight: 300; font-style: normal;
+}
+@font-face {
+font-family: 'GH Guardian Headline Light'; src: url('https://assets.guim.co=
+.uk/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHea=
+dline-Light.woff2') format('woff2'); font-weight: 500; font-style: normal;
+}
+@font-face {
+font-family: 'GH Guardian Headline Light'; src: url('https://assets.guim.co=
+.uk/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHea=
+dline-Light.woff2') format('woff2'); font-weight: 300; font-style: italic;
+}
+@font-face {
+font-family: 'GH Guardian Headline Light'; src: url('https://assets.guim.co=
+.uk/static/frontend/fonts/guardian-headline/noalts-not-hinted/GHGuardianHea=
+dline-Light.woff2') format('woff2'); font-weight: 500; font-style: italic;
+}
+@font-face {
+font-family: 'GuardianTextEgyptian'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GuardianTextEgyptian-Bold.woff2') format('wof=
+f2'); font-weight: 700; font-style: normal;
+}
+@font-face {
+font-family: 'GuardianTextEgyptian'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GuardianTextEgyptian-BoldItalic.woff2.woff2')=
+ format('woff2'); font-weight: 700; font-style: italic;
+}
+@font-face {
+font-family: 'GuardianTextEgyptian'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GuardianTextEgyptian-Regular.woff2') format('=
+woff2'); font-weight: 400; font-style: normal;
+}
+@font-face {
+font-family: 'GuardianTextEgyptian'; src: url('https://pasteup.guim.co.uk/w=
+ebfonts/1.0.0/full-autohinted/GuardianTextEgyptian-RegularItalic.woff2') fo=
+rmat('woff2'); font-weight: 400; font-style: italic;
+}
+@font-face {
+font-family: 'GuardianTextSans'; src: url('https://pasteup.guim.co.uk/webfo=
+nts/1.0.0/full-autohinted/GuardianTextSans-Bold.woff2') format('woff2'); fo=
+nt-weight: 700; font-style: normal;
+}
+@font-face {
+font-family: 'GuardianTextSans'; src: url('https://pasteup.guim.co.uk/webfo=
+nts/1.0.0/full-autohinted/GuardianTextSans-BoldItalic.woff2.woff2') format(=
+'woff2'); font-weight: 700; font-style: italic;
+}
+@font-face {
+font-family: 'GuardianTextSans'; src: url('https://pasteup.guim.co.uk/webfo=
+nts/1.0.0/full-autohinted/GuardianTextSans-Regular.woff2') format('woff2');=
+ font-weight: 400; font-style: normal;
+}
+@font-face {
+font-family: 'GuardianTextSans'; src: url('https://pasteup.guim.co.uk/webfo=
+nts/1.0.0/full-autohinted/GuardianTextSans-RegularItalic.woff2') format('wo=
+ff2'); font-weight: 400; font-style: italic;
+}
+@media screen and (max-width:480px) {
+  .show {
+    display: block !important;
+  }
+  .nomob {
+    display: none !important; width: 0px !important; height: 0px !important=
+;
+  }
+  .mobilecontent {
+    display: block !important; max-height: none !important;
+  }
+  .wrapto100pc {
+    width: 100% !important; height: auto !important;
+  }
+  .wrapto90pc {
+    width: 90% !important; height: auto !important;
+  }
+  .wrapto85pc {
+    width: 85% !important; height: auto !important;
+  }
+  .wrapto80pc {
+    width: 80% !important; height: auto !important;
+  }
+  .wrapto75pc {
+    width: 75% !important; height: auto !important;
+  }
+  .wrapto70pc {
+    width: 70% !important; height: auto !important;
+  }
+  .wrapto60pc {
+    width: 60% !important; height: auto !important;
+  }
+  .wrapto53pc {
+    width: 53% !important; height: auto !important;
+  }
+  .wrapto50pc {
+    width: 50% !important; height: auto !important;
+  }
+  .wrapto47pc {
+    width: 47% !important; height: auto !important;
+  }
+  .wrapto40pc {
+    width: 40% !important; height: auto !important;
+  }
+  .wrapto30pc {
+    width: 30% !important; height: auto !important;
+  }
+  .wrapto25pc {
+    width: 25% !important; height: auto !important;
+  }
+  .wrapto20pc {
+    width: 20% !important; height: auto !important;
+  }
+  .wrapto110px {
+    width: 110px !important; height: auto !important;
+  }
+  .wrapto67px {
+    width: 67px !important; height: auto !important;
+  }
+  .wrapto39px {
+    width: 39px !important; height: auto !important;
+  }
+  .wrapto36px {
+    width: 36px !important; height: auto !important;
+  }
+  .wrapto24px {
+    width: 24px !important; height: auto !important;
+  }
+  .stack-column {
+    display: block !important; width: 100% !important; max-width: 100% !imp=
+ortant; direction: ltr !important;
+  }
+  .stack-column-center {
+    display: block !important; width: 100% !important; max-width: 100% !imp=
+ortant; direction: ltr !important;
+  }
+  .stack-column-left {
+    text-align: left !important; display: block !important; width: 100% !im=
+portant; max-width: 100% !important; direction: ltr !important;
+  }
+  .stack-column-right {
+    text-align: right !important; display: block !important; width: 100% !i=
+mportant; max-width: 100% !important; direction: ltr !important;
+  }
+  .stackholder {
+    display: table; width: 100%;
+  }
+  .stacktop {
+    display: table-header-group !important;
+  }
+  .stackbottom {
+    display: table-footer-group !important;
+  }
+  .unstack {
+    display: table-cell !important; width: 50%; height: auto !important;
+  }
+  .mw100px {
+    max-width: 100px !important;
+  }
+  .mw100 {
+    max-width: 100% !important;
+  }
+  .p0 {
+    padding: 0px !important;
+  }
+  .t0 {
+    padding-top: 0px !important;
+  }
+  .t4 {
+    padding-top: 4px !important;
+  }
+  .t8 {
+    padding-top: 8px !important;
+  }
+  .t12 {
+    padding-top: 12px !important;
+  }
+  .t16 {
+    padding-top: 16px !important;
+  }
+  .t20 {
+    padding-top: 20px !important;
+  }
+  .t24 {
+    padding-top: 24px !important;
+  }
+  .t30 {
+    padding-top: 30px !important;
+  }
+  .t36 {
+    padding-top: 36px !important;
+  }
+  .t48 {
+    padding-top: 48px !important;
+  }
+  .t96 {
+    padding-top: 96px !important;
+  }
+  .b0 {
+    padding-bottom: 0px !important;
+  }
+  .b4 {
+    padding-bottom: 4px !important;
+  }
+  .b8 {
+    padding-bottom: 8px !important;
+  }
+  .b12 {
+    padding-bottom: 12px !important;
+  }
+  .b16 {
+    padding-bottom: 16px !important;
+  }
+  .b20 {
+    padding-bottom: 20px !important;
+  }
+  .b24 {
+    padding-bottom: 24px !important;
+  }
+  .b30 {
+    padding-bottom: 30px !important;
+  }
+  .b36 {
+    padding-bottom: 36px !important;
+  }
+  .b48 {
+    padding-bottom: 48px !important;
+  }
+  .b96 {
+    padding-bottom: 96px !important;
+  }
+  .pl0 {
+    padding-left: 0px !important;
+  }
+  .pl8 {
+    padding-left: 8px !important;
+  }
+  .pl12 {
+    padding-left: 12px !important;
+  }
+  .pl16 {
+    padding-left: 16px !important;
+  }
+  .pl24 {
+    padding-left: 24px !important;
+  }
+  .pl25 {
+    padding-left: 25px !important;
+  }
+  .pr0 {
+    padding-right: 0px !important;
+  }
+  .pr8 {
+    padding-right: 8px !important;
+  }
+  .pr12 {
+    padding-right: 12px !important;
+  }
+  .pr16 {
+    padding-right: 16px !important;
+  }
+  .pr24 {
+    padding-right: 24px !important;
+  }
+  .pr25 {
+    padding-right: 25px !important;
+  }
+  .plr0 {
+    padding-right: 0px !important; padding-left: 0px !important;
+  }
+  .plr4 {
+    padding-right: 4px !important; padding-left: 4px !important;
+  }
+  .plr12 {
+    padding-left: 12px !important; padding-right: 12px !important;
+  }
+  .plr16 {
+    padding-left: 16px !important; padding-right: 16px !important;
+  }
+  .plr20 {
+    padding-left: 20px !important; padding-right: 20px !important;
+  }
+  .plr25 {
+    padding-left: 25px !important; padding-right: 25px !important;
+  }
+  .plr32 {
+    padding-left: 32px !important; padding-right: 32px !important;
+  }
+  .widthauto {
+    width: auto !important;
+  }
+  .heightauto {
+    height: auto !important;
+  }
+  .a-left {
+    text-align: left !important;
+  }
+  .a-right {
+    text-align: right !important;
+  }
+  .a-center {
+    text-align: center !important;
+  }
+  .border0 {
+    border-top-width: 0px !important; border-bottom-width: 0px !important; =
+border-left-width: 0px !important; border-right-width: 0px !important;
+  }
+  .bold {
+    font-weight: 700 !important;
+  }
+  .h1StyleMob {
+    font-size: 42px !important; line-height: 48px !important; font-weight: =
+500 !important;
+  }
+  .h2StyleMob {
+    font-size: 34px !important; line-height: 40px !important; font-weight: =
+400 !important;
+  }
+  .h3StyleMob {
+    font-size: 28px !important; line-height: 34px !important; font-weight: =
+400 !important;
+  }
+  .h4StyleMob {
+    font-size: 28px !important; line-height: 34px !important; font-weight: =
+400 !important;
+  }
+  .h5StyleMob {
+    font-size: 20px !important; line-height: 26px !important; font-weight: =
+400 !important;
+  }
+  .h6StyleMob {
+    font-size: 17px !important; line-height: 23px !important; font-weight: =
+400 !important;
+  }
+  .h7StyleMob {
+    font-size: 14px !important; line-height: 19px !important; font-weight: =
+400 !important;
+  }
+  .h8StyleMob {
+    font-size: 14px !important; line-height: 19px !important; font-weight: =
+300 !important;
+  }
+  .h9StyleMob {
+    font-size: 12px !important; line-height: 16px !important; font-weight: =
+300 !important;
+  }
+  .numbered {
+    font-size: 60px !important; line-height: 62px !important; font-weight: =
+700px !important; font-variant-numeric: lining-nums proportional-nums !impo=
+rtant;
+  }
+  .quote {
+    font-size: 80px; line-height: 82px; font-weight: 700px;
+  }
+}
+@media (prefers-color-scheme:dark) {
+  .header_dmodebg {
+    background-color: #000000 !important;
+  }
+  [data-ogsb] .header_dmodebg {
+    background-color: #000000 !important;
+  }
+  .dmodebg {
+    background-color: #000000 !important; color: #ffffff !important;
+  }
+  .border_dmodebg {
+    border-color: #fafafa !important;
+  }
+  [data-ogsc] .dmodebg {
+    background-color: #000000 !important; color: #ffffff !important;
+  }
+  [data-ogsc] .border_dmodebg {
+    border-color: #fafafa !important;
+  }
+  .inner_dmodebg {
+    background: #2f2f2f !important; background-color: #2f2f2f !important; c=
+olor: #ffffff !important;
+  }
+  .inner_dmodeborder {
+    border: 1px solid #fafafa !important;
+  }
+  .inner_dmodetext {
+    color: #ffffff !important;
+  }
+  [data-ogsc] .inner_dmodebg {
+    background: #2f2f2f !important; background-color: #2f2f2f !important; c=
+olor: #ffffff !important;
+  }
+  [data-ogsc] .inner_dmodeborder {
+    border: 1px solid #fafafa !important;
+  }
+  [data-ogsc] .inner_dmodetext {
+    color: #ffffff !important;
+  }
+}
+</style>
+</head>
+
+<head>
+    <meta charset=3D"utf-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=
+=3D1 user-scalable=3Dyes">
+    <meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, a=
+ddress=3Dno, email=3Dno, url=3Dno">
+    <meta name=3D"x-apple-disable-message-reformatting">
+    <meta name=3D"color-scheme" content=3D"light dark">
+    <meta name=3D"supported-color-schemes" content=3D"light dark">
+
+    <title>The Guardian</title>
+    <!--[if mso]>
+  <noscript>
+    <xml>
+      <o:OfficeDocumentSettings>
+        <o:PixelsPerInch>96</o:PixelsPerInch>
+      </o:OfficeDocumentSettings>
+    </xml>
+  </noscript>
+  <![endif]-->
+
+   =20
+
+   =20
+
+   =20
+
+
+
+
+ =20
+
+</head>
+
+<body class=3D"body dmodebg" style=3D"mso-line-height-rule: exactly; -webki=
+t-font-smoothing: antialiased; -moz-font-smoothing: antialiased; -o-font-sm=
+oothing: antialiased; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0; padding: 0;" bgcolor=3D"#F6F6F6"><img src=3D"https://abli=
+nk.email.theguardian.com/ss/o/u001.OMpll5AjohZ3LgbA8XhVqA/4wm/0CnwJcAnTw-no=
+QXwncTlrw/ho.gif" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"h=
+eight:1px !important;width:1px !important;border-width:0 !important;margin-=
+top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margi=
+n-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;pa=
+dding-right:0 !important;padding-left:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">How our new documentary is impacting our audience</div>
+<div role=3D"article" lang=3D"en" dir=3D"ltr" style=3D"background-color: #F=
+6F6F6; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" class=
+=3D"dmodebg" aria-label=3D"Coming soon: NAZA streaming for free">
+<!-- Visually Hidden Preheader Text : BEGIN --><!-- Font Families and Color=
+s --><!-- Font Sizes --><!--All Bg color--><!-- CTA Styles X 2 Bg Colors --=
+><!-- Brand Color 1 (Blue Bg) --><!-- Brand Color 2 (White Bg) --><!--CTA S=
+ettings --><!--Text Link --><!--Footer Styles --><!--Top Unsubscribe Conten=
+t Blocks --><!--Footer Content Blocks --><!--Padding between modules -->
+<div style=3D"display: none; -ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">
+ =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=
+=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =CD=8F =
+=CD=8F =CD=8F =CD=8F =CD=8F
+        </div>
+<div style=3D"display: none; -ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">
+<!----CTAs---->
+
+<!------Top Up CTA----->
+
+
+<!------Upsell CTA----->
+
+
+<!------S+ Upgrade CTA----->
+
+
+
+<!-----Links------>
+
+<!------Top Up Link----->
+
+
+<!------RC Upsell Link----->
+
+
+<!------S+ Upsell Link----->
+
+
+<!------S+ Upgrade Link----->
+
+
+
+<!-----Suggested pricing------>
+
+<!------Top Up Suggested pricing----->
+
+
+
+<!-----D+ block------>
+
+</div>
+<!--START - Movable Ink Tracking Module -->
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+</table>
+<!--END - Movable Ink Tracking Module --><!--START - Unsubscribe Module -->
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 10px 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"568" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 568px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td width=3D"100%" valign=3D"top" align=3D"center" style=3D"-ms-text-size-a=
+djust: 100%; -webkit-text-size-adjust: 100%;">
+
+
+
+
+
+
+
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!--END - Unsubscribe Module --><!--START - Logo Module -->
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc header_dmodebg" =
+bgcolor=3D"#000000" background=3D"linear-gradient(#000000,#000000)">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"background-image: linear-gradi=
+ent(#000000,#000000); -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; padding: 0;" class=3D"header_dmodebg" bgcolor=3D"#000000">
+<!-- Dark-mode header fix (Black palette or #000000 hex only): Outlook Wind=
+ows VML fill + Gmail iOS gradient --><!--[if mso]>
+                                        <v:rect xmlns:v=3D"urn:schemas-micr=
+osoft-com:vml" fill=3D"true" stroke=3D"false" style=3D"width:600px;">
+                                        <v:fill type=3D"solid" color=3D"#00=
+0000" />
+                                        <v:textbox inset=3D"30px,20px,30px,=
+20px" style=3D"mso-fit-shape-to-text:true">
+                                        <table width=3D"540" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" role=3D"presentation" align=3D"center" s=
+tyle=3D"width:540px;">
+                                            <tr>
+                                                <td valign=3D"top" align=3D=
+"center" style=3D"padding:0;">
+                                        <![endif]--><!--[if !mso]><!-->
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 20px 30px;" class=3D"t12 b12 plr25">
+<!--<![endif]-->
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"right" style=3D"-ms-text-size-adjust: 100%; =
+-webkit-text-size-adjust: 100%;">
+<a href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHECsSbnzTbw2zYU8Yb1Es6Ej_eTAthw53Vxa8Zi7Mm_Vhm0sJK3X=
+moHC4x3_anKwcq308NnJT9U_yRgSrtJ3gRnQcSDd8GOC7igban7k9OAXJfXfMd-0US1ByDSEtMM=
+si7LwGU1yujiAeHVGEAhmIu5Crgh4oYyq8FN1lnudKhTFCvvHlznm4L-bGI4-cJB8pcEd0mpPzC=
+TGolo-uBbni8dRUcm8qJQKQ5dYpom1egnoosgNz27Wa3ORRb1slsaxmhU/4wm/0CnwJcAnTw-no=
+QXwncTlrw/h14/h001.PsITPiEt8NarZdKQ6gUBPYdG3G9fURlnAfRwYfWaM5g" target=3D"_=
+blank" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;=
+">
+<img width=3D"214" alt=3D"The Guardian" border=3D"0" style=3D"display: bloc=
+k; width: 214px; height: auto; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"wrapto40pc" src=3D"https://images.emlcdn.net/cdn/=
+1003349/7625f514-0c6d-42c7-a2f4-5984e16092c9/imagestheguardianlogo.png">
+</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!--[if mso]>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                        </v:textbox>
+                                        </v:rect>
+                                        <![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#ffffff">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0px 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<a href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHECbVsGCrwnioCbTEq9bMbLefguC3HFurmlJQjkpiVvFtuIGvnPo=
+s8vU7ON9xzg9TbAM2MYoS9xAha5gcT0eD6OX7OuAg9TNbavmmAdiwQN3J0MZrssvPJwtgvdO0xn=
+RKdhPhEup3nazt1wZWBsqSJ_Ra3vS_zQWnh19nZQug1Y80lghDUVTGVcLI8R115l92TyKsH1r8o=
+gZquPUYUNO2BXniFsgk6X5xfCymWReGJJtBWnJ73IW8bY2aHZGFbK_y-KKCch4MdQqV8F87JVj6=
+5OWBIPb-2Ta0xp0JlUYWviQZg/4wm/0CnwJcAnTw-noQXwncTlrw/h15/h001.3uHd61httgXbF=
+Cs_Az96GsvEESXL4mkk92yzUbq4Bl4" style=3D"-ms-text-size-adjust: 100%; -webki=
+t-text-size-adjust: 100%;">
+<img width=3D"600" border=3D"0" src=3D"https://images.emlcdn.net/cdn/100334=
+9/7625f514-0c6d-42c7-a2f4-5984e16092c9/ResponsesAWTrail.jpg" height=3D"auto=
+" style=3D"width: 600px; height: auto; display: block; -ms-text-size-adjust=
+: 100%; -webkit-text-size-adjust: 100%;" alt=3D"The Guardian" class=3D"wrap=
+to100pc">
+</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 16px 30px 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"border-bottom-width: 3px; bord=
+er-bottom-color: #000000; border-bottom-style: dotted; -ms-text-size-adjust=
+: 100%; -webkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td width=3D"78%" valign=3D"top" align=3D"center" style=3D"-ms-text-size-ad=
+just: 100%; -webkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 16px 16px 0 0;">
+<h5 class=3D"h5StyleMob dmodebg" style=3D"font-family: 'GH Guardian Headlin=
+e', Georgia, serif; color: #ffffff; font-size: 24px; line-height: 30px; fon=
+t-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; =
+margin: 0;" align=3D"left">
+<a href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHEA16DDDHfQW-VPuxuiXmYgG4ILPut2zXAZOzvfYmvq2myDEioTN=
+t9teNCiAp022CDP4yve3eHJmyjfKBOW5xVV2JOh20BzI4k9WiLuMsvKkoxQFwFQPHuNAO5dw6Pm=
+-VDFohxerOvvgamqti4Zsb8oRpBv_GZbLhXOpgqjbgxoHkYBsLZk9-MjG8_4IAzSty8hbb2IdB5=
+FlSCkQDDR6JUz4LhseDOJrVqUUYYrpv8R1WejvryiSHVnYV6lcaKo6IOQ/4wm/0CnwJcAnTw-no=
+QXwncTlrw/h16/h001.VsgsUlVrhjnDyA1FE2TOmF7umo9it5x1QIIyhF7Y7sU" class=3D"dm=
+odebg" style=3D"color: #ffffff; text-decoration: none; -ms-text-size-adjust=
+: 100%; -webkit-text-size-adjust: 100%;">
+Paul Lewis, <br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adju=
+st: 100%;"><em style=3D"font-style: italic; -ms-text-size-adjust: 100%; -we=
+bkit-text-size-adjust: 100%;">Head of investigations, the Guardian </em>
+</a>
+</h5>
+</td>
+</tr>
+</table>
+</td>
+<td width=3D"22%" valign=3D"bottom" align=3D"center" style=3D"-ms-text-size=
+-adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"bottom" align=3D"center" style=3D"-ms-text-size-adjust: 100%;=
+ -webkit-text-size-adjust: 100%; padding: 0;">
+<a href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHEDSqLAYUD4fpG8tWuaofBWZSgyfE6xfuUqMLp07472GL4tPv250=
+rBD9iboBZEhQQj-A-gXwMdiDV6NJrbkvQOwaFjgfk5KJRnM9vf8bk9Vvt4MmGOJMMDXkI0rOksN=
+yKZN1XfSDL4QDkzNsD6mfhwl0IVxHtxx6-_77Oh04eVac_zwsmXiuPyAVDbo61jOexx-Zotsbc6=
+qHgc1X_Ss1tFz5cztX-hoW5Rhcvmp8J4CBwhaOwTYSgkpbeVqCKdCYTgI/4wm/0CnwJcAnTw-no=
+QXwncTlrw/h17/h001.o6hrHU58JAhYIbvFnegtfkD_Lb8dX3VSmzabrZdvWtc" style=3D"-m=
+s-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<img width=3D"128" style=3D"width: 128px; height: auto; display: block; -ms=
+-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" border=3D"0" src=
+=3D"https://images.emlcdn.net/cdn/1003349/7625f514-0c6d-42c7-a2f4-5984e1609=
+2c9/PaulLewis.CircularPanelistByline.DONOTUSEFORANYOTHERPURPOSE5d6aa6e8f8ec=
+ee327cb2e2d4a5298c003b003f99.png" alt=3D"Editor">
+</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 16px 0 0px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0px 0 0;">
+<p class=3D"h6StyleMob dmodebg" style=3D"font-family: 'GH Guardian Headline=
+', Georgia, serif; color: #ffffff; font-size: 17px; line-height: 22px; font=
+-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; m=
+argin: 0;" align=3D"left">
+<strong style=3D"font-weight: 700; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%;">=20
+
+
+ Dear supporter,
+</strong><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%;"><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: =
+100%;">Last week, the Guardian launched the documentary film NAZA for <a st=
+yle=3D"color: #052962; text-decoration: underline; font-weight: 700; -ms-te=
+xt-size-adjust: 100%; -webkit-text-size-adjust: 100%;" target=3D"_blank" cl=
+ass=3D"dmodebg" href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_J=
+kLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHECKcIs0l3-4nb5XUI1Rhzy-rWAg4rq_nFw9EHH=
+yTWqSkU5HHgK9-ZRm-ooq3BKmk_Z-rjOCVtbPyiq-UUSjxx5YYmj89pLF1eZ-XC2HrF16geAnoE=
+uQXPGqmjCCwNUXOlldk6msUfAS8ou0vqnY9I0XOwsRYunhgx1u-UXVRiK8XjXVV-yecGOu-pDAQ=
+H4nOEsh1eotQ0XfKHrFU_-rR0DbSKSQw3AOSGPQAHjAoMKibm-nOODXbR-oZnhTvbnR-UjzeDXw=
+8ri18b9i-nN17xhgmwmMlTUESya0UjOXhyB3S_LWWiC_p1K-M0rTKgR5PYw/4wm/0CnwJcAnTw-=
+noQXwncTlrw/h18/h001.7m7cW9wabvesScVgxCwzdxfgRGRoDby4s9aNwHvZzPQ"><span sty=
+le=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%;" class=3D"inner_dmodetext"><u style=3D"-ms-text-size-adjust: 100%; -=
+webkit-text-size-adjust: 100%;"><strong style=3D"font-weight: 700; -ms-text=
+-size-adjust: 100%; -webkit-text-size-adjust: 100%;">free on our website</s=
+trong></u></span></a>. <br style=3D"-ms-text-size-adjust: 100%; -webkit-tex=
+t-size-adjust: 100%;"><br style=3D"-ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%;">It has so far been viewed more than seven million time=
+s in hundreds of countries around the world. (A further 1.6 million saw it =
+in cinemas in recent months.) I wanted to share with you, below, a small ha=
+ndful of the comments sent by people who chose to support our work after wa=
+tching NAZA.
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 16px 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI sa=
+w NAZA on Saturday and immediately came home and subscribed for one year. T=
+hank you for the courage to put the good name of the Guardian behind this e=
+ssential work.=E2=80=9D  <br style=3D"-ms-text-size-adjust: 100%; -webkit-t=
+ext-size-adjust: 100%;"></em><strong style=3D"font-weight: 700; -ms-text-si=
+ze-adjust: 100%; -webkit-text-size-adjust: 100%;">Supporter in Finland </st=
+rong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CInde=
+pendent journalism has never been more crucial. The Guardian has been my po=
+int of reference for many, many years now. I would specifically like to say=
+ THANK YOU for giving people a way to watch NAZA.=E2=80=9D</em><br style=3D=
+"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;"><strong style=
+=3D"font-weight: 700; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%;">Supporter in Italy </strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI sa=
+w NAZA last night and was heartbroken, horrified by the systematic mass mur=
+der of innocent people in Gaza (it brought light and coherence to the horri=
+fic events in the news). Thank you for your support to this excellent film =
+and to the incredibly courageous directors, Rachel Szor and Yuval Abraham.=
+=E2=80=9D</em><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-ad=
+just: 100%;"><strong style=3D"font-weight: 700; -ms-text-size-adjust: 100%;=
+ -webkit-text-size-adjust: 100%;">Guardian supporter</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #FFffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CNAZA=
+ is what pushed me to divert money in your direction. Incredibly important.=
+=E2=80=9D </em><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-a=
+djust: 100%;"><strong style=3D"font-weight: 700; -ms-text-size-adjust: 100%=
+; -webkit-text-size-adjust: 100%;">Guardian supporter </strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CThan=
+k you for your work on NAZA - it truly matters. I am deeply grateful.=E2=80=
+=9D </em><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%;"><strong style=3D"font-weight: 700; -ms-text-size-adjust: 100%; -web=
+kit-text-size-adjust: 100%;">Supporter in Greece</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI am=
+ incredibly grateful for your journalism. Your support of NAZA is heroic an=
+d I want to support it.=E2=80=9D</em><br style=3D"-ms-text-size-adjust: 100=
+%; -webkit-text-size-adjust: 100%;"><strong style=3D"font-weight: 700; -ms-=
+text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">Guardian supporter=
+ </strong></span><br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI ha=
+ve considered supporting the Guardian for a while (sorry I live on a low in=
+come so it couldn=E2=80=99t be more) but tonight I watched NAZA and felt mo=
+ved to send something to support your efforts.=E2=80=9D </em><br style=3D"-=
+ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;"><strong style=
+=3D"font-weight: 700; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%;">Supporter in New Zealand </strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CThe =
+most important film of this decade so far.=E2=80=9D </em><br style=3D"-ms-t=
+ext-size-adjust: 100%; -webkit-text-size-adjust: 100%;"><strong style=3D"fo=
+nt-weight: 700; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;=
+">Supporter in the United Kingdom </strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI ca=
+n only give you =E2=82=AC10.40 because I=E2=80=99m poor, but I want to than=
+k you for your freely sharing of NAZA.=E2=80=9D </em><br style=3D"-ms-text-=
+size-adjust: 100%; -webkit-text-size-adjust: 100%;"><strong style=3D"font-w=
+eight: 700; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">Su=
+pporter in France</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CThan=
+k you for showing NAZA on YouTube. That took courage that we need in these =
+times. The Guardian is the best and most trustworthy newspaper in the world=
+.=E2=80=9D  <br style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adju=
+st: 100%;"></em><strong style=3D"font-weight: 700; -ms-text-size-adjust: 10=
+0%; -webkit-text-size-adjust: 100%;">Supporter in the United States </stron=
+g></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI ha=
+ve just seen NAZA. I am flabbergasted. Although we need to see more movies =
+like this, I am sad that we need them.=E2=80=9D </em><br style=3D"-ms-text-=
+size-adjust: 100%; -webkit-text-size-adjust: 100%;"><strong style=3D"font-w=
+eight: 700; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">Su=
+pporter in Brazil</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CRele=
+asing NAZA for free to the entire world was impressive and deserving of eve=
+ry penny I donated.=E2=80=9D </em><br style=3D"-ms-text-size-adjust: 100%; =
+-webkit-text-size-adjust: 100%;"><strong style=3D"font-weight: 700; -ms-tex=
+t-size-adjust: 100%; -webkit-text-size-adjust: 100%;">Supporter in the Unit=
+ed States</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0 30px 20px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; border-collapse: separate; border-radius=
+: 10px; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; mso-tab=
+le-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc inner_dmodebg inne=
+r_dmodeborder" bgcolor=3D"#303030">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td align=3D"center" style=3D"-ms-text-size-adjust: 100%; -webkit-text-size=
+-adjust: 100%; padding: 32px 30px;" class=3D"plr25">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" class=3D"stack-column-center" width=
+=3D"100%" style=3D"padding-right: 0; -ms-text-size-adjust: 100%; -webkit-te=
+xt-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext"><em style=3D"font-style: italic;=
+ -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">=E2=80=9CI ju=
+st finished watching NAZA. It does need to be seen, by anyone who can possi=
+bly be reached.=E2=80=9D </em><br style=3D"-ms-text-size-adjust: 100%; -web=
+kit-text-size-adjust: 100%;"><strong style=3D"font-weight: 700; -ms-text-si=
+ze-adjust: 100%; -webkit-text-size-adjust: 100%;">Supporter in the United S=
+tates</strong></span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 16px 0 32px;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0px 0 0;">
+<p class=3D"h6StyleMob dmodebg" style=3D"font-family: 'GH Guardian Headline=
+', Georgia, serif; color: #ffffff; font-size: 17px; line-height: 22px; font=
+-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%; m=
+argin: 0;" align=3D"left">
+<a style=3D"color: #052962; text-decoration: underline; font-weight: 700; -=
+ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" target=3D"_blan=
+k" class=3D"dmodebg" href=3D"
+https://manage.theguardian.com/support
+?lid=3D1e0fv64bu7d5&utm_source=3DEMAIL&utm_medium=3Demail_marketing&utm_cam=
+paign=3DMK_SU_NAZATestimonialsUKROW161226&utm_term=3DEmail_S+_Upsell_UKROW&=
+utm_content=3DEmail_S+_Upsell_UKROW"><mark style=3D"background-color: #ffe5=
+00; color: #000000; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 1=
+00%; padding: 0px;">We are incredibly grateful for your existing support of=
+ the Guardian. Your monthly contribution helps fund projects like NAZA as w=
+ell as all of our investigative journalism. If you can, please consider inc=
+reasing your support, perhaps to something like =C2=A320 each month.</mark>=
+</a>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 16px 0 0;">
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"left" style=3D"-ms-text-size-adjust: 100%; -=
+webkit-text-size-adjust: 100%;">
+<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" role=3D"none" style=
+=3D"border-collapse: separate !important; -ms-text-size-adjust: 100%; -webk=
+it-text-size-adjust: 100%; mso-table-lspace: 0; mso-table-rspace: 0;" align=
+=3D"left">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"middle" align=3D"center" bgcolor=3D"#FFE500" style=3D"border-=
+radius: 24px; mso-padding-alt: 11px 21px; -ms-text-size-adjust: 100%; -webk=
+it-text-size-adjust: 100%; border: 1px solid #FFE500;">
+<a target=3D"_blank" href=3D"
+https://manage.theguardian.com/support
+?lid=3Dr5bmabbnxpri&utm_source=3DEMAIL&utm_medium=3Demail_marketing&utm_cam=
+paign=3DMK_SU_NAZATestimonialsUKROW161226&utm_term=3DEmail_S+_Upsell_UKROW&=
+utm_content=3DEmail_S+_Upsell_UKROW" style=3D"font-style: bold; text-decora=
+tion: none; display: inline-block; color: #000000; font-size: 17px; line-he=
+ight: 19px; font-weight: 700; font-family: 'GuardianTextSans', 'Helvetica N=
+eue', Helvetica, Arial, 'Lucida Grande', sans-serif; -ms-text-size-adjust: =
+100%; -webkit-text-size-adjust: 100%; padding: 11px 21px;">
+
+Increase your support
+
+</a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#000000">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0px 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+</table>
+</td>
+</tr>
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 0px 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"t16" style=3D"-ms-text-size-ad=
+just: 100%; -webkit-text-size-adjust: 100%; padding: 0px 0 0;">
+<p class=3D"h6StyleMob inner_dmodetext" style=3D"font-family: 'GH Guardian =
+Headline', Georgia, serif; color: #000000; font-size: 17px; line-height: 22=
+px; font-weight: 400; -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; margin: 0;" align=3D"left">
+<span style=3D"color: #ffffff; -ms-text-size-adjust: 100%; -webkit-text-siz=
+e-adjust: 100%;" class=3D"inner_dmodetext">Thank you for being with us,<br =
+style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">Paul<=
+/span>
+</p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!--START Footer--><!-- START LOGO G IMAGE -->
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc header_dmodebg" =
+bgcolor=3D"#000000" background=3D"linear-gradient(#000000,#000000)">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"background-image: linear-gradi=
+ent(#000000,#000000); -ms-text-size-adjust: 100%; -webkit-text-size-adjust:=
+ 100%; padding: 0;" class=3D"header_dmodebg" bgcolor=3D"#000000">
+<!-- Dark-mode G bar fix (Black palette or #000000 hex only): Outlook Windo=
+ws VML fill + Gmail iOS gradient --><!--[if mso]>
+                                    <v:rect xmlns:v=3D"urn:schemas-microsof=
+t-com:vml" fill=3D"true" stroke=3D"false" style=3D"width:600px;">
+                                    <v:fill type=3D"solid" color=3D"#000000=
+" />
+                                    <v:textbox inset=3D"30px,12px,30px,12px=
+" style=3D"mso-fit-shape-to-text:true">
+                                    <table width=3D"540" cellpadding=3D"0" =
+cellspacing=3D"0" border=3D"0" role=3D"presentation" align=3D"center" style=
+=3D"width:540px;">
+                                        <tr>
+                                            <td valign=3D"top" align=3D"cen=
+ter" style=3D"padding:0;">
+                                    <![endif]--><!--[if !mso]><!-->
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 12px 30px;" class=3D"t8 b8 plr25">
+<!--<![endif]-->
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"right" style=3D"-ms-text-size-adjust: 100%; -we=
+bkit-text-size-adjust: 100%;">
+<a href=3D"https://ablink.email.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG=
+18IRyTNtZQ7fIEMgszcCSneHEAw9QAuLc74JGDvF8NS7IMDRp_rSXYld6AALqxO4QiFp2wEnODB=
+zW0PVaqapAh66EmNIZOwdwsBDbrcjeMSiOZT6kXc9Mj6xiA-WvDsyQiDkILsWBa3SEySb3IJNbQ=
+GqK6x6KQJ7w3zASl7yerAdzPvVJpGxc5Si9eYetV7bh2kbDpllxzBW1FqsjFIP_VHeJUJvGdW9_=
+AkVvAMoJEE8q7EE1Pq08CpJYyIPZiNehYyg0ISyLfKv6yQtGtlFo0PwN0/4wm/0CnwJcAnTw-no=
+QXwncTlrw/h19/h001.PpHZJATuHXEXv3Zfryo8hCW52KJe2Oxgufoo5p3gpcs" style=3D"-m=
+s-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;"><img width=3D"54=
+" style=3D"width: 54px; height: auto; display: inline-block; -ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0;" alt=3D"The Guard=
+ian" border=3D"0" src=3D"https://images.emlcdn.net/cdn/1003349/7625f514-0c6=
+d-42c7-a2f4-5984e16092c9/imagesgtheguardian.png"></a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!--[if mso]>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                    </v:textbox>
+                                    </v:rect>
+                                    <![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<!-- / LOGO G IMAGE -->
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#FFFFFF">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" class=3D"plr25" style=3D"-ms-text-size-=
+adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0px 30px;">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc dmodebg">
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"600" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" role=
+=3D"presentation" align=3D"center" style=3D"width: 600px; -ms-text-size-adj=
+ust: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-t=
+able-lspace: 0; mso-table-rspace: 0;" class=3D"wrapto100pc dmodebg" bgcolor=
+=3D"#FFFFFF">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%; padding: 24px 30px;" class=3D"plr25">
+<table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" align=
+=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;" class=3D"wrapto100pc">
+<tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">
+<td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: 100%; -w=
+ebkit-text-size-adjust: 100%;">
+<table width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" border=3D"0" alig=
+n=3D"center" style=3D"width: 100%; -ms-text-size-adjust: 100%; -webkit-text=
+-size-adjust: 100%; border-collapse: collapse; mso-table-lspace: 0; mso-tab=
+le-rspace: 0;">
+    <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%=
+;">
+        <td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: =
+100%; -webkit-text-size-adjust: 100%;">
+            <table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" align=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; =
+-webkit-text-size-adjust: 100%; border-collapse: collapse; mso-table-lspace=
+: 0; mso-table-rspace: 0;" class=3D"wrapto100pc">
+                <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">
+                    <td valign=3D"top" align=3D"center" style=3D"-ms-text-s=
+ize-adjust: 100%; -webkit-text-size-adjust: 100%; margin: 0; padding: 0;">
+                        <p style=3D"font-family: 'GuardianTextSans', Georgi=
+a, Arial, Helvetica, sans-serif; color: 000000; font-size: 12px; line-heigh=
+t: 16px; font-weight: 300; -ms-text-size-adjust: 100%; -webkit-text-size-ad=
+just: 100%; margin: 0;" class=3D"h8StyleMob dmodebg" align=3D"left">
+                            <a href=3D"https://ablink.email.theguardian.com=
+/ss/c/u001.esXgILXMyVQPF_XoiNIFDurkkha6yRzDsqJ00e0uaN5BVS8qlDScPaTtRf_cROJK=
+QGGcudLRtS1JdKCpwbjX2QvmYfXhx-9Z3l1c0SQPZXj-siu7dMTXtLGmGt47tsyL3GIBN-QrwYx=
+xub9uNry6xeEg6tB4omtcNs-Pys6vKGmURn-_fWDDl_Q_LZlQ5NdNJndNxIPktEVwcYzAqg3Gih=
+tPTdP28wPhYFaBzqyp7l0sS-LVbqyj_OnZDrRLmycLFxUHdB6TLCro6pdM8uqIuA/4wm/0CnwJc=
+AnTw-noQXwncTlrw/h20/h001.VNq8ARgWuadUnS_OkN--lg8eY20wMOg-T6a4ksI3xUc" targ=
+et=3D"_blank" style=3D"font-family: 'GuardianTextSans', Georgia, Arial, Hel=
+vetica, sans-serif; color: #052962; font-weight: 700; text-decoration: none=
+; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" class=3D"dmo=
+debg">Help</a> |
+                            <a href=3D"https://ablink.email.theguardian.com=
+/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmR=
+qqpBq2-tz3oRz9kZd9RiMf9xnHHp043NFERO070hvPHK-EcGBEGKK-WLfTqSTzzh__Is4o6N0WH=
+iImFTKayk34LKwHH3w6hFMkF8mKQmCOz-4JRXTFKgRry-n2FTYyClqo4ZexsSOsOf9NMuDQBmPH=
+6V4EJj3QT4IFaZnstWmagfXoAMhePcX2BFr2etT4yNpKOY17cPCf7luvoyEklCsA/4wm/0CnwJc=
+AnTw-noQXwncTlrw/h21/h001.Ks_Ee_v3rsJNEGK0I6AktUYH7lKFaIbDIWq2gkB4z0A" targ=
+et=3D"_blank" style=3D"font-family: 'GuardianTextSans', Georgia, Arial, Hel=
+vetica, sans-serif; color: #052962; font-weight: 700; text-decoration: none=
+; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" class=3D"dmo=
+debg">Manage your emails</a> | <a href=3D"https://ablink.email.theguardian.=
+com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDCIyUu-oc9H2J5KlmxT=
+J1rIH8JPwqgdb1HO1F_BUnqi3TOL9PkMUfRfjfz1cscg-9soquIEoLybTKgSC-KU_1psgrB79zc=
+-m7meiIGXjw21oVhoNy_z3mmpgoQ0R-PDatqHGEO2e0dpPxx5wGAu_aaf3Qx8eQA6JhuVfK-9AI=
+zXL23U6AL3EmpPRoMOKJifjMfHp8r8kEERYeYXCcAxWWq3Kb-N3n48dTGNIfVWDnXqA9lJ4NBRs=
+_ddpO3KqdwpSI/4wm/0CnwJcAnTw-noQXwncTlrw/h22/h001.G4830ytLjPUFgSeMiWLdwLrgl=
+0NAqPKcBadpcVXXfeo" target=3D"_blank" style=3D"font-family: 'GuardianTextSa=
+ns', Georgia, Arial, Helvetica, sans-serif; color: #052962; font-weight: 70=
+0; text-decoration: none; -ms-text-size-adjust: 100%; -webkit-text-size-adj=
+ust: 100%;" class=3D"dmodebg">Privacy Policy</a>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%=
+;">
+        <td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: =
+100%; -webkit-text-size-adjust: 100%; padding: 24px 0 0;">
+            <table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" align=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; =
+-webkit-text-size-adjust: 100%; border-collapse: collapse; mso-table-lspace=
+: 0; mso-table-rspace: 0;" class=3D"wrapto100pc">
+                <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">
+                    <td style=3D"border-top-width: 1px; border-top-color: #=
+e5e5e5; border-top-style: solid; -ms-text-size-adjust: 100%; -webkit-text-s=
+ize-adjust: 100%;">
+                       =20
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+    <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%=
+;">
+        <td valign=3D"top" align=3D"center" style=3D"-ms-text-size-adjust: =
+100%; -webkit-text-size-adjust: 100%; padding: 24px 0 0;">
+            <table width=3D"540" cellpadding=3D"0" cellspacing=3D"0" border=
+=3D"0" align=3D"center" style=3D"width: 540px; -ms-text-size-adjust: 100%; =
+-webkit-text-size-adjust: 100%; border-collapse: collapse; mso-table-lspace=
+: 0; mso-table-rspace: 0;" class=3D"wrapto100pc">
+                <tr style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">
+                    <td valign=3D"top" align=3D"center" style=3D"-ms-text-s=
+ize-adjust: 100%; -webkit-text-size-adjust: 100%; padding: 0;">
+                        <p style=3D"font-family: 'GuardianTextSans', Georgi=
+a, Arial, Helvetica, sans-serif; color: 000000; font-size: 12px; line-heigh=
+t: 16px; font-weight: 300; -ms-text-size-adjust: 100%; -webkit-text-size-ad=
+just: 100%; margin: 0;" class=3D"h8StyleMob dmodebg" align=3D"left">
+
+                            You are receiving this email to tell you about =
+Guardian products and further ways to support our independent journalism. I=
+f you no longer wish to receive emails like this, you can <a href=3D"https:=
+//ablink.email.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdDe=
+vU7uuHt6K_5zaO_ntyE7Unu01EppyvZHtvVGAYiib0cuXOo7mfzZMy8B0cFHt_OUnCly93TkC93=
+IZ9rHOnKsBymetS4YDK7LEHuFaF6TVLKsPTqZKIsBuTjCcIv2Zi71YcPmgcDT5OeHU9S1olupv7=
+q1cwE9qUH66-ODgLE7yjaJirRNvc-npmxFQxkF5c5GiQGTVOFI-n83yevCrqQx1Ppod4GrcHXE1=
+iacHvP1N8TXiNNKcuI1TluP4COXVMSV8a3lLzPKyatcORXjmOvKCPk2ROgd26PkqBpwnbUqOe3Q=
+PCGXa3pQ-bv6dn3W31On5J8WLj3MEPqRi8V66-2P-PlaChx_HxZZ_3zd2_WcVFBBexjQZJsTsFW=
+0shJ34t4DFyPVTM8yM/4wm/0CnwJcAnTw-noQXwncTlrw/h23/h001.ZazPE7leGPgOWbq5KR8o=
+ObiZjfWoSMaZ1g8QzrHNVXg" style=3D"font-family: 'GuardianTextSans', Georgia,=
+ Arial, Helvetica, sans-serif; color: #052962; font-weight: 700; text-decor=
+ation: none; -ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;" c=
+lass=3D"dmodebg"><u style=3D"-ms-text-size-adjust: 100%; -webkit-text-size-=
+adjust: 100%;">unsubscribe here</u></a>, or to stop receiving all emails fr=
+om the Guardian, you can do so by <a href=3D"https://ablink.email.theguardi=
+an.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls=
+5d_gmRqqpBq2-tz3oRz9kZd9RiMf9xnHHp043NFERO070hvPHK-EcGBEGKK-WLfTqSTzzh__Is4=
+o6N0WHiImFTKayk34LKwHH3w6hFMkF8mKQmCOz-4JRXTFKgRry-n2FTYyClqo4ZexsSOsOf9NMu=
+DQBmPH6V4EJj3QT4IFaZnstWmagfXoAMhePcX2BFr2etT4yNpKOY17cPCf7luvoyEklCsA/4wm/=
+0CnwJcAnTw-noQXwncTlrw/h24/h001.eOkxJx8OV-pWhNi_e9fByJwQ8SjRZ-HMUqa7ki01bBg=
+" style=3D"font-family: 'GuardianTextSans', Georgia, Arial, Helvetica, sans=
+-serif; color: #052962; font-weight: 700; text-decoration: none; -ms-text-s=
+ize-adjust: 100%; -webkit-text-size-adjust: 100%;" class=3D"dmodebg"><u sty=
+le=3D"-ms-text-size-adjust: 100%; -webkit-text-size-adjust: 100%;">logging =
+into your account</u></a> and managing your email preferences.  =20
+
+                          =20
+                            <br style=3D"-ms-text-size-adjust: 100%; -webki=
+t-text-size-adjust: 100%;"><br style=3D"-ms-text-size-adjust: 100%; -webkit=
+-text-size-adjust: 100%;">
+                            Guardian News &amp; Media Limited - a member of=
+ Guardian Media Group PLC. Registered Office: <a href=3D"https://ablink.ema=
+il.theguardian.com/ss/c/u001.SuMpm1IH9cIVBKyOtJ6VPWb-UyoRsRQMLuGvKj_cABfwoT=
+OEFlXF_oWDo2kJO3k_-qsMKQ28bdPsi3d6GpnVbM722YxcSaaezztFlfvapbia-PqZvM91jR6Ii=
+Moz5D33rNJAExYs06DKkpRDj1Qy3XdvnMtR4uSaJUfaBwVJKMhvB01Hy02FXh9EwD9T0LbWQg-c=
+0FLBqgc7JeDsTWX7LlYwvx5pztwOiVZ9-n8hYdgORJMbQyYFerNfZ-dktFfa/4wm/0CnwJcAnTw=
+-noQXwncTlrw/h25/h001.IxoUkg2gL8OdbShM2Tb4SS4RWwfVrIolYWtn7GF7QiM" style=3D=
+"font-family: 'GuardianTextSans', Georgia, Arial, Helvetica, sans-serif; co=
+lor: #052962; font-weight: 700; text-decoration: none; -ms-text-size-adjust=
+: 100%; -webkit-text-size-adjust: 100%;" class=3D"dmodebg">Kings Place, 90 =
+York Way, London N1 9GU</a>. Registered in England No. 908396
+                           =20
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+   =20
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<table align=3D"center" role=3D"presentation" width=3D"100%" cellpadding=3D=
+"0" cellspacing=3D"0" border=3D"0" style=3D"width: 100%; -ms-text-size-adju=
+st: 100%; -webkit-text-size-adjust: 100%; border-collapse: collapse; mso-ta=
+ble-lspace: 0; mso-table-rspace: 0;">
+</table>
+</div>
+</body>
+
+</html>
+
+--4483115719bcee8752d34f56622cea739a0494ee2688d3a5fcc2bf3ad3da--
