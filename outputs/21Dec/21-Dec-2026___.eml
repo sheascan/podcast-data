@@ -1,0 +1,924 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:3254:b0:322:ebb3:6db6 with SMTP id o20csp4342129lts;
+        Sun, 20 Dec 2026 09:05:16 -0800 (PST)
+X-Received: by 2002:a05:622a:4d4a:b0:536:6fc4:41fe with SMTP id d75a77b69052e-560669d23c3mr95092981cf.29.1797786316351;
+        Sun, 20 Dec 2026 09:05:16 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797786316; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aPYIMNProDxKYTmj74nR8aMQM+C9M4GmiXDNtDOWq91c50FBJBJ6Cd1snadNRMvj3F
+         NLbrOeLy62zMdT2FfIYJtPrcjVumXYZDc4x7HCu+S+1z869Zy41JMJX7AuIVkB7OHhsI
+         jvJkokfHQky64jxMwTzyhWXEVYmvKjcANynzbk1bVdq2tnj/BBRi0dn4MHawQ+3oovlE
+         jA6eAiUAEWrEIy/+Mc2nSe1qZjru4DFiRc4DEMIBOIi4FQXZPGGaGHmwLsQ+jqgkUuPd
+         bIPubjqnyqYo78mr7yKDAtWKTs3FTIUPSC08iOhdUaRkEXrlO++AluBsplMwdnVRlUcB
+         fauA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:sid:list-unsubscribe-post:list-unsubscribe:feedback-id:reply-to
+         :subject:message-id:mime-version:from:date:dkim-signature
+         :dkim-signature;
+        bh=C9trJ844eNu3sgNqI5h2TTz825L72K28Ipzv/kyca7E=;
+        fh=jrx+lUhO3s8RUxG4dyw+/qFPQymPln0RKxjtVH+hfbQ=;
+        b=bWCu8878nQQ3gov5t6c0l4yZRPLz0CkxVx2foQQyTWW2xEhg5le8kO3N08tKI5a1ch
+         /hHkyt4EGnmZKPNdJooUtZTqxN3S7sbP+HyE7IgQcoT8Bb59Qe5lHM6Fv19zgcOmmEjw
+         pf24FZ4bt3g9yiZaOb/9ADREaTNLy+kNtF8eEyPc7DnU4n6lcJNS/JbTPyDZrCNFfwCZ
+         sjWUFTT+ydoEfBfvM0IkBeuIJJfIEOX1NyzhDH5BJNeBHH3JX8tw20EdEigEiO5UA3Qm
+         5jQ3iWYmCLGjoEwZAQsFj/lhdPJ8MO8oB1B1UO81O5NT5F0Ud/ZE6QsuqSJPqbhGwegc
+         dFdg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=xKhTCgOh;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=Y9zChFVc;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+Return-Path: <bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com>
+Received: from o173.ptr3349.dupple.com (o173.ptr3349.dupple.com. [159.183.14.9])
+        by mx.google.com with ESMTPS id d75a77b69052e-5607814c0d0si21285161cf.135.2026.12.20.09.05.15
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 09:05:16 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) client-ip=159.183.14.9;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@dupple.com header.s=c12 header.b=xKhTCgOh;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=Y9zChFVc;
+       spf=pass (google.com: domain of bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com designates 159.183.14.9 as permitted sender) smtp.mailfrom="bounces+33663590-464d-mike.mcconigley=gmail.com@em5168.dupple.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=dupple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dupple.com;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=c12; t=1797786296;
+	bh=C9trJ844eNu3sgNqI5h2TTz825L72K28Ipzv/kyca7E=;
+	b=xKhTCgOhzyWo/Iqt4ZtLNwiTWKGTjVSDTGH4TyjJa3XN6sr/6C1JFfSj19M8x6Oia7s2
+	M1HgNNMr+hBIRMhrTawD6rvMMlEWHRCKGh29goYz1g28OcRh5tiJOS6vmqoO7oONEvgjhM
+	R09C4QVqYTLrZjxKESfgTcFP85SsnUJDxr+5QCp/GKcHak7//NySRy/Sbl3GkCFweIzagM
+	8mgDbDgUyqO+2MP2s4OvhM6wBKqPCOGnSYHDQ0XbxX2SWrRpZIvbU+AEbKpF1cg2roA67k
+	xyVVS4nmGu1k1isBICyzeChAW10/apjEd58TcKYrsYxPRvNEY5U1kDXjcHf+a4HA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:feedback-id:
+	list-unsubscribe:list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:
+	subject:to;
+	s=smtpapi; t=1797786296;
+	bh=C9trJ844eNu3sgNqI5h2TTz825L72K28Ipzv/kyca7E=;
+	b=Y9zChFVc6grPBvjT6UJ/EpKR5kvosX+wkXwNCpnm7AQjNA7yHWCVvuFTJvgEklk/c834
+	GTnB3iop4Suop0mtG9QjON5r98oYVvdqoSgh5V25aajp+Fk96fBz3ppoaWmK9LtVroFg7M
+	X2/e9Yu+OdSgpY+hN1Q8D3WJHHo4EPqV8=
+Received: by recvd-8cf98b765-dcjg7 with SMTP id recvd-8cf98b765-dcjg7-1-6B280AAB-3
+	2026-12-20 17:04:42.984602301 +0000 UTC m=+333617.738264204
+Received: from MzM2NjM1OTA (unknown)
+	by geopod-ismtpd-72 (SG) with HTTP
+	id hlTCh-r9SiusOUSAWb_mrQ
+	Sun, 20 Dec 2026 17:04:42.954 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=60a1433daf97a08d8b03071875837b9b3c5cf5ac167d0147dcb5dd96f742
+Date: Sun, 20 Dec 2026 17:04:56 +0000 (UTC)
+From: Techpresso <techpresso@dupple.com>
+Mime-Version: 1.0
+Message-ID: <hlTCh-r9SiusOUSAWb_mrQ@geopod-ismtpd-72>
+Subject: =?UTF-8?B?4piV77iP?= 5 things you could build this Sunday
+Reply-To: Techpresso <techpresso@dupple.com>
+Feedback-ID: 
+ =?us-ascii?Q?c474d873-e24e-4d27-8812-d73b9ac86e5c=3Anewsletter=3Ab6a4c1fc-1841-?=
+ =?us-ascii?Q?4a3f-940b-517d28802c88=3A4e135834b6572b1?=
+List-Unsubscribe:
+ <mailto:b6a4c1fc-1841-4a3f-940b-517d28802c88+7f1e699b-f828-4e39-b237-1956acec541c+c474d873-e24e-4d27-8812-d73b9ac86e5c+se74e001d62dfa907f8bc2b43@unsub.beehiiv.com>,
+ <https://archive.techpresso.co/unsubscribe/eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ0b2tlbl90eXBlIjoic3Vic2NyaWJlcl91bnN1YnNjcmliZSIsInN1YnNjcmliZXJfaWQiOiI3ZjFlNjk5Yi1mODI4LTRlMzktYjIzNy0xOTU2YWNlYzU0MWMiLCJwdWJsaWNhdGlvbl9pZCI6ImI2YTRjMWZjLTE4NDEtNGEzZi05NDBiLTUxN2QyODgwMmM4OCIsInBvc3RfaWQiOiJjNDc0ZDg3My1lMjRlLTRkMjctODgxMi1kNzNiOWFjODZlNWMiLCJsYXN0X3Jlc291cmNlX2d1aWQiOiJQb3N0OmM0NzRkODczLWUyNGUtNGQyNy04ODEyLWQ3M2I5YWM4NmU1YyJ9.q_H0t6UPUE1xJET0gEK7zKXQymGzvrzqMDE_97Nun4Q>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+sId: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-beehiiv-ids: 
+ =?us-ascii?Q?{=22account=5Fname=22=3A=22https=3A=2F=2Farchive=2Etechpresso=2Eco=2F=22=2C=22campaign=5Fid=22?=
+ =?us-ascii?Q?=3A=22c474d873-e24e-4d27-8812-d73b9ac86e5c=22?=
+ =?us-ascii?Q?=2C=22category=22=3A=22newsletter=22=2C=22email=5Fgenerat?=
+ =?us-ascii?Q?ed=5Fat=22=3A1797786282=2C=22user=5Fid=22=3A=22b6a4c1fc-1?=
+ =?us-ascii?Q?841-4a3f-940b-517d28802c88=22}?=
+x-beehiiv-type: newsletter
+x-list-id: b6a4c1fc-1841-4a3f-940b-517d28802c88
+x-list-owner: <mailto:techpresso@dupple.com>
+x-newsletter: 
+ https://archive.techpresso.co/p/5-things-you-could-build-this-sunday
+x-newsletter-id: https://archive.techpresso.co/
+x-newsletter-signup: https://archive.techpresso.co/subscribe
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ENpDAl9abzC4gkP=2Fwdc9sdMX7F7Sf0gsOJFAPB+ShOHY2Na645FkSqc7s0?=
+ =?us-ascii?Q?6vmMrllPpdt1pwhF+JYpDE6qNivlF7efwoTAYC8?=
+ =?us-ascii?Q?BDTC0ftfOV5YZgvcFSihTd65C=2FprEPS3atUV+He?=
+ =?us-ascii?Q?k7TIgeCKnnh92oRAhc4LESe2OjumjYiIIACnBCZ?=
+ =?us-ascii?Q?JVkIaQfklUSPRm6Mv8H8ootW0S8YgzkRShlMPSZ?=
+ =?us-ascii?Q?fG2xxSY787xcbEP+hQC2qk2voFF0lxQm7PT7YRj?= =?us-ascii?Q?tsPI?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprD1ZcmFObA4po1bG?=
+ =?us-ascii?Q?aUE6gycFEDRSMl8IKGiEeWnjXxoKIxR0adwO8+n?=
+ =?us-ascii?Q?96JKysxjaaTDh9MC8GVxb7NFahsSNrM4SIGQ2b5?=
+ =?us-ascii?Q?qj78EYXut0qVbv2DwfLBH8N0rMYdyhEb+Ku3DsE?=
+ =?us-ascii?Q?LHiKLYfTcpjdAxNuRfnZK=2Fx7DC=2F1y6FpTz99YzA?=
+ =?us-ascii?Q?wxmub3ilcPxXVpNpoKQ0vqrWLXCIWCJfCa6KYrz?=
+ =?us-ascii?Q?FUtCK0254=2FSehYnLW+ijXjAdo2sCMn1OwtKyOjU?=
+ =?us-ascii?Q?Rb79QWepH3+i30GwP4vxuOX+A2Cqzlod=2F17sqeE?=
+ =?us-ascii?Q?IC5YeThCImyq+cjHXKIde2CXsh=2F3p6OM+mybMMp?=
+ =?us-ascii?Q?TspBg57o1MG6x9sNw2f1YrhqYZZf=2F7wwmvVpIXk?=
+ =?us-ascii?Q?n2ckUTjdhLCVgO3ORW4UbaUCXe6MHiqyPUFqek9?=
+ =?us-ascii?Q?Ezv3DG5WePCSyVrn2Y8Xyq7O2wv=2FJDMUxZJ70xU?=
+ =?us-ascii?Q?hqig8XgFaMWXaniRsDqzfDbPRM?=
+To: "mike.mcconigley@gmail.com" <mike.mcconigley@gmail.com>
+X-Entity-ID: u001.pDaU04KXtP4jR7IszE/fPA==
+
+--60a1433daf97a08d8b03071875837b9b3c5cf5ac167d0147dcb5dd96f742
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/ceb9e7fb-840e-4=
+0fe-be88-336e6045da9f/image.png?t=3D1761918072)
+Caption:=20
+
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/9d956679-9dc1-4=
+4c7-9e10-7841b93874f5/43c61b5f-d3a5-4458-97ef-ebceaedc1ce3.png?t=3D17975072=
+77) [Together with SerpApi]
+Follow image link: (https://serpapi.com/techpresso)
+Caption:=20
+
+----------
+View image: (https://media.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,forma=
+t=3Dauto,onerror=3Dredirect,quality=3D80/uploads/asset/file/ef128aef-5d2f-4=
+189-b4ef-73b9c3e1a232/Banner_Techpresso_com_novo_slogan.png?t=3D1797511721)
+Caption:=20
+
+    =20
+
+Hi there,
+
+   =20
+
+Quick one for your Sunday. What's the last idea you dropped because getting=
+ the data was too much work?
+
+   =20
+
+A tracker for flight prices, maybe. Or a bot that pings you when the right =
+job opens. The idea takes five minutes. Then the weekend goes into writing =
+a scraper, and by Tuesday the site changes its layout and your project is d=
+ead.
+
+   =20
+
+## **What you could build today**
+
+   =20
+
+[SerpApi](https://serpapi.com/techpresso) gives you live data from across t=
+he web through **200+ APIs** and one API key, so you can skip the scraper a=
+nd go straight to the fun part:
+
+    =20
+
+* =E2=9C=88=EF=B8=8F **A fare watcher** that pings you when flights to Toky=
+o drop. [Google Flights API =E2=86=92](https://serpapi.com/google-flights-a=
+pi)
+
+* =F0=9F=8F=A8 **A cheap-night finder** that shows hotel rates day by day, =
+so you know which weekend to book. [Hotels Price Calendar API =E2=86=92](ht=
+tps://serpapi.com/google-hotels-price-calendar-api)
+
+* =F0=9F=8F=A0 **A rent radar** for that neighborhood you keep scrolling at=
+ 11pm. [Realtor.com Search API =E2=86=92](https://serpapi.com/realtor-searc=
+h-api)
+
+* =F0=9F=9B=92 **A price tracker** for the thing that's been sitting in you=
+r cart since Black Friday. [Google Shopping API =E2=86=92](https://serpapi.=
+com/google-shopping-api)
+
+* =F0=9F=92=BC **A job alert** that sends you new openings, filtered your w=
+ay, so you can stop refreshing five tabs. [Indeed Jobs API =E2=86=92](https=
+://serpapi.com/indeed-jobs-api)
+
+    =20
+
+## **Where it usually breaks**
+
+    =20
+
+Scraping looks easy until it isn't. CAPTCHAs, blocked IPs, proxies, and par=
+sers that fall over the day a page changes. SerpApi deals with that part an=
+d sends back clean, structured data. **No scrapers, no parsing, no maintena=
+nce.**
+
+     =20
+
+## **Building with AI agents?**
+
+    =20
+
+Your agent is only as good as what it can see. The [Extract API](https://se=
+rpapi.com/techpresso-extract-api) turns a public webpage into clean Markdow=
+n with a single call, and it can crawl a whole site too. Drop it straight i=
+nto your RAG pipeline.
+
+     =20
+
+## **Start this afternoon**
+
+      =20
+
+The free plan gives you **250 searches every month, no credit card needed**=
+. That's plenty to get a first version running before Monday.
+
+     =20
+
+[**=E2=86=92 Try SerpApi for free**](https://serpapi.com/techpresso)
+
+       =20
+
+Got a friend who keeps saying "someone should build that"? Forward them thi=
+s one.
+
+     =20
+
+Louis, Laura & the =E2=98=95=EF=B8=8F **Techpresso** team
+
+
+----------
+
+
+
+=20
+
+
+=E2=80=94=E2=80=94=E2=80=94
+
+You are reading a plain text version of this post. For the best experience,=
+ copy and paste this link in your browser to view the post online:
+https://archive.techpresso.co/p/5-things-you-could-build-this-sunday
+
+--60a1433daf97a08d8b03071875837b9b3c5cf5ac167d0147dcb5dd96f742
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html><html lang=3D"en" xmlns=3D"http://www.w3.org/1999/xhtml" xml=
+ns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com=
+:office:office" style=3D"font-size:16px;"><head></head><head><meta charset=
+=3D"utf-8"/><!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=
+=3D"IE=3Dedge"/><!--<![endif]--><meta name=3D"viewport" content=3D"width=3D=
+device-width,initial-scale=3D1"/><meta name=3D"x-apple-disable-message-refo=
+rmatting"/><meta name=3D"format-detection" content=3D"telephone=3Dno,addres=
+s=3Dno,email=3Dno,date=3Dno,url=3Dno"/><meta name=3D"color-scheme" content=
+=3D"light"/><meta name=3D"supported-color-schemes" content=3D"light"/><titl=
+e>=E2=98=95=EF=B8=8F 5 things you could build this Sunday</title><!--[if ms=
+o]><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:Pixel=
+sPerInch></o:OfficeDocumentSettings></xml><![endif]--><style>
+  :root { color-scheme: light; supported-color-schemes: light; }
+  body { margin: 0; padding: 0; min-width: 100%!important; -ms-text-size-ad=
+just: 100% !important; -webkit-transform: scale(1) !important; -webkit-text=
+-size-adjust: 100% !important; -webkit-font-smoothing: antialiased !importa=
+nt; }
+  .body { word-wrap: normal; word-spacing:normal; }
+  table.mso { width: 100%; border-collapse: collapse; padding: 0; table-lay=
+out: fixed; }
+  img { border: 0; outline: none; }
+  table {  mso-table-lspace: 0px; mso-table-rspace: 0px; }
+  td, a, span {  mso-line-height-rule: exactly; }
+  #root [x-apple-data-detectors=3Dtrue],
+  a[x-apple-data-detectors=3Dtrue],
+  #MessageViewBody a { color: inherit !important; text-decoration: inherit =
+!important; font-size: inherit !important; font-family: inherit !important;=
+ font-weight: inherit !important; line-height: inherit !important; }
+  span.MsoHyperlink { color: inherit !important; mso-style-priority: 99 !im=
+portant; }
+  span.MsoHyperlinkFollowed { color: inherit !important; mso-style-priority=
+: 99 !important; }
+  .a { background-color:#f4f7fa; }
+  .b { background-color:#ffffff; }
+  .c  { background-color:#ffffff; }
+ =20
+ =20
+ =20
+ =20
+ =20
+ =20
+  h1, h1 a, h2, h2 a, h3, h3 a, h4, h4 a, h5, h5 a, h6, h6 a, ul, li, ol, p=
+, p a { margin: 0;padding: 0; }
+ =20
+  h2 { font-family:'Merriweather','DejaVu Serif',Georgia,serif;font-weight:=
+400;font-size:20px;color:#000000;line-height:1.5;padding-bottom:0px;padding=
+-top:0px;mso-margin-top-alt:0px;mso-margin-bottom-alt:0px }
+ =20
+ =20
+ =20
+ =20
+  p { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,sans-seri=
+f;font-weight:400;color:#000000;font-size:16px;line-height:1.5;padding-bott=
+om:0px;padding-top:0px;mso-margin-top-alt:0px;mso-margin-bottom-alt:0px; }
+  p a, .e a, ul a, li a, .h a, .h2 a, .h3 a { word-break:break-word;color:#=
+3A2CFD !important;text-decoration:underline;text-decoration-color:#3A2CFD; =
+}
+ =20
+ =20
+  p span[style*=3D"font-size"] { line-height: 1.6; }
+  .f p { font-size:12px;line-height:15px;color:#000000;padding:0;mso-margin=
+-top-alt:0px;mso-margin-bottom-alt:0px; }
+  .f p a { color:#000000 !important; }
+  .f p a, .i p a, .i2 p a, .i3 p a, .h p a, .h2 p a, .h3 p a { text-decorat=
+ion:underline; }
+ =20
+ =20
+ =20
+  .w p { font-size:12px;line-height:15px;font-weight:400;color:#979797; }
+  .w p a { text-decoration: underline !important;color:#979797 !important; =
+}
+  ul { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,sans-ser=
+if;margin:0px 0px 0px 25px !important;padding:0px !important;color:#000000;=
+line-height:24px;list-style-type:disc !important;font-size:16px; }
+  ul > li { font-family:'Inter',-apple-system,BlinkMacSystemFont,Roboto,san=
+s-serif;margin:10px 0px 0px 0px !important;padding: 0px 0px 0px 0px !import=
+ant; color: #000000; }
+ =20
+  li > p, li p { font-family:'Inter',-apple-system,BlinkMacSystemFont,Robot=
+o,sans-serif;font-size:16px;font-weight:400;line-height:24px;padding:0px;ms=
+o-margin-top-alt:0px;mso-margin-bottom-alt:0px; }
+  li.listItem p { word-break:break-word; }
+  .copyright a {color: inherit !important; text-decoration: none !important=
+; font-size: inherit !important; font-family: inherit !important; font-weig=
+ht: inherit !important; line-height: inherit !important;}
+ =20
+  @media only screen and (max-width:667px) {
+    .aa, .w100pc { width: 100% !important; }
+    .bb, .bb td { max-width: 100% !important; }
+    .bb img { max-width: 100% !important; height: auto !important; }
+    .dd { overflow-wrap: break-word !important; }
+   =20
+    .ee { padding-top:10px !important;padding-bottom:10px !important; }
+    .mob-stack {width:100% !important;display:block !important;}
+    .mob-w-full {width:100% !important;}
+   =20
+   =20
+   =20
+   =20
+    .bodyWrapper { padding:5px 4px 5px 4px !important; }
+   =20
+  }
+  @media screen and (max-width: 480px) {
+    u + .a .gg { width: 100% !important; width: 100vw !important; }
+  }
+    #header td {
+padding: 0 !important;
+}
+
+.bodyWrapper .f {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+        html,
+        body,
+        .document {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+           =20
+            text-rendering: optimizeLegibility;
+        }
+
+        li {
+            margin-top: 7.5px;
+            margin-bottom: 5px;
+        }
+
+        ul,
+        ol {
+            margin-left: 5px;
+            padding-left: 0;
+
+        }
+
+        img {
+            border: 0;
+            outline: none;
+            text-decoration: none;
+            -ms-interpolation-mode: bicubic;
+        }
+
+        table,
+        td {
+           =20
+           =20
+        }
+
+        body,
+        table,
+        td,
+        a {
+            -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        p {
+            margin: 0;
+        }
+
+        /* iOS BLUE LINKS */
+        a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* ANDROID CENTER FIX */
+        div[style*=3D"margin: 16px 0;"] {
+            margin: 0 !important;
+        }
+
+        /* MEDIA QUERIES */
+
+        @media only screen and (max-width: 640px) {
+            #pad-mobile {
+                display: block !important;
+            }
+
+            #pad-desktop {
+                display: none !important;
+            }
+        }
+
+        @media all and (max-width:639px) {
+            .wrapper {
+                width: 100% !important;
+                border: none !important;
+            }
+
+            .container {
+                width: 100% !important;
+                min-width: 100% !important;
+                padding: 0 !important;
+            }
+
+            .row {
+                padding-left: 20px !important;
+                padding-right: 20px !important;
+            }
+
+            .col-mobile {
+                width: 20px !important;
+            }
+
+            .col {
+                display: block !important;
+                width: 100% !important;
+            }
+
+            .mobile-center {
+                text-align: center !important;
+                float: none !important;
+            }
+
+            .mobile-mx-auto {
+                margin: 0 auto !important;
+                float: none !important;
+            }
+
+            .mobile-left {
+                text-align: center !important;
+                float: left !important;
+            }
+
+            .img {
+                width: 100% !important;
+                height: auto !important;
+            }
+
+            .ml-btn {
+                width: 100% !important;
+                max-width: 100% !important;
+            }
+
+            *[class=3D"mobileOff"] {
+                width: 0px !important;
+                display: none !important;
+            }
+
+            *[class*=3D"mobileOn"] {
+                display: block !important;
+                max-height: none !important;
+            }
+
+            .mlContentTable {
+                width: 100% !important;
+                min-width: 10% !important;
+                margin: 0 !important;
+                float: none !important;
+            }
+
+            .mlContentButton a {
+                display: block !important;
+                width: auto !important;
+            }
+
+            .mlContentOuter {
+                padding-bottom: 0px !important;
+                padding-left: 15px !important;
+                padding-right: 15px !important;
+                padding-top: 0px !important;
+            }
+
+            .mlContentSurvey {
+                float: none !important;
+                margin-bottom: 10px !important;
+                width: 100% !important;
+            }
+
+            .multiple-choice-item-table {
+                width: 100% !important;
+                margin-bottom: 20px !important;
+                min-width: 10% !important;
+                float: none !important;
+            }
+        }
+       =20
+
+        @media screen {
+            body {
+                font-family: 'Inter', sans-serif;
+            }
+        }
+</style><!--[if mso]><style type=3D"text/css">
+    h1, h2, h3, h4, h5, h6 {font-family: Arial, sans-serif !important;}
+    body, table, td, p, a, span {font-family: Arial, sans-serif !important;=
+}
+    sup { font-size: 100% !important;vertical-align: .5em !important;mso-te=
+xt-raise: -1.5% !important;line-height: 0 !important; }
+    ul { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ul li { margin-left: 0px !important; mso-special-format: decimal; }
+    ol { margin-left:0px !important; margin-right:10px !important; margin-t=
+op:20px !important; margin-bottom:20px !important; }
+    ol li { margin-left: 0px !important; mso-special-format: decimal; }
+    li.listItem { margin-left:15px !important; margin-top:0px !important; }
+    li.listItem p { mso-line-height-alt:150.0%; }
+    .paddingDesktop { padding: 10px 0 !important; }
+    .edm_outlooklist { margin-left: -20px !important; }
+    .embedImage { display:none !important; }
+</style><![endif]--><!-- __merge_tags_in_links__ --><style>
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDr3ic=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:4=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmT=
+CUG35AvE.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:normal;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4D0qyriQwlOrhSvowK_l5UcA6zuSYEqOzpPe3HOZJ5eX1WtLaQwmYiScCmDxhtNOKl8yDrOSA=
+aGl31.woff2') format('woff2')}
+      @font-face{font-family:'Merriweather';font-style:italic;font-weight:7=
+00;font-display:swap;src:url('https://fonts.gstatic.com/s/merriweather/v33/=
+u-4B0qyriQwlOrhSvowK_l5-eTxCVx0ZbwLvKH2Gk9hLmp0v5yA-xXPqCzLvPee1XYk_XSf-FmQ=
+lV235AvE.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyeAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:100;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dpRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:200;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuOKfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:300;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTch9tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:400;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc2dtRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:500;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTc69tRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:600;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcB9xRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:700;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcPtxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:800;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTcWdxRhJWF.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCO3FwrK3iLTe=
+HuS_nVMrMxCp50SjIw2boKoduKmMEVuBWYAZFhiA.woff2') format('woff2')}
+      @font-face{font-family:'Inter';font-style:italic;font-weight:900;font=
+-display:swap;src:url('https://fonts.gstatic.com/s/inter/v20/UcCM3FwrK3iLTc=
+vneQg7Ca725JhhKnNqk4j1ebLhAm8SrXTccNxRhJWF.woff2') format('woff2')}
+</style></head><body class=3D"a" style=3D"margin:0px auto;padding:0px;word-=
+wrap:normal;word-spacing:normal;background-color:#f4f7fa;"><div role=3D"art=
+icle" aria-roledescription=3D"email" aria-label=3D"email_name" lang=3D"en" =
+style=3D"font-size:1rem"><div style=3D"display:none;max-height:0px;overflow=
+:hidden;"> Fare alerts, a rent radar, job pings: one API key and 250 free s=
+earches a month. &#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;=
+&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#1=
+60;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;=
+&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#82=
+04;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&=
+#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#16=
+0;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&=
+#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#820=
+4;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#=
+8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160=
+;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#=
+160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204=
+;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8=
+204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;=
+&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#1=
+60;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;=
+&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#8204;&#160;&#82=
+04;&#160;&#8204;&#160;&#8204;&#160;&#8204; </div><table role=3D"none" width=
+=3D"100%" border=3D"0" cellspacing=3D"0" align=3D"center" cellpadding=3D"0"=
+ class=3D"gg"><tr><td align=3D"center" valign=3D"top"><table role=3D"none" =
+width=3D"670" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"aa"=
+ style=3D"width:670px;table-layout:fixed;"><tr><td class=3D"bodyWrapper" al=
+ign=3D"center" valign=3D"top" style=3D"padding:5px 5px 5px 5px;"><table rol=
+e=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" =
+align=3D"center"><tr><td align=3D"center" valign=3D"top" style=3D"border-wi=
+dth:1px 1px 0px 1px;border-style: solid; border-color: #e2e2e2;border-radiu=
+s:10px 10px 0px 0px;background-color:#ffffff;" class=3D"c"><table role=3D"n=
+one" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=
+=3D"center"><tr id=3D"header"><td style=3D"padding:0px 5px 0px 5px;"><div s=
+tyle=3D"padding-top:0px;padding-right:0px;padding-bottom:0px;padding-left:0=
+px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center"><tr><td class=3D"f" align=3D"right" valign=
+=3D"top"><p> &nbsp; <a data-read-online-tooltip=3D"true" href=3D"https://el=
+ink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn4SqdyL9PaF5Rj0=
+fcChD0y_z8cs-VDXdY4d_cx3TygdwtRZ-wzQZDeyHCd2mlaEjQ4kwoEUTV-ePj_qUuiY1xXtv3F=
+6EGjAtlZclFQqHzJL4W8O20sxXnaGlaexmlpH84UgEIrnCCno/4wq/hYjpxP0iTg-CMB7HljvYZ=
+A/h0/h001._Dx0uv4rNipo8yijNzohtrdR5ulJlSky7ASIBGwET9w">Read online</a></p><=
+/td></tr><tr><td style=3D"line-height:0;"><div data-open-tracking=3D"true">=
+ <img src=3D"https://elink640.dupple.com/ss/o/u001.kx4FDdYgvRFCigX2_M8XKA/4=
+wq/hYjpxP0iTg-CMB7HljvYZA/ho.gif" alt=3D"" width=3D"1" height=3D"1" border=
+=3D"0" style=3D"height:1px !important;width:1px !important;border-width:0 !=
+important;margin-top:0 !important;margin-bottom:0 !important;margin-right:0=
+ !important;margin-left:0 !important;padding-top:0 !important;padding-botto=
+m:0 !important;padding-right:0 !important;padding-left:0 !important;"/> </d=
+iv></td></tr></table></div></td></tr><tr id=3D"content-blocks"><td class=3D=
+"email-card-body" align=3D"center" valign=3D"top" style=3D"padding-bottom:0=
+px;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" align=3D"center"><tr><td class=3D"dd" align=3D"left" style=
+=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso=
+-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td alig=
+n=3D"center" valign=3D"top" style=3D"padding-bottom:0px;padding-left:5px;pa=
+dding-right:5px;padding-top:0px; " class=3D"dd"><table role=3D"none" border=
+=3D"0" cellspacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"margin:0 a=
+uto 0 auto;"><tr><td align=3D"center" valign=3D"top" class=3D"bb" style=3D"=
+width:260px;"><img src=3D"https://media.beehiiv.com/cdn-cgi/image/fit=3Dsca=
+le-down,format=3Dauto,onerror=3Dredirect,quality=3D80,width=3D1920,height=
+=3D3840/uploads/asset/file/ceb9e7fb-840e-40fe-be88-336e6045da9f/image.png?t=
+=3D1761918072" alt=3D"" height=3D"auto" width=3D"260" style=3D"display:bloc=
+k;width:100%;" border=3D"0"/></td></tr></table></td></tr><tr><td align=3D"c=
+enter" valign=3D"top" style=3D"padding-bottom:0px;padding-left:5px;padding-=
+right:5px;padding-top:0px; " class=3D"dd"><table role=3D"none" border=3D"0"=
+ cellspacing=3D"0" cellpadding=3D"0" class=3D"bb" style=3D"margin:0 auto 0 =
+auto;"><tr><td align=3D"center" valign=3D"top" class=3D"bb" style=3D"width:=
+260px;"><a href=3D"https://elink640.dupple.com/ss/c/u001.Sll-WiRclj5nwkRHzE=
+Ts8LGTkSRx5dD62SyAz3Oe3oTms3qhQMEUJCPhwPEY7rfKk4dBLt8kVrL236jJhPFrNKn-X40HO=
+hiyZKYo3Y8a-xeqXFJQ8FVO7560ClYBlLe6/4wq/hYjpxP0iTg-CMB7HljvYZA/h1/h001.ITfX=
+B7fbNyoBw11enyW66sZ_wTl_Tf93oxawhIRyW7k" rel=3D"noopener noreferrer nofollo=
+w" style=3D"text-decoration:none;" target=3D"_blank"><img src=3D"https://me=
+dia.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,onerror=3Dredi=
+rect,quality=3D80,width=3D1920,height=3D3840/uploads/asset/file/9d956679-9d=
+c1-44c7-9e10-7841b93874f5/43c61b5f-d3a5-4458-97ef-ebceaedc1ce3.png?t=3D1797=
+507277" alt=3D"Together with SerpApi" height=3D"auto" width=3D"260" style=
+=3D"display:block;width:100%;" border=3D"0"/></a></td></tr></table></td></t=
+r><tr><td><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0=
+" cellpadding=3D"0" style=3D""><tr><td bgcolor=3D"transparent" style=3D"bac=
+kground-color:transparent;padding:50.0px 0px 15.0px 0px;box-sizing:border-b=
+ox;"><table role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cel=
+lpadding=3D"0" style=3D"table-layout:fixed;"><tr><td width=3D"40" style=3D"=
+line-height:1px;font-size:1px;width:40px;"> &nbsp; </td><td><table role=3D"=
+none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" style=
+=3D"table-layout:fixed;"><tr><td align=3D"center" valign=3D"top" style=3D"p=
+adding-bottom:0px;padding-left:5px;padding-right:5px;padding-top:0px; " cla=
+ss=3D"dd"><table role=3D"none" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" class=3D"bb" style=3D"margin:0 auto 0 auto;"><tr><td align=3D"center=
+" valign=3D"top" class=3D"bb" style=3D"width:570px;"><img src=3D"https://me=
+dia.beehiiv.com/cdn-cgi/image/fit=3Dscale-down,format=3Dauto,onerror=3Dredi=
+rect,quality=3D80,width=3D1920,height=3D3840/uploads/asset/file/ef128aef-5d=
+2f-4189-b4ef-73b9c3e1a232/Banner_Techpresso_com_novo_slogan.png?t=3D1797511=
+721" alt=3D"" height=3D"auto" width=3D"570" style=3D"display:block;width:10=
+0%;" border=3D"0"/></td></tr></table></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td clas=
+s=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break=
+:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Hi there, </p></td>=
+</tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-alig=
+n:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =
+=C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0=
+px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-height-=
+alt:150.0%;"> Quick one for your Sunday. What&#39;s the last idea you dropp=
+ed because getting the data was too much work? </p></td></tr><tr><td class=
+=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:=
+break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr=
+><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:le=
+ft;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> A trac=
+ker for flight prices, maybe. Or a bot that pings you when the right job op=
+ens. The idea takes five minutes. Then the weekend goes into writing a scra=
+per, and by Tuesday the site changes its layout and your project is dead. <=
+/p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;t=
+ext-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.=
+0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" valign=3D"to=
+p" style=3D"color:#000000;font-weight:400;padding:0px 0px;text-align:left;"=
+><h2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:150.0%;"><b=
+>What you could build today</b></h2></td></tr><tr><td class=3D"dd" align=3D=
+"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p =
+style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=
+=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:=
+break-word;"><p style=3D"mso-line-height-alt:150.0%;"><a href=3D"https://el=
+ink640.dupple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8LGTkSRx5dD62SyAz3Oe3oT6ZcM=
+QQftgqyicl40OQJP6KAehvVKk8l9ROxZrOwrQjuZXvVJ25ZaZiPV6tjDpd7D4K_8x9YxOknVGYl=
+dBziBk/4wq/hYjpxP0iTg-CMB7HljvYZA/h2/h001.__-ObCDftcDAbHivgg0pn-3tVPMJv8B8M=
+mTgYQO9NrM">SerpApi</a> gives you live data from across the web through <b>=
+200+ APIs</b> and one API key, so you can skip the scraper and go straight =
+to the fun part: </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D=
+"padding:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-li=
+ne-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td style=3D"padding:2px 0=
+px 2px 0px;" class=3D"ee"><div style=3D"margin-left:0;" class=3D"edm_outloo=
+klist"><ul style=3D"font-weight:400;list-style-type:disc;margin-bottom:12px=
+ !important;margin-top:12px !important;padding:0;"><li class=3D"listItem ul=
+text"><p style=3D"text-align:left;"> =E2=9C=88=EF=B8=8F <b>A fare watcher</=
+b> that pings you when flights to Tokyo drop. <a href=3D"https://elink640.d=
+upple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8IfQHZkrTUG2_jj-VxG55pUAuPo8uARrku-=
+HiTFvcBm5cLPzNkQ_RkhALg2zt7rU11CZEeXzvkcWznIdklzp9-4j4TLDglsgE6p9sqTwJ3Jp/4=
+wq/hYjpxP0iTg-CMB7HljvYZA/h3/h001.ujWKof8EkXPlpDGMPWcHGoKjfo9vWUo2oty41z3l9=
+7s">Google Flights API =E2=86=92</a></p></li><li class=3D"listItem ultext">=
+<p style=3D"text-align:left;"> =F0=9F=8F=A8=C2=A0<b>A cheap-night finder</b=
+> that shows hotel rates day by day, so you know which weekend to book. <a =
+href=3D"https://elink640.dupple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8IfQHZkrT=
+UG2_jj-VxG55pUvqJQ8lILnlNpgoQ7thdnC4Dj71yqhw1_eyRgts5mq7zs68PGMo9r2R2H21BT9=
+1O_4pC9xvXFfNn2GGvI7r30y5_tm_wRaCzwi2WDlJ8Bq9g/4wq/hYjpxP0iTg-CMB7HljvYZA/h=
+4/h001.luLDLPu2yYhRDGlIbcbiTYN7hzEmFEofXuBngjNquTs">Hotels Price Calendar A=
+PI =E2=86=92</a></p></li><li class=3D"listItem ultext"><p style=3D"text-ali=
+gn:left;"> =F0=9F=8F=A0 <b>A rent radar</b> for that neighborhood you keep =
+scrolling at 11pm. <a href=3D"https://elink640.dupple.com/ss/c/u001.Sll-WiR=
+clj5nwkRHzETs8NtnVzJqDmsFH7naeH4GR-0ZUiudKq0wVud5U4EZJae9QDWrBIk9-hclDgymfB=
+rO1JV33Nn9QN-0v1XEbaJyBhmLOTwjxqHfh6m8O709xTmJ/4wq/hYjpxP0iTg-CMB7HljvYZA/h=
+5/h001.LWDj0KL03kwbZ4FWPpg2nepRuhtZ6IkUxySnu8Mec_Q">Realtor.com Search API =
+=E2=86=92</a></p></li><li class=3D"listItem ultext"><p style=3D"text-align:=
+left;"> =F0=9F=9B=92=C2=A0<b>A price tracker</b> for the thing that&#39;s b=
+een sitting in your cart since Black Friday. <a href=3D"https://elink640.du=
+pple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8IfQHZkrTUG2_jj-VxG55pXqvSwWBl604pHv=
+S0-kidXPlXDUs3Olc0AG57FA2LbSUFjPG9Pi-r3rA-Fs5UtuHCuWguEg0TYsMAXa4stN_PRc/4w=
+q/hYjpxP0iTg-CMB7HljvYZA/h6/h001.FhebsyVHt-0gy3HaUQc1CzwuM5WyRkZ5ceeOcO1z4h=
+w">Google Shopping API =E2=86=92</a></p></li><li class=3D"listItem ultext">=
+<p style=3D"text-align:left;"> =F0=9F=92=BC=C2=A0<b>A job alert</b> that se=
+nds you new openings, filtered your way, so you can stop refreshing five ta=
+bs. <a href=3D"https://elink640.dupple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8K=
+nQWlPskUDS2C-SFp-Q1B8zh62gSOHm8XzWd1aPjFrIte6rEnSNAjLBHhxBDNKefHYd5EQadS5ur=
+xYmVSHPTeO7tpMdo10elFxZej-IjuSx/4wq/hYjpxP0iTg-CMB7HljvYZA/h7/h001.oQjKwgGx=
+G2OSqhmbg8z8pB7HP-IO74hj3C6Zjfeof0k">Indeed Jobs API =E2=86=92</a></p></li>=
+</ul></div></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0=
+px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-height-=
+alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" vali=
+gn=3D"top" style=3D"color:#000000;font-weight:400;padding:0px 0px;text-alig=
+n:left;"><h2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:150=
+.0%;"><b>Where it usually breaks</b></h2></td></tr><tr><td class=3D"dd" ali=
+gn=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;=
+"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td cl=
+ass=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-bre=
+ak:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Scraping looks ea=
+sy until it isn&#39;t. CAPTCHAs, blocked IPs, proxies, and parsers that fal=
+l over the day a page changes. SerpApi deals with that part and sends back =
+clean, structured data. <b>No scrapers, no parsing, no maintenance.</b></p>=
+</td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text=
+-align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;=
+"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" valign=3D"top" =
+style=3D"color:#000000;font-weight:400;padding:0px 0px;text-align:left;"><h=
+2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:150.0%;"><b>Bu=
+ilding with AI agents?</b></h2></td></tr><tr><td class=3D"dd" align=3D"left=
+" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p style=
+=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd"=
+ align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-w=
+ord;"><p style=3D"mso-line-height-alt:150.0%;"> Your agent is only as good =
+as what it can see. The <a href=3D"https://elink640.dupple.com/ss/c/u001.Sl=
+l-WiRclj5nwkRHzETs8LGTkSRx5dD62SyAz3Oe3oTetR3axTN-dudu697jZ96W8DL2_XrGfqDdl=
+KjPDHiSloxneL6uhwIV65jFJGm9YbbfTdqf_escrvtBe9Gpd0z4CK-xb7PhH6IYgSoVaqYQIg/4=
+wq/hYjpxP0iTg-CMB7HljvYZA/h8/h001.BEMjLSw_-YxNUO81mNVtaDyjLUy3iKpEcOD-5_vV3=
+OA">Extract API</a> turns a public webpage into clean Markdown with a singl=
+e call, and it can crawl a whole site too. Drop it straight into your RAG p=
+ipeline. </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding=
+:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-heigh=
+t-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" va=
+lign=3D"top" style=3D"color:#000000;font-weight:400;padding:0px 0px;text-al=
+ign:left;"><h2 style=3D"color:#000000;font-weight:400;mso-line-height-alt:1=
+50.0%;"><b>Start this afternoon</b></h2></td></tr><tr><td class=3D"dd" alig=
+n=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"=
+><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td cla=
+ss=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-brea=
+k:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> The free plan give=
+s you <b>250 searches every month, no credit card needed</b>. That&#39;s pl=
+enty to get a first version running before Monday. </p></td></tr><tr><td cl=
+ass=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-bre=
+ak:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td><=
+/tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align=
+:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"><a h=
+ref=3D"https://elink640.dupple.com/ss/c/u001.Sll-WiRclj5nwkRHzETs8LGTkSRx5d=
+D62SyAz3Oe3oTc-2jECr_dIIaU_vbbiHHDS2gqfiSTPk_5xYPeKrHreMxZf70KfSNXOtzuIV3_f=
+okGLf8L9OoyyPxuhWXchl2_/4wq/hYjpxP0iTg-CMB7HljvYZA/h9/h001.Z8bFZ9RzZIlLJ2XC=
+Wtgbqn1UTVsZLT3TGTi9JQhVZuo"><b>=E2=86=92 Try SerpApi for free</b></a></p><=
+/td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-=
+align:left;word-break:break-word;"><p style=3D"mso-line-height-alt:150.0%;"=
+> =C2=A0 </p></td></tr><tr><td class=3D"dd" align=3D"left" style=3D"padding=
+:0px 0px;text-align:left;word-break:break-word;"><p style=3D"mso-line-heigh=
+t-alt:150.0%;"> Got a friend who keeps saying &quot;someone should build th=
+at&quot;? Forward them this one. </p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr><tr><td clas=
+s=3D"dd" align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break=
+:break-word;"><p style=3D"mso-line-height-alt:150.0%;"> Louis, Laura & the =
+=E2=98=95=EF=B8=8F <b>Techpresso</b> team </p></td></tr></table></td><td wi=
+dth=3D"40" style=3D"line-height:1px;font-size:1px;width:40px;"> &nbsp; </td=
+></tr></table></td></tr></table></td></tr><tr><td class=3D"dd" align=3D"lef=
+t" style=3D"padding:0px 0px;text-align:left;word-break:break-word;"><p styl=
+e=3D"mso-line-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd" align=
+=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-word;">=
+<p style=3D"mso-line-height-alt:150.0%;"></p></td></tr><tr><td class=3D"dd"=
+ align=3D"left" style=3D"padding:0px 0px;text-align:left;word-break:break-w=
+ord;"><p style=3D"mso-line-height-alt:150.0%;"> =C2=A0 </p></td></tr></tabl=
+e></td></tr></table></td></tr><tr><td align=3D"center" valign=3D"top"><tabl=
+e role=3D"none" width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"center"><tr><td class=3D"b" align=3D"center" valign=3D"top"=
+ bgcolor=3D"#ffffff" style=3D"padding:0px 0px 0px 0px;border-style:solid;bo=
+rder-width: 0px 1px 1px 1px;border-color: #e2e2e2;border-bottom-left-radius=
+:10px;border-bottom-right-radius:10px;"><table role=3D"none" width=3D"100%"=
+ border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td =
+height=3D"10" style=3D"line-height:1px;font-size:1px;height:10px;"> &nbsp; =
+</td></tr><tr><td class=3D"w" align=3D"center" valign=3D"top" style=3D"padd=
+ing:0px 20px 20px 20px;"><table role=3D"none" width=3D"100%" border=3D"0" c=
+ellspacing=3D"0" cellpadding=3D"0" align=3D"center"><tr><td align=3D"center=
+" valign=3D"top"><p style=3D"font-family:'Inter',-apple-system,BlinkMacSyst=
+emFont,Roboto,sans-serif;color:#979797!important;"> Update your <a href=3D"=
+https://elink640.dupple.com/ss/c/u001.5-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn4Sqd=
+yL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqWVle_RcT5MS39JuaeizaffO1Volya7OCwumM3=
+gRj631tmgCgQW3bUUNG9Or83U2LU5sYangb5fU9Mb2o6NDr_yk73FGLqKvZBc8DaecAGy9XW1ZX=
+XF1cVvwdnGAnr5ABE9dEFWCt3zTqw_wLXzdGiwhU2Yas4tS3U-OW9fXC5zUKdpCLRlgOqJTLEF0=
+LDwU9Cf6-iE_qeaGwkPYWOhdR3wo7f9NYNo8RRIo88-vUyFoP9Kn1wFQKhcj7zG5MVffXmsoYj2=
+gUMQ3tKJ0OrtAOPnX9jC6D9DdlH2T2GNMgqK6-QJod6v46pB7YqM8YwdXk0IXynyTwm3jn75NYr=
+ig7F4v_Uxn7SsMU/4wq/hYjpxP0iTg-CMB7HljvYZA/h10/h001.ngviHXqBjxuxJnH_D-SCzGj=
+SvhDGxJCZUzjStpmiHUw" style=3D"text-decoration:underline;text-decoration-co=
+lor:#979797!important;color:#979797!important;">email preferences</a> or un=
+subscribe <a class=3D"link" href=3D"https://elink640.dupple.com/ss/c/u001.5=
+-wdQ2MlRaGZ_6S42yjMx5WJcaM96W2Xn4SqdyL9PaHpeAAKWNurfyn28fNQQzyqfHfFwCFwmqqW=
+Vle_RcT5MS39JuaeizaffO1Volya7OCwumM3gRj631tmgCgQW3bUUNG9Or83U2LU5sYangb5fU9=
+Mb2o6NDr_yk73FGLqKvZBc8DaecAGy9XW1ZXXF1cVvwdnGAnr5ABE9dEFWCt3zTqw_wLXzdGiwh=
+U2Yas4tS3U-OW9fXC5zUKdpCLRlgOqJTLEF0LDwU9Cf6-iE_qeaLLIFVvRrVBd2r7wIugt1H00M=
+xzj1ck6Wr_U81ctwXTyf6Igy1axJ0wtmAYXQfsqrEFVXyVDJ6Qlz03KOzUvLgyRZEqeDXNI6UZx=
+3KHDfflVCNol3pcSMN6h2EmUPl7zCD41HO9hLNBjEvhnihz2_V0/4wq/hYjpxP0iTg-CMB7Hljv=
+YZA/h11/h001.i1T1AVwwDLje00-gjHgGSxXv7NabPOPtTJOiVO2CS-0" style=3D"text-dec=
+oration:underline;text-decoration-color:#979797!important;color:#979797!imp=
+ortant;"> here</a></p><p class=3D"copyright" style=3D"font-family:'Inter',-=
+apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!important;"=
+> &copy; 2026 =E2=98=95=EF=B8=8F Techpresso </p><p style=3D"font-family:'In=
+ter',-apple-system,BlinkMacSystemFont,Roboto,sans-serif;color:#979797!impor=
+tant;"> 228 Park Ave S, #29976, New York, New York 10003, United States </p=
+></td></tr><tr><td align=3D"left" valign=3D"top" height=3D"2" style=3D"heig=
+ht:2px;line-height:1px;font-size:1px;mso-line-height-rule:exactly;"><a href=
+=3D'https://elink640.dupple.com/ss/c/u001.LhM5HfnofgYVXeEuZRPepcJPItFI2hvN_=
+ne7Y-mcvv_JTEeE4Hwlt4gQhA6Ndt3x6I3GHr-ucHSrPXv7RLzTbOb29fliUcsc8sChMhKRyVM/=
+4wq/hYjpxP0iTg-CMB7HljvYZA/h12/h001.4gZ5hfveGNTAFdOhOPrOX02i0Nou1CAIzsIUow9=
+_VJc' style=3D"color: #ffffff !important; cursor: default; font-size: 1px; =
+text-decoration: none;"></a></td></tr><tr><td align=3D"left" valign=3D"top"=
+ height=3D"2" style=3D"height:2px;"><a href=3D'https://email.beehiivstatus.=
+com/fb8e5a5efe76000f67535b69b307430e85eadd09/hclick' clicktracking=3D"off" =
+style=3D"color: #ffffff !important; cursor: default; font-size: 1px; text-d=
+ecoration: none;"></a></td></tr></table></td></tr></table></td></tr></table=
+></td></tr></table></td></tr></table></td></tr></table></div></body></html>
+--60a1433daf97a08d8b03071875837b9b3c5cf5ac167d0147dcb5dd96f742--

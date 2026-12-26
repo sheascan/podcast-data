@@ -1,0 +1,1479 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:3254:b0:322:ebb3:6db6 with SMTP id o20csp5360330lts;
+        Mon, 21 Dec 2026 07:16:29 -0800 (PST)
+X-Received: by 2002:a17:90b:1dcd:b0:3b0:9984:18c9 with SMTP id 98e67ed59e1d1-3b9b387e74fmr5285369a91.11.1797866189344;
+        Mon, 21 Dec 2026 07:16:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797866189; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jeAvY8qygoq1xO5U57AX0o1F7QpgYv8ShnfAkfHUTylRFzs89cQtPSmrxP7ome9zai
+         gwQU8VmqtkIgEDKTnSu0aIQCZ1D8Pr6h3V9Vs8v/KCAq7UGY2c7xSIaxajqrGcArHXmf
+         YeLbX879BgCcyqaQLD1TNbCrw/2pgLnHVw82lE/cyr11jV+7VFNkqeorGyZ5zS4LtbaG
+         y0Ov+rTIpNyIBWUDXz0bAD8Ut/1qwJs307/UXGXS2ESVAEHHG7tAmFBPCxty8ZwopP4r
+         pEZQJIYC8P9OjFfm8rFvltkZcF8hpqt3csd4JM8CKnnvShw7SJYWbsXgy9fzzfTB0PHF
+         YFXQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=7syL/3+ukUaTs95QyZhUuiGVwoo++wTX0kgjwIj80uk=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=Q6p+FuaqxRJFgfZFtsceeECtULLTAjMUtg3LHWRYIunlMdfhDxxqM8cnACkdwFLZlh
+         yP3b+m6zgWdrayDIaOIoYGzgL/gbgB6KnYn3cMdZmfBqCseIUXO/3/c1P8kxjFbOCY29
+         bP+h8KdvE0Dgxa3IfW8GaN8cBGf9X2rOVwU86ULoc1zgrrbNx1MxZkZPNixBxjUvzxow
+         ZB9PRQgdL80qdToCpR12e5CJ2AzUccCo8eM8bmtXlc9dNJFVDDnr3k9Z6QmsJT543gNT
+         MAairh8FVXPvsM3BsAUZw4bwnKvxyWD/3glpfMw6gRVFsl8OSwrhSJYXEUQgPvCYeXl2
+         xbSA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b="hx/ShLYz";
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=yG8HQF7p;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o1393.abmail.editorial.theguardian.com (o1393.abmail.editorial.theguardian.com. [167.89.49.122])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-ce41cf932edsi11856075a12.69.2026.12.21.07.16.29
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 07:16:29 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) client-ip=167.89.49.122;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b="hx/ShLYz";
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=yG8HQF7p;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1797866188;
+	bh=7syL/3+ukUaTs95QyZhUuiGVwoo++wTX0kgjwIj80uk=;
+	b=hx/ShLYzY/uvyCvhBYMrtp6UUz4vowbutOtFgLcHczRczRd6gHSUB+m4vcSgwfZG8qPw
+	DavjvQ+2dVHwLFd/sbDx59rWficMoLvdBGOKGpEq55HZhFwPkKsEXFF2Yt9yWpYU1829RO
+	UshKNu0o67vFtWpO2V8pmkeedgSK9rghpI0SFxJc9/VTaPV+ilnIl0TGIEs8ZTsVfgS99v
+	bOyjETqeoVNMGT2WVMdlmPJXEpIxuu0hkURX7CmOBZXSopJJuzqr8ssWyfPup2YlyQXJqS
+	WqKzsad1JtlGgzlASHrUCrD/s6qT+5tgdqyrXMB2vVu877rGBP70Astqq208WVCw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1797866188;
+	bh=7syL/3+ukUaTs95QyZhUuiGVwoo++wTX0kgjwIj80uk=;
+	b=yG8HQF7poRnqWewMyx9xIEPA9VplmJQqXcrotL+3PnNdOoU5vkd9LRjLnHQNUUqpS9gy
+	42GOBG53eIOKWJcS5DuXeF7uAF5g5iD1DWVfjYl6iGlUCNF48f/livFGwVxqa2dKCUJ7Fr
+	mWn0jtlc2w5qlvKDAshI8PkJrDxc/nn9c=
+Received: by recvd-7c49d8544c-b8sgq with SMTP id recvd-7c49d8544c-b8sgq-1-6B2942CC-A5
+	2026-12-21 15:16:28.464149013 +0000 UTC m=+413512.083128147
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-14 (SG) with HTTP
+	id -5Uy6BkwRaa0uiHGcuUV1Q
+	Mon, 21 Dec 2026 15:16:28.383 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=f97bcc1bef49d6b3187a9680f7b213315b2bbd027c3f3ee39543c13a47a5
+Date: Mon, 21 Dec 2026 15:16:28 +0000 (UTC)
+From: The Guardian <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <-5Uy6BkwRaa0uiHGcuUV1Q@geopod-ismtpd-14>
+Subject: Manchester United and the reality of being bottom at Christmas
+Reply-To: soccerwithjw@theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1797866188/e82b2bbc5910842f62d2a2e3decd59c17f4aebac>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EH=2FXI28ruo0ozWDQcpBSyaYR+tUix=2FHrsngcfNTFfr7ETe3ubjr340jdBR?=
+ =?us-ascii?Q?S=2F0glDit9NpIVoJQO9P29qVNgxtUtIqb6=2FNTfh4?=
+ =?us-ascii?Q?NRwx0g=2FeDSHGkAh5DTUJG3Mu+Tg3sqGt68BUnw8?=
+ =?us-ascii?Q?kg6IIEyIRtog5SLx7ifjT9n2gaIe795P6RUgQe1?=
+ =?us-ascii?Q?owdqSnN5UyU8TVlgo8PdlGp3yo3AEO7Q7r+5Xie?=
+ =?us-ascii?Q?10GKUF2t1I2wZe6yJj4IsbtzyguavONnxPsii0M?=
+ =?us-ascii?Q?k8GWtKtytMZsvNgzJoze2Ls7mw=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXzlBirBP1PtFwpLdDxY0EL9zo2QXLolv6?=
+ =?us-ascii?Q?WztueZ0ZIjIuK3HGYxySs0n9HeDUqqXAnbLN+mG?=
+ =?us-ascii?Q?9zLmR3RUGFFe2jj+5Hj1g7QKYtXWvFaKyTD8xVw?=
+ =?us-ascii?Q?=2FoPC1aTSkw+z3QZUfCuK=2FCJiWBBpVYUms6R=2Fxh2?=
+ =?us-ascii?Q?5rUMtBpakFEOqofDtF34gKvlqO53fG8EV4JCDgf?=
+ =?us-ascii?Q?B4REToyWlMeKBedcoMUkF0e9UTiBJC5tKk9TbmX?=
+ =?us-ascii?Q?1zJo4sOxzq2jycCSJkt+wZEzOqbAQyrflZn5Mnu?=
+ =?us-ascii?Q?=2FWqCKjvT+ihMZRP=2FpMXG4BL9uNjQovqnU+WA=2Fnd?=
+ =?us-ascii?Q?yn0jJWwysRPkFY08aQPTb9LM6eBGQ06NtHCGrzh?=
+ =?us-ascii?Q?4KR6PwB9Sn8erINSVtPeDFHMN+CTjDbtAKK9N3T?=
+ =?us-ascii?Q?cp=2FUe5+AxUMP6eE75YUKo42MBJkr8m3ccbctcZD?=
+ =?us-ascii?Q?HdGAsVirNueRRL7f8XPePFCJcRRa33W+15z437x?=
+ =?us-ascii?Q?J00pdGflA=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--f97bcc1bef49d6b3187a9680f7b213315b2bbd027c3f3ee39543c13a47a5
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+
+
+
+
+
+
+From brain surgery to WSL comeback: Lenna Gunning-Williams=E2=80=99s rapid =
+return for Spurs | Football | The Guardian
+
+
+From brain surgery to WSL comeback: Lenna Gunning-Williams=E2=80=99s rapid =
+return for Spurs
+
+
+The England Under-23 forward opens up on the aftermath of her operation and=
+ the journey back to the pitch
+
+
+Lenna Gunning-Williams after brain surgery. Photograph: Lenna Gunning-Willi=
+ams
+
+
+Emillia Hawkins
+
+
+Stubborn. That is the word used by Lenna Gunning-Williams when asked what s=
+he learned about herself while recovering from brain surgery this year. Stu=
+bborn, but in the best way.
+
+It is a good trait to have as a footballer, especially when returning from =
+such a significant setback, even more so when that setback is so unexpected=
+.
+
+The 21-year-old Tottenham forward was told this year that she would need to=
+ go under the knife sooner rather than later to resolve a medical issue she=
+ was made aware of as a teenager.
+
+In 2019 after undergoing a brain scan relating to her tics =E2=80=93 the To=
+ttenham forward lives with Tourette syndrome =E2=80=93 she was told that sh=
+e had a Chiari 1 malformation and syrinx, a rare condition affecting less t=
+han one in 1,000 people. The malformation happens when the lower part of th=
+e back of the brain pushes down into the top of the spinal canal, resulting=
+ in the formation of a cyst inside the spinal cord.
+
+Because the cyst was small at the time no action was needed. However, havin=
+g experienced symptoms including headaches and numbness in her arms at the =
+start of this year, the forward booked an appointment with her GP and went =
+for another scan.
+
+Gunning-Williams was later told the cyst had grown and that she would requi=
+re surgery at some stage, leaving her stunned. =E2=80=9CI just remember I w=
+as in the appointment with my mum and I was in disbelief,=E2=80=9D she tell=
+s Moving the Goalposts. =E2=80=9CI was in shock. I didn=E2=80=99t know what=
+ I thought he was going to say, but it wasn=E2=80=99t that.=E2=80=9D
+
+
+Lenna Gunning-Williams had no one in football to turn to with experience of=
+ her condition. Photograph: Molly Darlington/WSL/Getty Images
+
+
+The England Under-23 international was also informed that if she decided ag=
+ainst surgery she would risk nerve damage, weakness, dizziness and potentia=
+lly an impairment of movement in her arms. She went straight to Spurs train=
+ing after being told the news by doctors and immediately began planning nex=
+t steps with the club=E2=80=99s medical team.
+
+She injured her medial collateral ligament (MCL) during the final game of t=
+he 2025-26 season so the rehab for the issue overlapped with surgery and th=
+e subsequent recovery.
+
+=E2=80=9CIn a weird way it almost aligned because I did my MCL and then two=
+ weeks later I was in surgery,=E2=80=9D Gunning-Williams adds. =E2=80=9CI d=
+id two weeks of rehab and just laid horizontally for a few months after tha=
+t, which kind of fixed my knee. But I=E2=80=99m feeling much better now. Bu=
+t at the time it was rough, real rough.=E2=80=9D
+
+The Tottenham star had no idea what her recovery would look like after surg=
+ery. To her knowledge, and to her surgeon=E2=80=99s knowledge, no other top=
+-level footballer has battled the same condition, so she could not call on =
+anyone for advice.
+
+She said: =E2=80=9COnce I had the surgery, there was a period of time where=
+ I was like, =E2=80=98Oh, this recovery is gonna be really tricky and long =
+and so niche.=E2=80=99 There was no real step-by-step on how it was going t=
+o go. There was no real timeline.
+
+
+Lenna Gunning-Williams experienced severe pain after her surgery. Photograp=
+h: Courtesy of Lenna Gunning-Williams
+
+
+=E2=80=9CI did have a little panic that my recovery was going to go on for =
+a while. But somehow I managed to turn it around in three and a half months=
+. Obviously, that=E2=80=99s a credit to myself, it=E2=80=99s a massive cred=
+it to Spurs, my friends, my family. I think everyone played their little pa=
+rt in speeding it up.=E2=80=9D
+
+Following surgery Gunning-Williams spent a few extra days in hospital, wher=
+e she dealt with severe pain when trying to move her neck, eat and talk. Wh=
+en she was discharged, the forward experienced dizziness and nausea for sev=
+eral weeks.
+
+=E2=80=9CI tried to get up as much as possible as they encouraged that =E2=
+=80=93 the blood flow would very much help the stiffness of my neck ease ov=
+er time,=E2=80=9D she says. =E2=80=9CI didn=E2=80=99t want to lose too much=
+ muscle too quickly but it was tricky because every time I stood up I would=
+ just get this rush of pressure to my brain, and then I=E2=80=99d have to s=
+it down.
+
+=E2=80=9CSo for the first three, four weeks, I thought, this is going to la=
+st for a while. Then it was almost as if suddenly there was just a switch, =
+I think it was maybe exactly four weeks. I woke up and I was like, =E2=80=
+=98OK, I=E2=80=99m not feeling as horrible today,=E2=80=99 I could move aro=
+und more. Then after that, each week it just got better.=E2=80=9D
+
+
+Lenna Gunning-Williams after scoring for England U23s against the Netherlan=
+ds. She returned to the national set-up in October. Photograph: Morgan Harl=
+ow/The FA/Getty Images
+
+
+Gunning-Williams made a gradual return to training before returning to the =
+pitch during the October international break for England U23s. Her first ap=
+pearance of the season for Spurs came in the WSL against Chelsea,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHED_M98oT0Yx4o-mNe2vcLpTjDZEfHUpQEycU81hlYPQ9zpXUUGmwHaVaOu=
+CdrsF6FSr0XRfgLeHI56nXd6IH8Zf47mARX2QklIFKi2iYz122IcBZe19b52QtYmtfxG7gzkIuu=
+7IRgyngNYNJGRXH8jmvVIAXBvGuAPezdFvirNXdCCAg14IOMu8sr_qIB1_je24ySOnK2jYx62U9=
+UwpgYDHE--Qo2zKOY_kHZAYlFaea8nu0n5i40K4rSUIavTq_YJ3mVmQKXz7SF1TXEn-uY4T/4wr=
+/Bzh1EJo2Q1u0reIxX5V7Og/t0/h001.s49PRTnpmYYxT37Al1nhu22BjW4nSAzr1ugoaSkgRF0
+a 6-2 loss at Stamford Bridge
+.
+
+So what has she learned about herself over the last six months or so? =E2=
+=80=9CHonestly, one funny thing is just how stubborn I am,=E2=80=9D she lau=
+ghs. Without that stubbornness, those three and a half months could have be=
+en very different.
+
+Get in touch
+
+If you have any questions or comments about any of our newsletters please e=
+mail
+mailto:moving.goalposts@theguardian.com?
+moving.goalposts@theguardian.com
+.
+
+This is an extract from our free email about women=E2=80=99s football, Movi=
+ng the Goalposts. To get the full edition,
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEAL7GJWVk6OP-hWZy2kpgSEGbzqwwTyBS-ncKoaKDpUxqYGdN-Utohhrym=
+PwXexFBA5s1t27yKAw-MgW1UhZ9BdxsfTjLqd_C3LQKKJuXgEJdocDWUFAZs5XLXvkxZY7KcCwb=
+PeoefhBvsvQXpq7LCiCoxFuIn9gqXRaB-TPX7AiareYg75Ly1Bg4k2nHMRck0AG8FEM_OF6If6G=
+Q8clcJuIBdJ6VbDG4UQ0X_AvLSSA62vZYYuA6AXcRv7SZXbH0BZR_ehSd8ya4oGNnR9Ot-7ZrzY=
+baQBjvmBwZTFe_UJ8gTGcVkrprSfCx_CGtLfAtg/4wr/Bzh1EJo2Q1u0reIxX5V7Og/t1/h001.=
+01x9lQSG3E_ZNEua02IMIfY3HXyDrKhcIIBn8S6JZX0
+visit this page and follow the instructions
+. Moving the Goalposts is delivered to your inboxes every Tuesday and Thurs=
+day
+.
+
+
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRcbiU_r3lYVocOt__7SIAUZGJ7UiOuBVJfb6=
+ZE-tDaRv5JWA-dc3bV-oXibRpnryK3Syb3v-aqiskhpnVx7WUGwVNgaObstBiQFpIFLlP82a9LT=
+5Dz9ZfXlie1A3oyQeov5GqAhc4Zti7NewoB9oJgMI-ABSL2lU5t2omMiyGFwJ-xIIqFjzkvaJ5f=
+qE4eDKF/4wr/Bzh1EJo2Q1u0reIxX5V7Og/t2/h001.karD0qI4gRevO-nZNkGIL_iDv7R2RbeK=
+mwcUwbuA1vc
+Manage your emails
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK=
+43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01Eppyv6yx8t7pkcPcb-aaqeDGW2MvA1lrDzi5qR8A=
+YZTyHFKutsjvvdosb6J11_6DfZij2CWERktxhfr5nEEoYxoDiu7fechHqN-wA6PE4pb_yvCCNiw=
+WmCEL050B-438MgA7CbE1aVsvz7rBE_rpYbLfBUg/4wr/Bzh1EJo2Q1u0reIxX5V7Og/t3/h001=
+._v1NPsmeVUTf6rSE38y9_E7sSK0f6IbnR3i5V9v5qhE
+Unsubscribe
+|
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgNpOKyVYl-i22XG5_iR1741CTJD9CgrUhzWg=
+lEUBFM7ETrWDqEC_JJU07CUoko4mpEkAyKp1Alsd9gV_LAEsPVrVKWuvpS9Cv3tlnViwFzeLjKn=
+BFOMs60s99b_rYkGSwth5tctrgd8d6n5qVKFQQ39VXBxshBR13aawDMRpP0G7iKAUGFGzMGyP4S=
+S8VH31JLpyq0wRdDeAPB4x-56C0cWl87wEoeQkcBdPmXuGkbhputr9ZjgeBuV4VpnvdLCPhyy88=
+-h0mL-pREYePOpgjUQ/4wr/Bzh1EJo2Q1u0reIxX5V7Og/t4/h001.-Wz8wxDT2Mw4hsF7CB6Y7=
+3V5ivqK7xrnpy3rsTLv--E
+Trouble viewing?
+
+You are receiving this email because you are a subscriber to Moving the Goa=
+lposts. Guardian News & Media Limited - a member of Guardian Media Group PL=
+C. Registered Office: Kings Place, 90 York Way, London, N1 9GU. Registered =
+in England No. 908396
+--f97bcc1bef49d6b3187a9680f7b213315b2bbd027c3f3ee39543c13a47a5
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w=
+3.org/TR/REC-html40/loose.dtd">
+<html><body><img src=3D"https://ablink.editorial.theguardian.com/ss/o/u001.=
+OMpll5AjohZ3LgbA8XhVqA/4wr/Bzh1EJo2Q1u0reIxX5V7Og/ho.gif" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">History tells us that United=E2=80=99s position isn=E2=
+=80=99t a guarantee of doom, but their final matches before the new year no=
+w feel even more important</div>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF </div>
+<p>
+
+
+
+
+
+
+
+
+
+</p>
+<title>Manchester United and the reality of being bottom at Christmas | The=
+ Guardian</title>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+<div aria-label=3D"Manchester United and the reality of being bottom at Chr=
+istmas | The Guardian" aria-roledescription=3D"email" style=3D"background-c=
+olor:#FFFFFF;" role=3D"article" lang=3D"en" dir=3D"auto">
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "soccer-with-jonathan-wilson" %} {% assign u=
+tm_campaign =3D
+				"SoccerwithJonathanWilson" %} {% assign CMP =3D "soccerwithjonathanwils=
+on_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td>
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- RETENTION START -->
+
+
+<!-- RETENTION END -->
+
+<!-- LIFECYCLE EXCLUSIONS START -->
+</td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"Soccer Desk - The Guardian" src=3D"=
+https://i.guim.co.uk/img/uploads/2026/07/27/Screenshot_2026-07-27_at_9.47.4=
+1_AM.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D650&amp;s=3D9f812cd31ba406f84=
+3169e9c42cd40b9" style=3D"border:0;display:block;outline:none;text-decorati=
+on:none;height:auto;width:100%;font-size:13px;" width=3D"598" height=3D"aut=
+o"></td></tr></tbody></table></td></tr>
+<tr><td></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"Bryan Ro=
+bson in 2005, Bruno Fernandes, Jamie Vardy and Nigel Pearson in 2015." src=
+=3D"https://i.guim.co.uk/img/media/b7c667f33d3aa7b4dde9af8045de4d6af7e999f5=
+/0_0_5000_4000/master/5000.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D650&amp=
+;s=3D65e3c002ebb14bc8eeddd466c134d261" style=3D"border:0;display:block;outl=
+ine:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width=
+=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<div style=3D"font-size:14px;line-height:17px;font-family:Arial, sans-serif=
+;font-weight:700;color:#0077B6;margin-bottom:8px">Dec 21, 2026</div>
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 16px 0;">Manchester United and the reality of being bot=
+tom at Christmas</h1>
+<div style=3D"font-weight:400;font-size:20px;line-height:24px;margin:0;colo=
+r:#121212">
+<p style=3D"margin: 0 0 16px 0;">History tells us that United=E2=80=99s pos=
+ition isn=E2=80=99t a guarantee of doom, but their final matches before the=
+ new year now feel even more important</p>
+<ul><li><p style=3D"margin: 0 0 16px 0;"><a href=3D"https://ablink.editoria=
+l.theguardian.com/ss/c/u001.HesXJ57d0x1owJZ-aZPL3dMFWr92HeUFQk2v_wBSJ_UtgE-=
+pwHb4UgXNOWZZo0YVxxwURJTh4pagIEz-e5iiLLvWgGrJSjzS9eI4znaXqZIXBgACYC9P6aENz7=
+Gtjz6FYNtrghwgn_YkWqJGN-Jm5sP8i8yF7iwp_zsqdIU0e9k0kfjkc0qQHLeGPPmoi3zmaxQsG=
+1OomvAYsIFwUxXj2IF7RDLIAQIrhvhdtz591XoZCtT9P8EnEvpuchUGj49icG38aS7Jm1PRdywk=
+0F8-e3EpGOkHRZo9lEVFATp03mgm_ctQMDfL3x0rwDnY5GVzfw977jEbw9Rc6pbf2nRaJPXVCqG=
+LmAUl4EMuum_ZEqwgJDBVwgHpjonD4aMJiPh8Se8Qwulm13pcplgBgY0Enb01R94PzuUsuRbD6a=
+urVK9qxV5n9CIvLTd06XHmzPvqXe8sZd8prLwFJ1SqkpcKqr0O9_xPF_nhQ4VI0EIr7j3DKBQN9=
+tHyXnktOU8E9z0xfXJ3KiVjo-jb91qZ-iM8jQMH4jJGBxC3hk-uvdP99vCSUTonerWdgClQcE-A=
+7kQR29pzhFbf8uuR-MlC27DmllWEBKLpazJRl67bBOrGTaHeO8P15xRZPT70datd5RCBjJDd1Vo=
+9CihMUpJ1zebexKwXzFW0NCFK0yX-gIrVOo9UMOVJMXlh83h6sZvHjsmvi4z08bD_A6_5f5zDRW=
+tO8CWmzFJ6yElQsk2SP84eZupQ3jym87Ynx_jxwJ8nYROJu6YfhNjBUsKskflkWoiSSZkxUwaDn=
+4Yyz2QPd1AWQ4AlOj79kAqRtua5CAXkMxIHknMoCF4RJ5NiCciE_qOwgCZRT-_aekPUd53TeCn_=
+8wdVKxwuAWGOUhHG1yPCzBxBkkvmO0xX4vMMVue-bo8LQliAMw4dJhRyNmJ73Y6_9v0kwCawQLd=
+moyp6yZZL8udREgKVezOuc1Q9MoHANMqzC7QELG9ZTbaHKk7GNrtIexI20Y64ErNEAQxQpxxTg9=
+_zXGVRhV4lmtlQUTmJFfSmE1a06PPOLBKArv9oCpY9MfGw_lT6UL-QmsCP9S_Xu3tnn84kxSP39=
+1-dKN16VPJm7cfJEyGmAQa99_aAXOyC-37k4xao-LUKQIBJQPndNe_qRt7IfgBuHkyZqnRYsH8d=
+VRwAxCGLH0JceSH6nc_uGAUVOI6xhmn6L1eQZE_Wey_R--mCyBgVO6j43B1wYLw2ThVODpxCTny=
+_GH4pUOx_KBee9HWYsGm2TQi8adL0sV9GDtlExwo4L5FA_vyYuVdPC_UFprRuDQOkYiaAWSxU8S=
+ucQ14bwu7BxzCPmEv8A6ES5KDOp-zXVeFZz2ar3emgX9h-VcwaYq4GSGLiURlsbInotzuv964TZ=
+7L4MUt5hTi5-JjT49p6g-2KWYiHFc2MrcBUWm64gEgrEM37cKuwe8cxkHoDTPL0mlxfDgs2_s6h=
+9AHCKLhYgbn-YuPladMLr-xu3PhtnbHSRW7CQ72d909pO7vUoHC--mJgEwGm7RozEl0T1gWiVAM=
+TRVr7_bZmrW8_PlWd4wiiMHip0nuaf65Ku-n06mM1KanNxw8lF_DfgCuSie9Ehdc2qww-scJpNg=
+AFK5265vW-tLejyQUzkIJ5gZdln20g-HLlsi94Xy-7B-U91nZBkDEpMGLJ7FXZKKmJNGirZGl1B=
+qB-Da46tJphbEyguQi8KX5suTheNjrjCrUkNFaRPtHBuHw_zfkQJkXOMBBm1Mo92mD0UIVqNA98=
+d1rES2fYS-khGGyQYoww9I35pVWZlCqyOcpDU6j6c0JZx3jQHHeqk46pjvPYirp30iDvPVIMDOq=
+xVGduBsrn130nYt9YvkmYX4BZUz-rE0FXHM3yYpUf0AMHdmpnQGrsiHe4_oZQvh-5dhbL2sYB2z=
+bpdySSflC9ae53u-mYK3WBsUPx0GQh2Dnbr-wElhaOvEL6EYC-uB3mbY8ytkLBAU_mLS2y9pRs7=
+fvXjhOy_j5kYdxJtwokv4ALZpMfZGErwLtOBddpjH5T6RQ7GGMdHiXCfDMGUUp0aQ1lFj0QX1J0=
+UyrqDPDhre0SSxeCrFQEu8r5fe6-rWpMmfFKCT0UFyqb8PNkbUWkMRBFvdV-cwNiA5UhsG_KyUO=
+EdUt2nIFAIEv_CzHjGJOU8UqygU9rO9x4YtpsQWal_h2_OeQ8bIFUg44U705BlU-JLJ9CFjh776=
+BGYWRrEO3IQhvoW7iKVUeWiIeVsgYnZDlnl41BxVOkWle57tSqvpvc-NdulOnw2uERCeCB9esHV=
+w6LMkqJUn96h6AQfk0JsOsepQQo8qcZU8DSlOp6ZDa2YnewnZt0pK7Q8xtBP9UZ4igp3qUqxC6m=
+sewzdYd32JT80hygDqftPXah7ZAcfTzjxnsJNd3tYCVbh87o0mB7j53Ir6OgGvGs2pslSOKEclE=
+CLAZXd5mwQOY01M_WMWsJzq3F_axDBxM1bejcd4LfpmLBOjNqmyggkHwd3UoshtvtzunqIXoERK=
+-95Rs9ma7ddKY7EzVi4kjjpqkNg3Hx0g9gJCUcA8vUm3aCa410zBOv9wzjfNB4xd4ZBG9Q48xfO=
+nyUyUE1SneRmrvoCE6En7ZYd8TkFOJ8GrA6vcEVri5FwXyxgXtEC2zkUbrsFCudRIwbeh6YFwY6=
+e5vaKhvCX1avCN4mzrizHDJBiCE2kpUmsUgKiv4rLANASxO1a-qBAnPlU7v6qoXukxkg1FwdKhA=
+slKowOOwC-nAOodcZocaH5nbF_bAZEEj_ctxUELGc4rgJL_H8sLJgPcKuRb8UrfAWpRaKgSUCHp=
+XJKwz0uNQjI8BPPxCt1OFJZrR1V4xFLeB0A9qUWqQCGxjYhjyz-2lWeXgzCAXl6E-qt9LasJ7NH=
+qrXsEK4yOselwNMEk_SBH3vLKO5QPpUVtR8kIT-Q725wv-Mx6UorB0hxE3j9iYDwhfvdgbRBJy2=
+Fp0-e1coQmSbwjdgUSE9zsoxUTmcmsBQvIJSXW_HzIKa01cnPtT6-0fz6hTKhIvq-3F0kkiCMnR=
+Kdva8qS3Mdox7SexfK9xjiOaJLFNhlQbEANMoY2fWqEC-59fLve5OFoUeiCyyGwC-63bkipaWdR=
+DvtPSz8EaAeXg_gBpI_UBPrDS7iFIcUgJI_QQIoHMJMyskVsssph2AJMiCQRuAcamhDFkFgdB_a=
+psFM_AWzuWozbMH6u48ilpkDF2OYS7eATo5oyqIST7sbw-ZzatpfQPWItY7QinhFeQZHbfwSjjP=
+OtOcVRz-vrNs-tX78s_7nour9VqB0cSaGVpVkY5MU9xBVlebi1veLchBFeJ6QQBxjycUDohYy4f=
+Na9pEDgaS4xUEJM3m49hSrg9JGS5mnhZbZgh-KCb_sNcCyjdEpU1Cm5sFDcfonut-d29AkqNDn4=
+FHq4RRgZzpGPjB0D6OVa00xAVNUaOGw8zvgQ3IL9E53cXZjZUZoHfd-MGTJQgJnCqcfzDAM0sp7=
+LyqDroSCoSHDT8JAsGywZUzP9Jjmdg9QuCCwglGZXeMo2oHM1vesJRDoQkD4kpXRvZBfKZfQVXw=
+ZHAWjEHDFy7T0iMestM3_TV_fd0WZc9dVL3YW_tLKBmLoM0JRh2kGn-1fg_fP5FQqPCN3InHWIe=
+FkHBroXK6SoHgjDHFZNDjI_wQiYLW7TazT2dnIDTdTFZemFA-1EE0ifHNSI50ISfr9O0SvSVuHf=
+n8IPl7z3q5XhfGI-3lmXXZSGT5tPhBhjdzoaXkptixulCKvnUR-8hjbUS0pUaaKsS3HNFhFNN-J=
+1BkWoWdMHlxCrI5ocqP6-UzOR6YDrFtBiT7_A0d42hKr70IV_-8qyKMM_O6Kd1nNvbRcRqAH3G8=
+U6TDnrvIrRFRz8F4pze6wSPzjxiD-Y6K8EFt-fDtAAOM2YpyCYmLigee1e_LDlGq7S8OpfhmMiV=
+cc8mTGCzMUGK_G1VYtjm1Ud-gMgFoTUu7CF-gG6vA9EUrM-hSCWu-I9J8Vx0u5ASv6xZHgKPrG6=
+5vKDvEsDZwkDf7NTDlv7WQRrTddGd4ZEH_lM_4xWHBgKXXCMQnAekAtQAALePVSjHXVoD59bOhx=
+k9LqP6oa7dmD3x2ckHxJTGzEBugIp7o3i8nB_Npt2fnM-u2cm3VBxZ_9eIJAGupDB0GuAsuiGwJ=
+QhXb-2yysXUdeWdXXLYtBDQ9a_I-Y8uvdFeQHBQxdrR1qw-JOw0PFC6fOlKBAhMy0eNtDpKuhLf=
+KkSpHLsQHb-kg47hG1bQWwNnuqf2Tdug_7sm5208heUK0EM3fIzqs3fKuOwIB18f_wZUQ5QaxKQ=
+CFgkerk--SFTg9QOXQD9UKv0wud2LyR7iovvZ0vhiXMqLZp_5GFsRv3b8TtF2NMTpXmL7omOvDK=
+jtSZTy_7pk0NcNFJS0VmZs7l_3ncWRanQCn75wZugoDLnBiePjyU-F--7HNd3qZWCa7X3cXV7A1=
+IaJyMjoYFE3Ppw1dUNvo4m8kF3rla9iFJhAXqkkSmC3HaJUbO_kBwoxGrgxfrAV4c6n0U8F1iyh=
+Hk-TDKz3aVFHuWw0rYuJqhu4S7vTwdeBCI_Mit0L1zi2vbYE2Rtp7XI2QAT4Q-dwnUtLBHLYvkd=
+_0_23Kck2ijrEDBN53jAkSJKhnIgqDGyw6-BLGwaXFPdkUYuO0_1R79BYWhPMVCa-1cydYlhexU=
+PjcUPnWZcHtl62UG0Rtc8aiITc3ExcRWWMjxpDIL7t_VUmqMegnIzbaQsa7H0iyKLOUEytIviLJ=
+5HVL7MT8zoG8mzLdXk8-jD_7V-0cqwiEalaXgrEN4HKOoACyP9CVuRXmocmlnssLdh7fgZslzeg=
+JHqW2405ExH50yQ9Uq4zlMKv8AxoKTLUZRI2Gcr_Ky6LSllt9iZiofswJ4f0XYZLYyIZa-3EWS-=
+n7Oa9DgVkZqzcbxphEcHq4DEKWDtsp3A4TpL7AVwoaGP5_u1otUrVJWXmcqjI76cx7lsBFNx4rX=
+4z7LvGkOom8hGi5luTdz8J6Cd6HZUJToK5y-JQe5zDMnol0G5m0jePAE3uAl_5o0tEGoa46bZEJ=
+wozCjTAViv0P1gAiAZB9YAx2pyCHAx2U6NdpMUU2PquNAzph_OZLG8dGJVC-QDd1IZKiDo3u2u1=
+Elwmwa8W2U-asXIhHpB_7bBXCMpCLK-uA378Mkzjah9wv99tHutPfz_BqzEgaHWbC9FWoy026-w=
+oCqtcX3QNlklWOGuHDhN97h-6ZYhXIrpFPBAxd6bBBRb5Y-uVZa9MhfigTst9nAoqHXzcq5_L-o=
+APFAkHEMmloYZxIBls8S9X1zXf4Ode9mx9uLLArk1uhVp5Th5-IleSvNgAVwnhMHT7qIeArSiC-=
+RR6h3ZeSmpEHBmxsAAPQHF3tRHFtVt_Il0Nhfv-908nvDN-IeCZVDcHZnGRz6poHdP3XXbsTtml=
+n7hkDGtfBbu2crV5cSZp4Q9xI9JEDis8FBxFjMVm1lQ7yK5TE-l-NfsYh/4wr/Bzh1EJo2Q1u0r=
+eIxX5V7Og/h5/h001.ZpTBm7Jeinm4ss6-xjSvWehydwG0XfOzFKOci9vO8KU" style=3D"col=
+or: #0077B6;"><strong>Sign up for our free newsletter here</strong></a></p>=
+</li></ul>
+</div>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 1 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:0px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:16=
+px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, s=
+erif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr>
+<td valign=3D"top"><span style=3D"font-size:24px;font-style:italic;font-fam=
+ily:Georgia, serif;font-weight:400;line-height:140%;color:#0077B6">Jonathan=
+ Wilson</span></td>
+<td width=3D"110" height=3D"90" style=3D"line-height:0;font-size:0"><img sr=
+c=3D"https://i.guim.co.uk/img/uploads/2018/04/24/Jonathan_Wilson,_L.png?qua=
+lity=3D85&amp;dpr=3D2&amp;width=3D120&amp;s=3Dce2e979bdf8087987e3a0d8de8833=
+4ce" alt=3D"Jonathan Wilson" width=3D"110" height=3D"90"></td>
+</tr></table></td></tr>
+<tr><td style=3D"border-top:2px dashed;border-top-color:#999999;background-=
+color:#FFFFFF;padding-bottom:8px">=C2=A0</td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">There are times when statistics in sport t=
+ake on a weird superstitious element. No one has ever won the Masters after=
+ winning the par-three contest at Augusta on the Wednesday. No first-time w=
+inner of the World Snooker Championship has successfully defended his title=
+ since the tournament moved to Sheffield in 1977. The team bottom of the Pr=
+emier League table at Christmas usually goes down.</p>
+<p style=3D"margin: 0 0 16px 0;">Some are nonsensical. Does anybody really =
+believe that if you have a putt to win the par-three contest at Augusta you=
+=E2=80=99d have more chance of winning the Masters if you deliberately miss=
+? Some highlight potential complications: a first-time champion returning t=
+o <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFu=
+ifc_XG18IRyTNtZQ7fIEMgszcCSneHEBczqcLk1uBmCwNqPmOsphjU9mpDFVGqZ_IlV4biluhzV=
+0_5FjTYpTzv9VX-88kqrACk2ikcnnhpMFdPzmr2fF8pDX7vP6zNUpq-HyEmOIc3mPmMuSOaeUgL=
+hC1-jsjIrfxmqro8hs6Y1-eTrrhqqz1x2CjkPS4mb3Jewp1InypL3-4E5Ndsfws_UROgNI1kdH2=
+q6IcRCCzcWkFwoqo_mLSMR0pd6ZqztooBeNnz4gBLEmmXP515g-_xrVOmLxhkbpKDShILhrhxRw=
+gp6ke6giaNJ7iXFex_M4Q1BOX1IfE3C1V8umhfbr1pQ9408LCGk4/4wr/Bzh1EJo2Q1u0reIxX5=
+V7Og/h6/h001.PxJftwKLvqerKTAqmrhuCt6wATN6ZmmFNGRBjCesIFE" style=3D"color: #=
+0077B6;">Sheffield=E2=80=99s Crucible</a> will have additional pressure and=
+ scrutiny; that may affect performance. And some reflect obvious correlatio=
+ns: if you=E2=80=99re bottom at Christmas it=E2=80=99s because you=E2=80=99=
+ve been playing badly, and teams who play badly tend to get relegated.</p>
+<p style=3D"margin: 0 0 16px 0;">It=E2=80=99s obviously significant that Ma=
+nchester United, after <a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgt=
+g1J0qjt45Yc93peaZrFQhWnLk0q7j00Qgtu1Z3ILSykJktSS0ZulxYML5ZNJZJDNiG2nWneGR4R=
+kO0a4R3GYuX2tdy7qmpszUkQZ3hWwAibI8Y-Y_D6e5LqJ5PX-1ySMDfk4mgWrrAI6sc-Zat_ljk=
+bX09M8WbqFJ7VWVkXlFybQ62h_DrjSnzIpp312Rxa1Y9cyYSg1UA18wal0Mlj4j36feVxNo70SH=
+Mm7vaEMVmwvvpIdqSNhvf6ox6EIxX2z1rDlDhM9VMjyUi1k4rYkXyLYtr5Q4F9xJ87MhJc-fE/4=
+wr/Bzh1EJo2Q1u0reIxX5V7Og/h7/h001.KANiySYzU9LKKqU5fe7_YHHN4ehUO_d-Z7Y-z8G0M=
+zs" style=3D"color: #0077B6;">losing 3-2</a> at Arsenal on Sunday, are bott=
+om at Christmas. The last time it happened was in 1936 and United were rele=
+gated that season. But it should not be taken as any sort of guarantee of d=
+oom. Had Sunderland found a late winner against Crystal Palace, leaving Uni=
+ted off the bottom on goal-difference, how much less likely would they have=
+ been to survive than they are?</p>
+<p style=3D"margin: 0 0 16px 0;">Although 88% of teams bottom on Christmas =
+Day were relegated, four have survived: West Bromwich Albion in 2004-05, Su=
+nderland in 2013-14, Leicester City in 2014-15 and Wolverhampton Wanderers =
+in 2022-23. West Brom were five points from safety, Sunderland four, Leices=
+ter five and Wolves four (although because of the Qatar World Cup, the seas=
+on broke on 13 November that year). United are only two points behind Fulha=
+m in 17th place. There are five sides within five points. United=E2=80=99s =
+situation is by no means terminal.</p>
+<p style=3D"margin: 0 0 16px 0;">Which is not to say it is not serious. The=
+y=E2=80=99ve won one of their last 14 league games. It increasingly looks a=
+s though constructing a coherent rearguard out of the nine senior defenders=
+ on their bench is impossible. They have a dearth of ball-winning energy in=
+ midfield. Their forwards are misfiring. Perhaps the claim that they have <=
+a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc=
+_XG18IRyTNtZQ7fIEMgszcCSneHECoBtcQjat6FvTX4oDJNDqNVbibrRicFfbsMmeSBi10e-m20=
+QNzC1oQr9yrEBBll1gu8ec5qOUejqwtckWiSul363G57x7JTOU7XqD0wIfznHtE2H7SfPCRFMz1=
+JLiHC8NfSx7iBZC7nJzHQieAFsagPDG3TcA_S9DvHBia7xg041noZCE3ZBIqnlCCqV8DOh64AcP=
+55gaPnYG_NKZ3NEV80et_NqtyWdloC859x581VQ2if-F3NaF5-rstVaApRrN1L20dkCVdbr9BBg=
+LnlFYfUJtrgF5xvbJHb6OA6V3kkjX5UT7sZSLxaFlUX2KWWx7DvZYI9Km1gjAZeDT86vjN/4wr/=
+Bzh1EJo2Q1u0reIxX5V7Og/h8/h001.8XhypjLxtHq5Vs8rYksEuvSMe2B1u6sNXW3w9t1eGe4"=
+ style=3D"color: #0077B6;">a maximum of =C2=A350m</a> to spend in January i=
+s a negotiating tactic, but even if they do have significant resources, the=
+ sort of players who may come in for a late-season salvage operation are no=
+t the sort of players United would habitually sign. There=E2=80=99s going t=
+o need to be a degree of humility and acceptance of the reality of the posi=
+tion they=E2=80=99re in.</p>
+<p style=3D"margin: 0 0 16px 0;">Then there=E2=80=99s the nature of their r=
+ivals. Perhaps Ipswich, without a win in 10 Premier League games, will cont=
+inue their slide after the <a href=3D"https://ablink.editorial.theguardian.=
+com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0Bx=
+nPgHDVA4i_JRRi4buVzuyPwGwGszvojIiXaC5WE3tn3hqNwNL21lETBeOWxHFzzVjSu2qxi17-P=
+YOmhNx67mQfwUE87i07exTmlOQZUKGy4jxXhms6XrHk9kigII0UigQmAdCz84Qpu-fgf7bhBqBI=
+p9vhPOC-c64pNIBxEDTr6SFTWsIId77JwaAuL9TVhXUwWn5QBMcnh-9s9htR9vsmWTUcwmohH_K=
+6nFHZQTFYH5VHdBHUb9sF112dg1JlWclh_/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h9/h001.ew0Qi=
+0H9TGhvZ0wZmDbNGxtx1ZkFYSFf04T7iIVa1dE" style=3D"color: #0077B6;">dismissal=
+</a> of Gary O=E2=80=99Neil as manager, but there could be a new-manager bo=
+unce. With that possible exception there is no team that looks truly out of=
+ depth this season, although it may be that a hefty points deduction guaran=
+tees Manchester City=E2=80=99s relegation. Palace keep leaking late goals b=
+ut they=E2=80=99ve improved significantly under Thomas Frank. Sunderland ar=
+e scrapping grimly away despite a never-ending injury crisis; they have hea=
+droom to make a significant signing or two in January while, at some point,=
+ at least some of their absent players will return. Fulham=E2=80=99s defeat=
+ at Leeds was conditioned by a first-half red card, but they continued to l=
+ack end product despite tidy work through midfield, while Coventry, despite=
+ Saturday=E2=80=99s draw at Bournemouth, must be concerned by their away fo=
+rm.</p>
+<p style=3D"margin: 0 0 16px 0;">Even if Ipswich sink and City take up a sl=
+ot, that=E2=80=99s still one relegation place that will be furiously contes=
+ted. This is not like two seasons ago when United drifted towards the drop =
+zone, but always had a cushion to Leicester, Ipswich and Southampton.</p>
+<p style=3D"margin: 0 0 16px 0;">There were positive signs in the second ha=
+lf Sunday. United did put Arsenal under pressure. There were signs of energ=
+y and desire in midfield. They won the xG battle 2.84 to 1.19. They can tak=
+e encouragement from that. The problem is that United keep winning the xG; =
+Opta=E2=80=99s expected table has them 10th, 11 points better off than they=
+ are. They won the xG at Crystal Palace the previous game; it just doesn=E2=
+=80=99t mean that much when your forwards are so devoid of confidence.</p>
+<p style=3D"margin: 0 0 16px 0;">Plus there is the context. United, not for=
+ the first time this season, only really started playing when they were alr=
+eady two goals behind. They were helped back into the game by a baffling pe=
+nalty decision from the reliably erratic referee Jarred Gillett and then a =
+dozy error from Ezri Konsa. Arsenal suffered a collective meltdown in the s=
+econd half, a surprisingly recurrent phenomenon over the past two months.</=
+p>
+<p style=3D"margin: 0 0 16px 0;">It may be that the fightback showed that t=
+he small improvements Mauricio Pochettino has identified in training are be=
+ginning to be expressed in games. But equally, any team that has been releg=
+ated knows there are matches that come to seem like missed opportunities. T=
+he upcoming home games against Nottingham Forest and Sunderland always look=
+ed more significant than an away fixture at the league leaders.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 2 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Trivia question</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Carlos Te=
+vez dribbles the ball in his farewell match on Sunday night in Buenos Aires=
+." src=3D"https://i.guim.co.uk/img/media/2c3a61d088fffd58102b852f700faccf9e=
+7aa8eb/0_0_4545_3030/master/4545.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D6=
+00&amp;s=3D144310ebf85dc74a34b022df82bc5b3c" style=3D"border:0;display:bloc=
+k;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;"=
+ width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Carlos Tevez in his farewell match on Sunday ni=
+ght in Buenos Aires. Photograph: Marcos Brindicci/Getty Images</div></td></=
+tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Though he retired in 2022, <a href=3D"http=
+s://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7=
+fIEMgszcCSneHEDx0YqhokETSFIOMTAV_cKU3mKmJN4UXQsP60dvPSXdiW8quoU3sUIEzT_pq3k=
+EDQX11JTC1bnBQn3syZRxdigS0mbacggvQ2de6h7LQVBR8yagXTN838jLPMk6q9fxdo9VlyBBEZ=
+f_ZbPtmPUGxUQBRAOI1xh2gg9Pb3yNgpLfWKvjhWz7nxla0MN8Yc572lLusJMVW1wj1qTXEhh4N=
+pWqhKwIiLvYftiGT99VQKaIXQ/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h10/h001.TZSEtWbAvv655=
+FJ98fhTJBnbboaTSj-HKGJXT8QJj-A" style=3D"color: #0077B6;">Carlos Tevez</a> =
+played a star-studded farewell match at La Bombanera on Sunday night. He sc=
+ored four times and former Argentina teammate Lionel Messi had a hat-trick.=
+</p>
+<p style=3D"margin: 0 0 16px 0;">In 2006, a few months after signing for We=
+st Ham, Tevez was substituted in a match against Sheffield United and left =
+the ground early in protest. How did his teammates seek to punish him?</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>a)</strong> By forcing him to sing=
+ karaoke at the club Christmas party</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>b)</strong> By stealing the keys t=
+o his Hummer truck</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>c)</strong> By attempting to make =
+him train in a Brazil jersey</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>d)</strong> By paying for a team d=
+inner</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 3 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">US watch</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">The big news: the USMNT hav=
+e their new coach. US Soccer made the hire of <strong>Roberto Mart=C3=ADnez=
+</strong> official on Monday. The former Belgium and Portugal coach replace=
+s Pochettino, whom you read about above, and told reporters he wants his te=
+am to =E2=80=9Cbe arrogant, to take risks=E2=80=9D and crack the world=E2=
+=80=99s elite. Jeff Rueter <a href=3D"https://ablink.editorial.theguardian.=
+com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0Bx=
+nPgAD5m80kJESPJJB7inUWya80nqJLNoSnj_nDoxLWV1-PRU2DQ4g7cvk_s4mKApgOZBy8Bso9a=
+M-_1p0jtmEzeQ6tbvqL3i85Xx3ijV9KrnT3R3dY9qYD-_IPry6pAbiZz43qXgV3HO1qppKqhbv9=
+Igf31sh-nWa4g_GCdxB_uR7HwBjN16n0JZC8zB-KfoTdEbjejcGWcr7JZSQ_K1dfv7YUAJLatrY=
+0q0x5vsbqo8LB0UtaVBcAVaYYaxKAPwYw6/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h11/h001.0ttq=
+E5nW1arJL29qmNbOmLD_pyj9YhO8KplGUk1NRGY" style=3D"color: #0077B6;">has</a> =
+the news, while Leander Schaerlaeckens has a <a href=3D"https://ablink.edit=
+orial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEB=
+gtjhYSJYcaNsDra0BxnPgtR7cQO1P3Do9Fi7ggnRjjI8HeCXHy5WM5fnewdcq5ixhLMD0R971sV=
+895-RgsE6w3yIPtFzlZxL34jS_1DLkCffFxz-Hfkkv2zH0EfE5yVJjtXT1ru9pKk5h9idrdVDaA=
+lvgmYTTBxwmJ2jAhBCahdMfO-zaqFo8TPL6i36eisIQJNYgcXX-YQjWNjbyKTL91ryNVSKKhnDs=
+Fei1j7Qi6W7cIBJ5w5fvbAfaTmRNejCrC8IUpI5ZR_DJt8-Vot_4/4wr/Bzh1EJo2Q1u0reIxX5=
+V7Og/h12/h001.MZ4O8V7lJf1sdIn3fRf6YRIl18f5cwgZSA4eu4eEb7Q" style=3D"color: =
+#0077B6;">column</a> on why this choice isn=E2=80=99t all that inspiring.</=
+p></div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Folarin B=
+alogun celebrates with a teammate." src=3D"https://i.guim.co.uk/img/media/6=
+8b9d892e41df8c29d03e6240801187e80227aaf/0_0_4000_2665/master/4000.jpg?quali=
+ty=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3Da3748d2ebe7ed86537e0e827d6c2ff7=
+1" style=3D"border:0;display:block;outline:none;text-decoration:none;height=
+:auto;width:100%;font-size:13px;" width=3D"566" height=3D"auto"></td></tr><=
+/tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Folarin Balogun had an encouraging end to the y=
+ear with a brace in Monaco=E2=80=99s final match of 2026. Photograph: Justi=
+ne Meddah/AFP/Getty Images</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">As for the players: this we=
+ekend was a goal fest for Americans around Europe. <strong>Christian Pulisi=
+c</strong> scored the opener in Milan=E2=80=99s 1-1 draw with Como, his 10t=
+h goal in his past 14 matches for club and country. <strong>Ricardo Pepi</s=
+trong> got his sixth goal in 12 days with PSV Eindhoven=E2=80=99s lone tall=
+y against Zwolle. <strong>Folarin Balogun</strong>, who could be on the mov=
+e from Monaco in the January transfer window, had a welcome end to the year=
+ with a brace in a 6-0 win over Riviera in the Coupe de France.</p></div></=
+td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 4 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">On this day =E2=80=A6</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">If all you desire from football is goals, =
+then one of the greatest games ever played took place in 21 December 1957 a=
+s Charlton took on Huddersfield in the second division. Charlton had been r=
+elegated the previous season, conceding 120 goals as they went down. Away a=
+gainst Huddersfield, managed by Bill Shankly, on the opening day, they let =
+a 3-0 half-time lead slide to a 3-3 draw.</p>
+<p style=3D"margin: 0 0 16px 0;">The teams met again at the Valley four day=
+s before Christmas. The Charlton captain Derek Ufton dislocated his shoulde=
+r after 17 minutes and Huddersfield took advantage of playing with an addit=
+ional man =E2=80=93 these being the days before substitutes =E2=80=93 by ta=
+king a 2-0 lead by half-time. Although Johnny Summers got one back just aft=
+er the break, Huddersfield extended their lead to 5-1. But Summers crossed =
+for Johnny Ryan to score, then added his second of the game. He struck agai=
+n on 73 minutes and for a fourth time on 78. With 12 minutes to play it was=
+ 5-5. Summers scored again, Huddersfield equalized and then, in the final m=
+inute, Summers crossed for Ryan to make it 7-6. The secret of Summers=E2=80=
+=99s success? Switching to a new pair of boots at half-time. A notoriously =
+left-footed player, he scored all five of his goals with his right.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Reading list</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPg7=
+U4nW0H4DyHcqo4u4425e-2TSYh4EgD93Z6XmSUwnDcDwZXVwlP1zSZP78ZR97ZMV9fk2xjN9KTB=
+2tzYGh7EH7SWN-pH5YCZEolZNdNO40Lr0iSfMmjT6tdoJnME3VxlhI6PNw7-H-PYXPMT28Vm5lH=
+Z0ZroqKAxuX5lp1OeAZbLoF13_3X74F512sl0D4C9_OO1BOtqNQRCmKBtDgNizD0bFTYUe_7Ig0=
+KuF14xrIccul3LwViq7DBHG92fgM1w9z6dZx06D-KcNT9yXSEmYwPjw9axbZT3CZvBKhAPmZI/4=
+wr/Bzh1EJo2Q1u0reIxX5V7Og/h13/h001.YAnThwBiiuC1fYTRVv2pFaWoJqvhRKhkzgk2KPKj=
+oMk" style=3D"text-decoration: none; color: #0077B6;">Premier League: 10 ta=
+lking points from the weekend=E2=80=99s action</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgtjhYSJYcaNsDra0BxnPg7U4nW0H4DyHcqo4u4425e-2TSYh4EgD93Z6XmSUwnDcDwZXVwlP=
+1zSZP78ZR97ZMV9fk2xjN9KTB2tzYGh7EH7SWN-pH5YCZEolZNdNO40Lr0iSfMmjT6tdoJnME3V=
+xlhI6PNw7-H-PYXPMT28Vm5lHZ0ZroqKAxuX5lp1OeAZbLoF13_3X74F512sl0D4C9_OO1BOtqN=
+QRCmKBtDgNizD0bFTYUe_7Ig0KuF14xrIccul3LwViq7DBHG92fgM1w9z6dZx06D-KcNT9yXSEm=
+YwPjw9axbZT3CZvBKhAPmZI/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h14/h001.jSL8_NxMyPiPlu0=
+loIsGF5xzPJqatyJSYz8pGfXHIcU" style=3D"text-decoration: none; color: #0077B=
+6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/im=
+g/media/a31c15ee796309acba583f4394236a2240823e70/0_0_5000_4000/500.jpg?qual=
+ity=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3Dd8a9c264fa7fd3f5fd717f4efaad0a=
+10" alt=3D"Premier League: 10 talking points from the weekend=E2=80=99s act=
+ion"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDom6Up7NBgS48fUZgZf5ceB=
+LKr42K4LHJzFlvuGW4qxICopnxLkEupIjFAfl-zY_FfhNHHdTBAiScsCahBuaxJRFpoxhCa6J6V=
+SYIyFAe-AGgAc5nmjC3oiN9FUnrcQFV4ZirqsmFrhCSaYoTuSFgattLLMKTYcWzRNgfiOAIfYpZ=
+xp7Bo38TE7QK2AGUlX34KdFLqfA2HJEb2-zD_o57-4FVSXVNJucGYKeqWbIzbwY0MTaBEf54BVm=
+Bq8IGOPpFZfDVwBPVBhqP70dZqW_fPp_nqKJP5KTwpbDFFDXKSx_GePlyEXYLx_CwgMrVRNZM/4=
+wr/Bzh1EJo2Q1u0reIxX5V7Og/h15/h001.NMpu4f5oDDRzUbDiYm75RA2EyUyXGvMXnyrZpnww=
+E0c" style=3D"text-decoration: none; color: #0077B6;">The 100 best male foo=
+tballers in the world 2026 =E2=80=93 Nos 100-71</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDom6Up7NBgS48fUZgZf5ceBLKr42K4LHJzFlvuGW4qxICopnxLkEupIjFAfl-zY_FfhNHHdTB=
+AiScsCahBuaxJRFpoxhCa6J6VSYIyFAe-AGgAc5nmjC3oiN9FUnrcQFV4ZirqsmFrhCSaYoTuSF=
+gattLLMKTYcWzRNgfiOAIfYpZxp7Bo38TE7QK2AGUlX34KdFLqfA2HJEb2-zD_o57-4FVSXVNJu=
+cGYKeqWbIzbwY0MTaBEf54BVmBq8IGOPpFZfDVwBPVBhqP70dZqW_fPp_nqKJP5KTwpbDFFDXKS=
+x_GePlyEXYLx_CwgMrVRNZM/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h16/h001.iIMXHEnYwQg7S6r=
+qyCofcGrvIELumDrdCmQXM5W7bew" style=3D"text-decoration: none; color: #0077B=
+6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/im=
+g/media/06a3412e02aff1ea1f7f9ba35f5ed18a9972cac5/0_0_1250_1000/500.jpg?qual=
+ity=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D3a332c3efd9c22d91ce11289159570=
+ce" alt=3D"The 100 best male footballers in the world 2026 =E2=80=93 Nos 10=
+0-71"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPg8=
+kS_Ksdqc2EGILYKRk6rqYMbU7v8b7qbzWuoXmZkjC1zUws6Cy4sggz8LS3PbPQxT1F9AU2E4SK0=
+M-yorHCUrevJOQIaLwcu-igg6EgEybN7fwMN_BW4kP1pAsDp0wz4qo_-GRB2GI3I1FbdXRb6fs5=
+nuGQ80bVx30cyEjiWgEXsQLY28QSdaAHh9R_2maBLgh9h5V7XTAtnh0mILjWsdP4Kf1JEfoPJVg=
+nN4aTnIjmISVuI8ikrcPwLG9R0w_ts50HG9N1TkmUVBPC9N-z5SQ/4wr/Bzh1EJo2Q1u0reIxX5=
+V7Og/h17/h001.AzUVBsG3oibi7YsTgYp4GSZ7812JISFiSUOnCyWFbic" style=3D"text-de=
+coration: none; color: #0077B6;">Chelsea exploring possible re-signing of S=
+am Kerr from Gotham FC in January</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgtjhYSJYcaNsDra0BxnPg8kS_Ksdqc2EGILYKRk6rqYMbU7v8b7qbzWuoXmZkjC1zUws6Cy4=
+sggz8LS3PbPQxT1F9AU2E4SK0M-yorHCUrevJOQIaLwcu-igg6EgEybN7fwMN_BW4kP1pAsDp0w=
+z4qo_-GRB2GI3I1FbdXRb6fs5nuGQ80bVx30cyEjiWgEXsQLY28QSdaAHh9R_2maBLgh9h5V7XT=
+Atnh0mILjWsdP4Kf1JEfoPJVgnN4aTnIjmISVuI8ikrcPwLG9R0w_ts50HG9N1TkmUVBPC9N-z5=
+SQ/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h18/h001.ybq3V3sCpiPKxLHbVMjnFftWaOA_KP-3Avhg=
+9S1UTYQ" style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160=
+" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/2d85d8a5bf772=
+4d563dfc084c76e8d696bef7234/234_0_1613_1290/500.jpg?quality=3D85&amp;dpr=3D=
+2&amp;width=3D160&amp;s=3Db61adfdba41a1a24b2ff67357138e93e" alt=3D"Chelsea =
+exploring possible re-signing of Sam Kerr from Gotham FC in January"></a></=
+td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPg8=
+VqEmlbh9D2ZCByCi3Ej0g8urmopwzGVDeQg5QT1Zs22JXHPDgmmI5S9dcHPDak_MB69DQt4Pu_p=
+4CJvxZIUMocWpoWriW6CMdtPHTY3K-vzvcS321AEdCTYFaH0EsxsnHbJAaJK4YTdTiWNkmXXMGS=
+BKrA_dVcMibEOvfYqXb0s3_F3nUrAJI99JaQNzGnmaibo4kvgiZlc1zNjO3GkfDn-7XlBN_HD53=
+xDHmaenztKWsJ2VKWoQ4zGFBIhYLAkVNYHRo0Si-2z2fsxGUP7PZ89ssHdoEo-GMJBAkR6tY4/4=
+wr/Bzh1EJo2Q1u0reIxX5V7Og/h19/h001.5QIjUKTD5uCn8T7KIXHDI4gpXfm3IqK7puCuMwdc=
+iB8" style=3D"text-decoration: none; color: #0077B6;">As MLS champions, the=
+ Vancouver Whitecaps proved to be a juggernaut of depth</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgtjhYSJYcaNsDra0BxnPg8VqEmlbh9D2ZCByCi3Ej0g8urmopwzGVDeQg5QT1Zs22JXHPDgm=
+mI5S9dcHPDak_MB69DQt4Pu_p4CJvxZIUMocWpoWriW6CMdtPHTY3K-vzvcS321AEdCTYFaH0Es=
+xsnHbJAaJK4YTdTiWNkmXXMGSBKrA_dVcMibEOvfYqXb0s3_F3nUrAJI99JaQNzGnmaibo4kvgi=
+Zlc1zNjO3GkfDn-7XlBN_HD53xDHmaenztKWsJ2VKWoQ4zGFBIhYLAkVNYHRo0Si-2z2fsxGUP7=
+PZ89ssHdoEo-GMJBAkR6tY4/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h20/h001.GFNTOuYOY7ohxBS=
+P3hOH1IPAt00YxHncMQmtnB9hFuY" style=3D"text-decoration: none; color: #0077B=
+6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/im=
+g/media/fa35357e7cb725f77e655c79a71f563253a101ff/189_0_3310_2648/500.jpg?qu=
+ality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D3e45690737cd54f7e915d80b485b=
+25aa" alt=3D"As MLS champions, the Vancouver Whitecaps proved to be a jugge=
+rnaut of depth"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBgtjhYSJYcaNsDra0BxnPgv=
+0Xw0e6DSc0Db5eet3ZB7uRDivlQXOyKQvsvplJQBwaSBuqHs0vPUiDTz8XvlhQd4cxGWI433Tph=
+xvDAiToRdRl3vUKev3IMKfYbGaCDgQ04f2p6zuSb9n955hsRzw_UJ4KS2T3PC-QZXh_SEkUkTmw=
+69lirv68iqlccqdPFHOvdw15BySXGs8LzDKO29McpTKSGJx-njIbuV_8wvMAQ0_9rE1I5L2VaLz=
+j0oMfPQXEiTKGGcnmIV5Mqdmexe7En0_hbFcZvepa6583E1CzrHg/4wr/Bzh1EJo2Q1u0reIxX5=
+V7Og/h21/h001.nCx9wgGJJCk1VTsLhEY3c8R8Xa4HoFIUyKpEcOFlWPY" style=3D"text-de=
+coration: none; color: #0077B6;">Whitecaps reach the mountaintop with 1-0 w=
+in over Revolution in MLS Cup</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEBgtjhYSJYcaNsDra0BxnPgv0Xw0e6DSc0Db5eet3ZB7uRDivlQXOyKQvsvplJQBwaSBuqHs0v=
+PUiDTz8XvlhQd4cxGWI433TphxvDAiToRdRl3vUKev3IMKfYbGaCDgQ04f2p6zuSb9n955hsRzw=
+_UJ4KS2T3PC-QZXh_SEkUkTmw69lirv68iqlccqdPFHOvdw15BySXGs8LzDKO29McpTKSGJx-nj=
+IbuV_8wvMAQ0_9rE1I5L2VaLzj0oMfPQXEiTKGGcnmIV5Mqdmexe7En0_hbFcZvepa6583E1Czr=
+Hg/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h22/h001.mpylF5HJ-i9YsR0CQthl0XCUMAicuQiFKVri=
+BiyMy7I" style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160=
+" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/87a7022d4736d=
+7c9b93dcd04812fcad923497bae/216_0_2272_1817/500.jpg?quality=3D85&amp;dpr=3D=
+2&amp;width=3D160&amp;s=3D6eeaa23dca452e4ee0bca7ca90f7ed69" alt=3D"Whitecap=
+s reach the mountaintop with 1-0 win over Revolution in MLS Cup"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 6 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Soccer every day</h2></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;"><em>In which the Guardian s=
+taff pick one game each day that we think is worth watching. Broadcast info=
+ is US and all times ET. We won=E2=80=99t have a newsletter this Thursday f=
+or the Christmas Eve holiday, so this schedule will carry you through the w=
+eek.</em></p></div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0;word-break:break-word;"><div style=3D"font-family:Georgia, s=
+erif;font-size:16px;font-weight:400;line-height:22px;text-align:left;color:=
+#121212;"><table style=3D"width:100%" role=3D"presentation"><tbody>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Monday: Chelsea host Aston Villa </stro=
+ng>in the Premier League=E2=80=99s final fixture until Boxing Day. While Xa=
+bi Alonso=E2=80=99s Blues looked improved in a win over Liverpool and a dra=
+w with Manchester City, Unai Emery=E2=80=99s team haven=E2=80=99t lost in t=
+he league since mid-September. 3pm on USA Network.</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Tuesday: </strong>Despite being expecte=
+d to struggle this season amid a fan boycott and restrictions in the transf=
+er market, Lazio have surprised and enter the Serie A break as the league l=
+eaders. They travel to Milan to face second-place Inter in the Supercoppa I=
+taliana, which pits the previous season=E2=80=99s league and Coppa Italia w=
+inners (Inter) against the cup runners-up (Lazio). <strong>Inter v Lazio</s=
+trong> at 3pm on Paramount+.</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Wednesday: </strong>Here=E2=80=99s wher=
+e pickings get slim. Your best bet for live soccer will be <strong>Ivan Ton=
+ey=E2=80=99s Al-Ahli v Cristiano Ronaldo=E2=80=99s Al-Nassr</strong> in the=
+ Saudi Super Cup final at 11am on Fox Sports 2.</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Thursday: </strong>We=E2=80=99ve had no=
+ success locating a stream, but if you really want to follow soccer on this=
+ day, you can use your score app of choice to keep tabs as Mohamed Salah an=
+d <strong>Trabzonspor face Sebat Genclikspor</strong> in the fifth round of=
+ the Turkish Cup. 11am.</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Friday: </strong>Not much on offer on C=
+hristmas Day, but if your score app works on Thursday, <strong>Al Jazira an=
+d Al Dhafra</strong> meet in the UAE Pro League at 7.50am.</p></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Saturday: </strong>Before the Premier L=
+eague=E2=80=99s Boxing Day slate really kicks into gear, tune in to Middles=
+brough and their bright bunch of young USMNT players are top of the Champio=
+nship. <strong>Boro v Sheffield United</strong> at 7.30am on Paramount+.</p=
+></td></tr>
+<tr><td style=3D"padding:0 16px 0 16px;border-top:2px dashed #999999"><p st=
+yle=3D"margin: 0 0 16px 0;"><strong>Sunday: </strong>Can Pochettino=E2=80=
+=99s men pull themselves up after spending Christmas week at the bottom? We=
+=E2=80=99ll find out in <strong>Manchester United v Nottingham Forest</stro=
+ng> at 11.30am on USA Network.</p></td></tr>
+</tbody></table></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 7 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Trivia answer</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Carlos Te=
+vez addresses the crowd after his farewell match." src=3D"https://i.guim.co=
+.uk/img/media/57e08a2e43e4eabb0354b84c45e4856642d8e886/0_0_1758_1162/master=
+/1758.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3D1f460c1f0b24a51e=
+977489a474e6f5c1" style=3D"border:0;display:block;outline:none;text-decorat=
+ion:none;height:auto;width:100%;font-size:13px;" width=3D"566" height=3D"au=
+to"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Carlos Tevez addresses the crowd after his fare=
+well match. Photograph: Agust=C3=ADn Marcarian/Reuters</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;"><strong>c)</strong> By attempting to make =
+him train in a Brazil jersey</p>
+<p style=3D"margin: 0 0 16px 0;">Key word: =E2=80=9Cattempting=E2=80=9D. Af=
+ter Tevez apologized, then-manager Alan Pardew let the West Ham squad pick =
+their teammate=E2=80=99s punishment. They had him make a donation to a loca=
+l hospital, but when they gave him the Brazil shirt to wear, he refused. =
+=E2=80=9CI can get all my salary discounted,=E2=80=9D he told an Argentinia=
+n radio station, =E2=80=9Cbut I am never going to dress in Brazil=E2=80=99s=
+ or River=E2=80=99s shirts.=E2=80=9D</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px">
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+
+<!-- RETENTION START -->
+</div></td></tr></tbody></table>
+<!--[if mso | IE]></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:newsletters@thegu=
+ardian.com" style=3D"text-decoration: underline; color: #0077B6;">newslette=
+rs@theguardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEAnMu9V-uhz-U3L0GbVLcqzJ=
+ZMHNAcm43lrDH4PVJW0O2itPR1ZLg7ou-8dcvIbZIYykdxBWH8jyQe7moaEP9ofX1WYI_1otwZh=
+WqkP6zQ6ANois7A6rf6VUwW8itVsPgKB9EaPeWp4E17_OB8lpxuNPSGFX-bk81c0f7WoEBl5t-y=
+pFFJ7FZQIz59iSOaZJ8Pj9iHIlc8a6nCYZixGV8eD/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h23/h0=
+01.3oGkfD_972fWfRapAVMbTgSgTvGxR6TlcRdM2tgQYZg" target=3D"_blank" style=3D"=
+color: #0077B6;"><img alt=3D"https://www.theguardian.com/us" src=3D"https:/=
+/cdn.braze.eu/appboy/communication/assets/image_assets/images/614211d0ff8fc=
+b5f969e0ccd/original.png?1631719888" style=3D"border:0;display:block;outlin=
+e:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width=
+=3D"169" height=3D"auto"></a></td></tr></tbody></table></td></tr></tbody></=
+table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRcbiU_r3lYVocOt__7SIAUZGJ=
+7UiOuBVJfb6ZE-tDaRv5JWA-dc3bV-oXibRpnryKtjtoWHcB-_MyM13Ly1M14vd23ND3Sd3pq27=
+mAIviwDGjQyVV_CIqSKUhtiaWIsQC5HEPoYzqFkYo1Bo7GY9PetE7WHaUVG3I-OtXhA9_nRGCoY=
+kzrv6Al2UoHoChLpxn4Bc1_tIkAZcRCp1p2_ogqA/4wr/Bzh1EJo2Q1u0reIxX5V7Og/h24/h00=
+1.khNj3esbOV8LFX-LfGqY96VxPSjBgRLw6_-Hw8OswkQ" style=3D"font-family: Guardi=
+an Text Sans, Arial, sans-serif; text-decoration: none; color: #0077B6;">Ma=
+nage your emails</a> | <a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdDevU7uuHt6K_5zaO_ntyE7Unu01Eppyv6=
+4P1mcqNhUDYBXNKMDfiQtRak4Sahmmj9tOnwPsSwzGN33ykPob4ud3oa97lSX4ciR_7QVETC2Ab=
+ZHRafUA6SFW48yR0TL9-PU-2kIk6kPLeWzY4hkWCZ0rw79Y53xsQyvG1-gns3B_bEp0bvwZMrQ/=
+4wr/Bzh1EJo2Q1u0reIxX5V7Og/h25/h001.eVS67d3O8sq4M3EQfUPEJDa8dWfcby9B6m3FjNc=
+Ua0o" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-dec=
+oration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ Soccer Desk. Guardian News &amp; Media Limited - a member of Guardian Medi=
+a Group PLC. Registered Office: Kings Place, 90 York Way, London, N1 9GU. R=
+egistered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</div>    </body></html>
+
+--f97bcc1bef49d6b3187a9680f7b213315b2bbd027c3f3ee39543c13a47a5--

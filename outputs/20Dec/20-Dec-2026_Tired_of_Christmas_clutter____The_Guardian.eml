@@ -1,0 +1,2451 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:3254:b0:322:ebb3:6db6 with SMTP id o20csp3974023lts;
+        Sun, 20 Dec 2026 01:06:01 -0800 (PST)
+X-Received: by 2002:a17:90b:5650:b0:3ac:9ad9:6afe with SMTP id 98e67ed59e1d1-3b9b4234bbbmr2116731a91.39.1797757561225;
+        Sun, 20 Dec 2026 01:06:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797757561; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z0ff4Wpkt15AC0oYyLApU0oyqmlTgrxx3iNKg6BCItF6TMgYeOdOWYLuUBX1jnLU96
+         jItiU5vBl1vpZaFNciu3bLi7kg5XO/CBm/mdGAWxDpMiSsLDjEj1zio7Gy+m4MMAjYiU
+         89ORVJWi7MIJfz/MVttXviIpSY1uBxV3QY2Zd0yWk0MehNPR8EnPgGNB9wAAXrs0VZk9
+         X3qG2YRyHwfqGERWt2hPVcn4DgFn3Hl9jzvuOQ15RXRkobIZ1GQG+CfCF2YE8XMJJ6Kx
+         FZFW4+Br5rd70nsZCWf6b3K4v8IWXbMtrlSq1TKwPjBLijGGZ2mV6/Mlfbs+bdjmcQEy
+         XZkA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:list-unsubscribe-post:list-unsubscribe:reply-to:subject
+         :message-id:mime-version:from:date:dkim-signature:dkim-signature;
+        bh=l0GTEH3p9ZiJJ6cwHCVoZ+RGC3uP8489rlZmPSL9C+0=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=aDfeC3qQH+bso8ZT9O92VhhxZykNDTqTaPOb/baFIADtZY1SR9igIcf1J9qloqe66P
+         8MusBz1ZkcoI1tDWYPZ2UaZ2LHaCpSBuA2b0e4trNcbqBt7Bk8QF2Vo+9xvk1nEwhl2o
+         jyP/vXI1ugFz3Ju+tuYNwaCsqmv+aO640MCIDPPFX5N0v/2UkrB3xTh94yMmmCqRyRFk
+         dDFL8ezLzF4MF5bFPnEkp5vSYKrBjXX1CsPhFInFhjAhGFbJoiHNNgRzh8R/SvQ+PoM/
+         BCyf8xk7abslRjISxPOjKC2a8rCAcCwz6dbsSTg3mroQdL2fAF6wBejxzKwcUbfXlw8g
+         L28w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=G0cp7QAQ;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=vKLVqbQi;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+Return-Path: <bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com>
+Received: from o1393.abmail.editorial.theguardian.com (o1393.abmail.editorial.theguardian.com. [167.89.49.122])
+        by mx.google.com with ESMTPS id 98e67ed59e1d1-3b9b0d62a4asi7523486a91.3.2026.12.20.01.06.00
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 20 Dec 2026 01:06:01 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) client-ip=167.89.49.122;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@editorial.theguardian.com header.s=s1 header.b=G0cp7QAQ;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=vKLVqbQi;
+       spf=pass (google.com: domain of bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com designates 167.89.49.122 as permitted sender) smtp.mailfrom="bounces+8143873-fb61-mike.mcconigley=gmail.com@abmail.editorial.theguardian.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=theguardian.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=editorial.theguardian.com;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1797757560;
+	bh=l0GTEH3p9ZiJJ6cwHCVoZ+RGC3uP8489rlZmPSL9C+0=;
+	b=G0cp7QAQou2ky1OZ7bnLoQTuaMm6Vgrvh70aEbWCFO7/Xs3O2JLBxl+IaISF7VbIpc6b
+	jTKe94TfmfMzVhMtbMVsDtODL1ugaOlezyCc41xrVRqEi1Qc6KZc3SRZSIFeqGZtaJsHUP
+	xNbilR8yX4zf61vSkAIpwApkKyAALAB7NSS0Iz78eNI7BX8Jxp0cS4KNfSmWq4DYY89mQc
+	sqtQMYH3C3qHijV1R9YWHJZTp8EMps8RQvYOaGoHgC0GP/Cettd/r4VwTCoYKDPk6HUMSb
+	nT9xaszp8c4JCQm0v3i4+WlZBw4UIX0NYhNWIvrLLzduYvlyYLOyWbYOxEKh++Mg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1797757560;
+	bh=l0GTEH3p9ZiJJ6cwHCVoZ+RGC3uP8489rlZmPSL9C+0=;
+	b=vKLVqbQioW5ZO3Dh+ImG1WZurCHPb77wFcYYDgApAaErxkqUU4OQ6qzZwwHoFzQoFAum
+	bNvGeUkDvLetNIUr1nUwiJUgrpDXbaKQkqYafNCyUPajJO31fcM+orD1y1Zwa07B6/b/Qr
+	3fTD/3xV2OhtfflRzez7uY+G809XqV4S4=
+Received: by recvd-5b69d8bdc5-rnflm with SMTP id recvd-5b69d8bdc5-rnflm-1-6B279A78-29
+	2026-12-20 09:06:00.219392775 +0000 UTC m=+304899.031013659
+Received: from ODE0Mzg3Mw (unknown)
+	by geopod-ismtpd-13 (SG) with HTTP
+	id fFTsJqaEQcWoESiI7wLi6Q
+	Sun, 20 Dec 2026 09:06:00.158 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=e0e92f629775d87b65dbbc4b016bc30bf6853c5124093ba65f26998e9dc0
+Date: Sun, 20 Dec 2026 09:06:00 +0000 (UTC)
+From: The Filter <info@editorial.theguardian.com>
+Mime-Version: 1.0
+Message-ID: <fFTsJqaEQcWoESiI7wLi6Q@geopod-ismtpd-13>
+Subject: Tired of Christmas clutter? | The Guardian
+Reply-To: thefilter@theguardian.com
+List-Unsubscribe:
+ <https://profile.theguardian.com/unsubscribe-all/13579145%3A1797757559/33461c213dd64e3a90e28dec8cc33e39a3fc9d48>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2Ev71ubCZWuHo1DTvuNLckzdVEK2i79nmusQdsYIOGc4L=2FOuRSk=2FyKcYYF7?=
+ =?us-ascii?Q?ykwKBS35sV9Q3Xa4W8Xv2wb3Zyl6qYfUaOH0Cmm?=
+ =?us-ascii?Q?VMPvzcZxCv=2FakJAXggm2R274HMZUhQMKBvpuNa2?=
+ =?us-ascii?Q?CBKUlo0Ql4+meqN=2FPzN1VZ9iKToXmO16RgeNkqg?=
+ =?us-ascii?Q?SQN4=2FIAaG79EipqRE5=2Fd0HgK1xNv4YKEDbTdQvx?=
+ =?us-ascii?Q?nSM6I3kOpp+=2Fs0pCskYROGNbg0Isfn6pdv019W2?= =?us-ascii?Q?a4vx?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprDrjDW6011yC6XOo?=
+ =?us-ascii?Q?3uya5MXBL3JfsW3X7X1CaXw0DV4loBjlKUy4v5=2F?=
+ =?us-ascii?Q?mEsGZqdU3YcBwC6B42buXFpFkJ0RbXhIUdYe8jc?=
+ =?us-ascii?Q?Hbf6=2FSLIyDeEPNSzHFOSXKg6JrjiPZp8Xp6GviG?=
+ =?us-ascii?Q?Fk=2FzYuuqXEdhisXs2wC2Ux+GjAF9DnQGbEQmHmX?=
+ =?us-ascii?Q?5cS938Qpxagg++4UJdiEU64Mp1Xw0nY6Gb5lQmL?=
+ =?us-ascii?Q?EHTLSKvtnRur6KVjThKwJsqy5Dj5rLL7QGKL37J?=
+ =?us-ascii?Q?Yz5oddwYzesbXrZjUhJ6MLHX3BZprLkJ39HzmMf?=
+ =?us-ascii?Q?MBqi5IMSLwweJpqFmvFGRBnuW=2FsQpJbs0=2FaC1MC?=
+ =?us-ascii?Q?Hm6iHZ1YE2Q0v0FWq1bN1AGQlxn+Nb30odoafcq?=
+ =?us-ascii?Q?Kf=2FHaipHnu2Reeg8NlmbEA8Id2tvwY4I+j+rl9L?=
+ =?us-ascii?Q?JtJeaOLLrssqSamt22rE2tLO5JekjHnCCszkEFo?=
+ =?us-ascii?Q?s78NXb0xtFF2ITx1HueUt0r3m2+H1B0XFV57htl?=
+ =?us-ascii?Q?RZfk=2Fuqmg=3D=3D?=
+To: mike.mcconigley@gmail.com
+X-Entity-ID: u001.BbpwILxocfqEYp+CrGsJkw==
+
+--e0e92f629775d87b65dbbc4b016bc30bf6853c5124093ba65f26998e9dc0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+What to gift instead. Plus: Paloma Faith=E2=80=99s festive favourites
+
+
+
+
+
+
+
+
+
+
+<!doctype html><html lang=3D"en" dir=3D"auto" xmlns=3D"https://ablink.edito=
+rial.theguardian.com/ss/c/u001.qjoE_Jx5-6eYpfl5fZDjgQ3eZuNrYDrv3tpCpZcra8zM=
+m5QZDpD2dMZxEOMLt6FW/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t0/h001.dqOdV3gX2znAQkINT8V=
+F6YOPaE-szGmAhAlu0_FZR0s xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=
+=3D"urn:schemas-microsoft-com:office:office"><head><title>Forget Christmas =
+gifts that gather dust: here=E2=80=99s what I=E2=80=99m giving instead | Th=
+e Guardian</title><!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" c=
+ontent=3D"IE=3Dedge"><!--<![endif]--><meta http-equiv=3D"Content-Type" cont=
+ent=3D"text/html; charset=3DUTF-8"><meta name=3D"viewport" content=3D"width=
+=3Ddevice-width,initial-scale=3D1"><style type=3D"text/css">#outlook a { pa=
+dding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style><!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style><style media=3D"screen and (min-width:480px)">.moz-text-html=
+ .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style><style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style><meta name=3D"format-detection" content=3D"telephone=3Dno, dat=
+e=3Dno, address=3Dno, email=3Dno, url=3Dno"></head><body style=3D"word-spac=
+ing:normal;background-color:#FFFFFF;"><div aria-label=3D"Forget Christmas g=
+ifts that gather dust: here=E2=80=99s what I=E2=80=99m giving instead | The=
+ Guardian" aria-roledescription=3D"email" style=3D"background-color:#FFFFFF=
+;" role=3D"article" lang=3D"en" dir=3D"auto"><!--{% comment %} Required Cam=
+paign-level variables {% endcomment %} {% assign
+				identity_newsletter_id =3D "the-filter" %} {% assign utm_campaign =3D
+				"TheFilter" %} {% assign CMP =3D "thefilter_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;"><!--[if mso | IE]><table role=3D=
+"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td cla=
+ss=3D"" width=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:60=
+0px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-lin=
+e-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width=
+:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"=
+border:1px solid #DCDCDC;border-top:none;direction:ltr;font-size:0px;paddin=
+g:0;text-align:center;"><!--[if mso | IE]><table role=3D"presentation" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"ve=
+rtical-align:top;width:598px;" ><![endif]--><div class=3D"mj-column-per-100=
+ mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr=
+;display:inline-block;vertical-align:top;width:100%;"><table border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tb=
+ody><tr><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbod=
+y><tr><td></td></tr><tr><td align=3D"center" style=3D"font-size:0px;padding=
+:0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border-spac=
+ing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"The Filter - Th=
+e Guardian" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoM=
+BGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UmwcowE-cK-WYoShlTkUt8d-tZ93Wy44gO2nQMM=
+689v9e1Ez65Rp31OW_3MiSWkLh3SXxdEbmOht9v3gef1hUJNcbbOWFSLQLi9W3z257i-hvYQmJG=
+x5_ICWvQpHC9ArM2hOZAzQOODA0H-ZKtVj89h/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t1/h001.9K=
+E7b69oofC84OaHyq8DMT-ITWiE47LU2DNzMqRVI80 style=3D"border:0;display:block;o=
+utline:none;text-decoration:none;height:auto;width:100%;font-size:13px;" wi=
+dth=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr><tr><td>
+
+The Guardian=E2=80=99s journalism is independent. We will
+earn a commission if you buy something through an affiliate link.
+Learn more=20
+( https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRy=
+TNtZQ7fIEMgszcCSneHEDeJTUL46BRSeX6bElifru_PxVAEBb_aDG7gUfWjkxTo2BDlgOpF7WVO=
+8xmHsteLM69EoIWRXaUOXNd2CtNJtw3T7SVllzJqMo7OQstcKQtoQ/4wq/vSUMiEhHTC2fhdH29=
+Z-CqQ/t2/h001.mwLpS_7haIPtUCHT7LYGRl7SjSPGmLIiY2bVZywJ33c )
+.               </td></tr><tr><td align=3D"center" style=3D"background:#FFF=
+FFF;font-size:0px;padding:0 0px 0px;word-break:break-word;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+order-collapse:collapse;border-spacing:0px;"><tbody><tr><td style=3D"width:=
+598px;"><img alt=3D"A deck overlooks misty Northumberland hills, beside a h=
+ouse with glowing windows at dawn" src=3D"https://ablink.editorial.theguard=
+ian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UkXtEQMaiwsQ8lPU=
+FU3BmA3Mbi6hDnfEixCCL-TMtQoeebc3XALlr2YZZxTJkzMjhNrrIZ3xQCmnRWOH6GcJPVP96Gy=
+IkxU1yz8lt9uC540oMRIEPSehdVTa6PjHaqi9xXYM4KruYcB61nhhVWZC5a7MREWDRY5tSYGSaW=
+SmUPW9umSzKha59iEEubQcSO3QUD902BvRWDSuDWPtj8NlRIB/4wq/vSUMiEhHTC2fhdH29Z-Cq=
+Q/t3/h001.VvxH_uLpO2SL2Ij_5cyxcG3q3ekTpalDPQDCFmZ95P4 style=3D"border:0;dis=
+play:block;outline:none;text-decoration:none;height:auto;width:100%;font-si=
+ze:13px;" width=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr=
+><tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#F=
+FFFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#=
+000000;"><div style=3D"font-size:14px;line-height:17px;font-family:Arial, s=
+ans-serif;font-weight:700;color:#BB3B80;margin-bottom:8px">20/12/2026</div>=
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 16px 0;">Forget Christmas gifts that gather dust: here=
+=E2=80=99s what I=E2=80=99m giving instead</h1><div style=3D"font-weight:40=
+0;font-size:20px;line-height:24px;margin:0;color:#121212"><p style=3D"margi=
+n: 0 0 16px 0;">From olive oil subscriptions to treehouse stays, these thou=
+ghtful gifts go beyond the big day. Plus, Paloma Faith spills her festive f=
+avourites</p></div></div></td></tr></tbody></table></td></tr></tbody></tabl=
+e></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody><=
+/table></div><!--[if mso | IE]></td></tr></table></td></tr><![endif]--><tab=
+le role=3D"presentation"><tbody><tr><td><div style=3D"height:20px;line-heig=
+ht:20px">=E2=80=8A</div></td></tr></tbody></table><!--[if mso | IE]><tr><td=
+ class=3D"" width=3D"600px" ><table align=3D"center" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:=
+600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-l=
+ine-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-wid=
+th:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=
+=3D"border:1px solid #DCDCDC;direction:ltr;font-size:0px;padding:0;padding-=
+top:0px;text-align:center;"><!--[if mso | IE]><table role=3D"presentation" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=
+=3D"vertical-align:top;width:598px;" ><![endif]--><div class=3D"mj-column-p=
+er-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;directi=
+on:ltr;display:inline-block;vertical-align:top;width:100%;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody><tr><td style=3D"vertical-align:top;padding:0;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody><tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0p=
+x;padding:16px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cell=
+spacing=3D"0" width=3D"100%" border=3D"0" style=3D"color:#000000;font-famil=
+y:Georgia, serif;font-size:13px;line-height:22px;table-layout:auto;width:10=
+0%;border:none;"><tr><td valign=3D"top"><span style=3D"font-size:24px;font-=
+style:italic;font-family:Georgia, serif;font-weight:400;line-height:140%;co=
+lor:#BB3B80">Aimee Robinson</span></td></tr></table></td></tr><tr><td style=
+=3D"border-top:2px dashed;border-top-color:#999999;background-color:#FFFFFF=
+;padding-bottom:8px">=C2=A0</td></tr><tr><td align=3D"left" class=3D"text" =
+style=3D"background:#FFFFFF;font-size:0px;padding:0 16px;word-break:break-w=
+ord;"><div style=3D"font-family:Georgia, serif;font-size:16px;font-weight:4=
+00;line-height:22px;text-align:left;color:#121212;"><p style=3D"margin: 0 0=
+ 16px 0;">Every Christmas, I question how much more stuff we all really nee=
+d. We=E2=80=99ve all unwrapped a present that wasn=E2=80=99t quite right, o=
+nly for it to end up gathering dust or quietly make its way into the regift=
+ing pile (or be donated to charity =E2=80=93 see <a href=3D"https://ablink.=
+editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhH=
+ewBMv418EZ_rQj2ky30TsKe__YpyDdO4WOX6CrAfsd-bodWJkA-mS9mtalgQc23vWw5xXlUbmE7=
+Bl5kzTKNQFbYwFZ9r4FFARKBAmBVLtZefU0i0bgVgFhR0S4-EiwJwYTIJWLWZWHRd5vLxuMqgfm=
+NncaH03RwpiWEITA-4wCmkIXHNcNvqF7djje2J_wxHvbnVZwXZ7lyoeoe093-YXH9_R-lequtFk=
+k4Wmcbty9FD4b5NdM_UwrktHfHjeWQg5v4kDJiI64UuodBfy7z6aGnPg/4wq/vSUMiEhHTC2fhd=
+H29Z-CqQ/t4/h001.YlRj0qsS5Bfc4caLEEffh5ja2NnwzSgbZ_X7uwzn6uA style=3D"color=
+: #0077B6;">last week=E2=80=99s newsletter</a>). I=E2=80=99d rather give so=
+mething the recipient can look forward to long after the decorations have c=
+ome down, whether that=E2=80=99s a charity donation, an experience or a sub=
+scription to, say, a nice coffee or olive oil =E2=80=93 something they use =
+every day, elevated a little.</p><p style=3D"margin: 0 0 16px 0;">When I wa=
+s asked to put together a guide to <a href=3D"https://ablink.editorial.theg=
+uardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj=
+2ky30TsKe__cpM95s7jhwowU1w1zdUWCXkwDY4UeOi8Le96Z2iafL380mibB4424pinmjX6XrzY=
+3gaaGXHMBkAxTX5V6bX8lRLuddra1rCxWtjYZo48dpG0ssWDocIxkw2rXrKGUK_IJeQSlMawwIp=
+pMQvProO3d5z0HaFz-_-exzOP1ecyf4SaIFBuTat8YdhPvFOfCoRNt4cItWHePyzuNUjrR7hf-9=
+DvScaP8BAz-jl8_7enNUzPp6L2rM5hmkLdW7-95MvY/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t5/h0=
+01.QYCACwpoLjaXVeNybIG3QpuydIUt0JGUPiyXYQVyWec style=3D"color: #0077B6;">su=
+bscription, experience and charity gifts</a> for the Filter, I was pleasant=
+ly reminded of one of my favourite gifts as a teenager, a Kerrang! subscrip=
+tion. I spent every Wednesday looking forward to the latest issue landing o=
+n my doormat. Maybe not everyone shares my enthusiasm for 2000s rock bands,=
+ but the many types of subscriptions available now =E2=80=93 from <a clickt=
+racking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-m=
+aoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96Abd=
+fSu9B0i9SmMT5WuiCZ6O2txM1z2GgMnuFyZ1VBrQY2s3DgJ21M0hyZzK9hh13MlWAJ3DiofkLft=
+ODdmWIX74jc5FRH8c2l67nqw_8EBn6JLHpwGBd1SDB1hsb210nzsLeyUTJFwrO69iupN18X9Azb=
+qovIPbbsbHZx_mzJQbKrHskkOFoWxI9xsNW5GItJv4sPW-FGy2u_ImeaL8kHMXvR1gvU3ZZW3jU=
+sq9hmGTSKA_G_4mplY5eixdzFPo1I1zOi2Wl87MIJKeSpILd69qre0_-sMcLdesIBVbMTm5RPUn=
+hGQW6Y1lZYobf3W8OU1BbhG82oV0dn5kAQQgflnfXajYjtZr5wtnNe0_F2BZrXqFz2DmQirHDA7=
+Lk1MvFEhhX-L-3faJyAPX2biyyZjBjD6urhdhFJaidWxWnB1YtOMznfA1s9u/4wq/vSUMiEhHTC=
+2fhdH29Z-CqQ/t6/h001.-5vlXaov7piq7B9UEWL3q_Oa1ynpvoC11SIsQa6FVqk style=3D"c=
+olor: #0077B6;">cheese</a> to <a clicktracking=3Doff href=3D"https://ablink=
+.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlw=
+IW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgNwrnIQ8=
+P3Vq_gVxf2HTWdVYD4TcKoN56rZbWcdd78rqDnXfCbgKltu6CeiaJFqOhtDcIhYZuUcVrZ8fSRq=
+TvXto6gFbw6TxtJ-Ae26sB0M3RDA124vQQ9GsVwDCkjA0hI54Ez4LtZwkUiKRkuffsGl1jbvWjD=
+uiZ1UfUeELkT8FbW8HUosFIiFl7WnGgwFj9UsZlprlQBD2-FJfzqG_h_PUeT5mMrKmKptFdH3D0=
+OqTCKiq7LwINjVhOSHuzaJvgCJ81aH1KJ3SK1_cU_H9iiEBNi2PnuWeY0uvoVZI3swoZ6tHzrj-=
+a3umM4UNPQyIaE7hSHvgJHhDKHoiXniJ-oocJPtIFHrnky-CUhNI1sI_tB77N9IbToCKE_Uawql=
+NKWBrkQJS6JbD4zog-Jpyptu/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t7/h001.8EYILYQUCdUjcOH=
+zsYNJTXAlY4225ZiUSAbK75g8Fsw style=3D"color: #0077B6;">knickers</a> to <a c=
+licktracking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u0=
+01.-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU=
+96AbdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgMpYrPlVHXx7Lxb-ik7ET73qNLl-f9jpBjd1U38VHH=
+iQk-QXEL8Cw0pzNbAga13-XZilOYmXhUBBXHbxtiHxBGYno7U6kDVuv_6egfZ7879qChuuqMlbA=
+-kZO_ZI3VZCtjv9kaGpiOfbgZ_lA9ifyW8Y0bCCIAHc8DZ6X98_7_ZYfOaj-SOEuLbFxO8WMxle=
+ZN131gnGabgNpN_ypctReJR-BGCIcI4nJMKR3ddGXbSzPv5OETeyupE3WKFw36GB6Lbtl3SkQKE=
+cemY5pOkOBEOIQLI2vGHHEYL5e2Ak4qgzqzqdkFJKRxZPYzorktN7uYW2tcmDoTXFuWCiXXZbao=
+0Wj2ICdILOSa-N3uBmB7xAsv0lOzUCDMBMcj-ELiQGjbC8VJ7lw35rXNWkrvNprvdDA9ToFM9Sx=
+9ZkTWR7MK8rw/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t8/h001.nSOROzmXblwC9UDQG-QIapD-gv1=
+o5rhP4Ph5pzzklnA style=3D"color: #0077B6;">books</a> =E2=80=93 mean you can=
+ find a lovely idea for almost anyone.</p></div></td></tr><tr><td align=3D"=
+center" style=3D"background:#FFFFFF;font-size:0px;padding:0 16px 0;word-bre=
+ak:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0px;"><=
+tbody><tr><td style=3D"width:566px;"><img alt=3D"A colourful bouquet with r=
+oses, tall green spears and pink blooms sits in a glass vase" src=3D"https:=
+//ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_=
+xtxJtNZ-864UkmavkxLYWtIaZKzSC_FF4xICJAR1-W4p-O1KvC3L3Dn3WpNCRNBvNJ9lL99f5as=
+9o389KRA5A9nh820zRsrV8kVsTbgL7zbcHd_WmB4T7c1wKAm2SkWhnv11JSlcm_CRT2a05h95op=
+7P0DmMijyVR3P9jz4GUoopznF_Es-1AhvXwkuB42eqHJ_ymLwMrsGC5L73U1ut9jEiq3KxB8KZB=
+6/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t9/h001.5egpvqhuUsiCeqVzjX0F72wmNnJiE6kRers_TC=
+aTwjI style=3D"border:0;display:block;outline:none;text-decoration:none;hei=
+ght:auto;width:100%;font-size:13px;" width=3D"566" height=3D"auto"></td></t=
+r></tbody></table></td></tr><tr><td align=3D"left" class=3D"text text-with-=
+border" style=3D"background:#FFFFFF;font-size:0px;padding:4px 16px 16px;wor=
+d-break:break-word;"><div style=3D"font-family:Arial, sans-serif;font-size:=
+14px;line-height:16.8px;text-align:left;color:#707070;"><img width=3D"15" a=
+lt=3D"camera" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-ma=
+oMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864Um26yGjpkrB1RuLDmUmNqbvxDP4TwvNtMnCvv=
+1WhorBBBo3PdTeQz9-qSZMUnauAHmg0-9QUuQKsyIxzOsr4ITMBMPnTZ-KwGG74a10cRJczAbCM=
+Q0WQpxqjPG5oyb5aqAqpHeLZeeaL77cxAsc9gmt/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t10/h001=
+._pVykB4uj1jMirY7LyFt-LBT9Y9xuZm9WJBXLHwOu5s> In full bloom: a Freddie=E2=
+=80=99s Flowers subscription keeps the bouquets coming. Photograph: Zo=C3=
+=AB Phillimore/The Guardian</div></td></tr><tr><td align=3D"left" class=3D"=
+text" style=3D"background:#FFFFFF;font-size:0px;padding:0 16px;word-break:b=
+reak-word;"><div style=3D"font-family:Georgia, serif;font-size:16px;font-we=
+ight:400;line-height:22px;text-align:left;color:#121212;"><p style=3D"margi=
+n: 0 0 16px 0;">My friend Carris is already a convert. =E2=80=9CI was stump=
+ed for gift ideas last year,=E2=80=9D she says. =E2=80=9CMy mum loves flowe=
+rs but never buys them for herself, so I decided to treat her to a <a click=
+tracking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-=
+maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96Ab=
+dfSu9B0i9SmMT5WuiCZ6O2txM1z2GgNb4mcXqI7lfFGGZnkwBKQQZn5noTqoQQUIomEKKkFtEfn=
+Au6VljaZdU4x50CnTKelaI9LDjXW6zmXK6f5l6xsXZFWPZojDQhy36gqfZCZnzJyoRppBIsxkkM=
+2WU8cbWT32QlEGOBy92-VRXI8Sn_IduH4chLpU7vfgHO1dZW7zQRkQ3umCbOBmdCLP9ZeahyMl7=
+K2iMLWUBRULzmh27QORM1rHtSdwOEau5xVVOQ8BtTuOrnP9sYeNyQS2i_W0EZcsIrR4F1n2QcP0=
+sqVhEOvZBFY_J-ur_gmMvm5NjvcS6Si1oVEsD2H5oKRTEsHRzgnKcxbuhVzQITPercOMUQiE9QW=
+a_i0GuHRffv9E_Wb43itWhEbeomZqVJ-AvB4jmkFpG0pj4w4p1ydBQPWmPGNr/4wq/vSUMiEhHT=
+C2fhdH29Z-CqQ/t11/h001.GJJWvlZum_-IyC8DyX1ZAUTN9rPV9sZqtDtZ_AjUIug style=3D=
+"color: #0077B6;">Bloom &amp; Wild subscription</a>. It means she has enjoy=
+ed a fresh bouquet every month this year, and she absolutely loves it!=E2=
+=80=9D The Filter=E2=80=99s favourite flower subscription, <a clicktracking=
+=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKB=
+rIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i=
+9SmMT5WuiCZ6O2txM1z2GgOlGz0e0ccaDZ2Y7Aur3MYo1dwyOLIFjc1d8gsNNX836GGNHFPCxdz=
+HmtElzRGh_KKOXrLncUnY75B5FsyYbe_R90lfEM5_D6f-j7afXreB0fG_MpFnAbUvtPMkKxzcUI=
+GvBTSCMwtYH_Cgnd6IZ7kiSTXqtyTz02ZekLKTzYaTnwyxcRGDK_JIz2r54yiBon7JMbJYoRJ4T=
+VS5qu9z4ocq84I3q8-i1s8FvHIbgWuVIzGWQ0PCA24fj8REeVQjWnjJt29dosVNPzRmxzEXQvPC=
+4v-uH_RPhTSBXpGJWLfzdD24sDBn3duWwxpcF0BdvBYlcT1NBpXguh_kibCn6IVtoESKHTs8Yzp=
+aqbeOwMBqJ_0LGttV8Eh6hFTU6mnMWdYlJxG8HDxwiM0dQg_B7xx3/4wq/vSUMiEhHTC2fhdH29=
+Z-CqQ/t12/h001.5nUXSGzyP_dUOL6yLtxaV9xyYZBE4p2wRaXxAWdoZQA style=3D"color: =
+#0077B6;">Freddie=E2=80=99s Flowers</a>, costs a little more but offers <a =
+href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6=
+KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__QwIuKZfsaWShIruHXLUDRUQvYcf=
+f4HIkrdi80991U4UG1d-ZYttRD4fLNlYOhdAIOW6M8RJfU5VDZh7nvRmt-6OyK6gyVuxEirF1qW=
+P6D98CxrMNpDe9nCbpcqC6aPRX-u8ooQu8_yMe7Kiwr1gcUqKEQBAkvBeCst0tdJGFXWdxNFiwq=
+llNFtwKA_uXt70QX9W-lG-KgXOO0qDV06WXeA/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t13/h001.k=
+ypQxeNKoVJn6jzmW5noRW0BN5zk1VEtAfc1e_N7AIE style=3D"color: #0077B6;">dramat=
+ic bouquets</a> our tester, Zo=C3=AB Phillimore, loved. (As ever, be cautio=
+us if your recipient has pets.)</p><p style=3D"margin: 0 0 16px 0;">For foo=
+dies, a subscription could also make a more original gift than a traditiona=
+l hamper. My partner is the chef in our house, and <a clicktracking=3Doff h=
+ref=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6K=
+zY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT5Wu=
+iCZ6O2txM1z2GgPI12Ys3sezIlOJp00Xc_wpBlCFfiWSUq1GHXUOjNqbar5BTuK6CcYwnj6nrab=
+SGqyHbAG9m6agYo_dWfNpeHhft13dNgXrEWqkSuHpAzpCxzajW_e62PraBZR3FzFOpbVd4lgRb4=
+Xc9btw4nWxqySGNK7KzLLKKUNyy2HGpNxi_yRjiukGUeDUjkbPBqi4gfUk1rkDyuLiG8PFja8wA=
+McwHj6TwM4SRsTZr4r-Vt2aZ5vIz-hjSWplWsGYxBgq3fMCStBul25NbBzRPnJSWyIEzhoG2NCs=
+VITes4mc7K3N9y0waeJivozUINpscY6OHvn2m0w3zuB9_2s2xDcAcqzr2gMobR0kI7rPirCt-an=
+dtp9r8KA7Jv68lmDcgB5FWVfh0ERPhXbDDPK-Q7C8FDOribFlKf2ivv8lBVLixYi7RA/4wq/vSU=
+MiEhHTC2fhdH29Z-CqQ/t14/h001.BMmKoQ5iYLofo7h5Uf41C1sY4Tpixnsv8wW-zquXVBo st=
+yle=3D"color: #0077B6;">Citizens of Soil=E2=80=99s Olive Oil Club</a> was a=
+ big hit with him, letting him try oils from independent Mediterranean prod=
+ucers he=E2=80=99d never find during the weekly shop. He loves the packagin=
+g, too.</p><p style=3D"margin: 0 0 16px 0;">If you=E2=80=99re buying for ch=
+ildren, they may appreciate a break from the annual toy overwhelm (their pa=
+rents certainly will). And a subscription makes the present last longer. If=
+ they already have a Toniebox, the Beautiful Book Company=E2=80=99s <a clic=
+ktracking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.=
+-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96A=
+bdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgMxWVV2nbP4uOiw1AyARaYz5jKLxRkE3Jciq3EzSX8kgO=
+Un3S35scYSGSFTVmywJxQ7gyClimWLuEjHRrMOeFQMxFDZ0pVMKeSd_0zdz5bwTgn-4Dns0XMLM=
+1AYlvwjBpo2739SJ2G04--RvoZFo8Gcr9JrHI_tZ5aC4ZMlrcJgPkdd44wWpxBpQ3ScoP-2MEdA=
+-I8V9XJ0t6bKETmzeDBzyfZMCfKLyEP8kTbexca2Tc9YGZ5Liz3pxM9kZmTEQKTv3n9YEEtYGWV=
+vKVOMaX-2GwH3RH_vhbCeLPW-wpT-iEHX8OZUs_ONCPBezEyYkLej7eq0IoXn_kaSE54_FtO1p4=
+koVoSIM8OftXPKQFdVPeqHNz_lr2GfjkYsHkb0le8zqFw0X69LEGctqIa1VVuqNxB14JG571cOf=
+2IVVXZ9Ug/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t15/h001.3OFu_Xmh0AI0C-xSWnNfHgJYNvaIZ=
+kzHTCTHYMUMZKs style=3D"color: #0077B6;">Tonie character subscription</a> s=
+ends a new gift-wrapped character, chosen around the child=E2=80=99s age an=
+d interests, each month. The idea came from my friend Charlotte, whose chil=
+dren, aged four and six, love their Toniebox. =E2=80=9CIt=E2=80=99s really =
+helped with my daughter=E2=80=99s reading and comprehension,=E2=80=9D she s=
+ays. Or maybe a magazine subscription =E2=80=93 they may be as excited abou=
+t the <a clicktracking=3Doff href=3D"https://ablink.editorial.theguardian.c=
+om/ss/c/u001.-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4ce=
+zaUyBBRtPU96AbdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgMZM7lgDVgYdMpGez7JZbWudkUdrjAXx=
+n-pl1kjPYdwuDLkj6Uo2ypV-j0_Wl7katG_vFCnDY3BsLIYqh6-FxhbLtFhNQON0CvXY_un87RJ=
+z-2QtPmteyHh27UFnQj-gPPI1Ll8-wWrZHTHn4tTAN_m3PYs-hGIJEeEtoSKK_rKelDEMqZbaqD=
+Aihn5UGPiqGD7QQrPWbeb3XY3CCEEfuVGFAS86SrW3JhYELY0a5kJv8aMa9juwPF9_3KEBAn1GT=
+Y55jB9upz97e6PrZyEJ-ciLJF8LVqYiykLC4ukEY-SkMhO9h6pRqvsZeeue3Y5L9_2EM3Pw48Og=
+IvyhB1Adm2Y0mKyXmDBzWNAyaZhjMA0Z0DcXQ60xvHytOG7V_CK85W5VfzJkEHiJsI6JU_jhQxX=
+5GQ_9sHfJpWuC4wWVs1GoyWa2R5wW4QIS9BGZtg5HUo/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t16/=
+h001.OdHxMw9dKUIm2xofcGWofgy3OUHwXTSj3spNC6onaaA style=3D"color: #0077B6;">=
+Week Junior</a> arriving as I was about Kerrang!</p><hr class=3D"dinkus" st=
+yle=3D"border-color: #BB3B80; border-width: 4px; border-style: solid; max-w=
+idth: 280px; margin: 16px 0 10px;"><p style=3D"margin: 0 0 16px 0; font-siz=
+e: 24px; line-height: 28px; padding-bottom: 16px; margin-bottom: 8px;"><str=
+ong>Something to look forward to</strong></p></div></td></tr><tr><td align=
+=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:0 16px 0;word=
+-break:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0px=
+;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"A yellow train passes =
+beneath a footbridge near Teignmouth, with the sea visible ahead" src=3D"ht=
+tps://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJ=
+HoR_xtxJtNZ-864Un93Zm1hRwWcUQqrkFqCTNn1OT_6Slu6a35_kXZOSm9EqHUuI1vhtXnJ0e40=
+2rqJLaNV4Fuu8F8bIbp1rADnty_wXq2bmK7UO6JbwxjlpOE9IlINuuLw2--uXlzw1BiBqsazCrH=
+jy699ySHc33qyHYSftjCBrLBXqFTJ9G0ygxSQZMYDw5WBFhEtfpBxLiIfxqQLqdzXOUXXLHuCvh=
+TgD6C/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t17/h001.-WqfIDG1-rIXwPgfjT69FdcqxnKcA-pVQ=
+ARiM3i3njw style=3D"border:0;display:block;outline:none;text-decoration:non=
+e;height:auto;width:100%;font-size:13px;" width=3D"566" height=3D"auto"></t=
+d></tr></tbody></table></td></tr><tr><td align=3D"left" class=3D"text text-=
+with-border" style=3D"background:#FFFFFF;font-size:0px;padding:4px 16px 16p=
+x;word-break:break-word;"><div style=3D"font-family:Arial, sans-serif;font-=
+size:14px;line-height:16.8px;text-align:left;color:#707070;"><img width=3D"=
+15" alt=3D"camera" src=3D"https://ablink.editorial.theguardian.com/ss/c/u00=
+1.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864Um26yGjpkrB1RuLDmUmNqbvxDP4TwvNt=
+MnCvv1WhorBBBo3PdTeQz9-qSZMUnauAHmg0-9QUuQKsyIxzOsr4ITMBMPnTZ-KwGG74a10cRJc=
+zAbCMQ0WQpxqjPG5oyb5aqAqpHeLZeeaL77cxAsc9gmt/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t18=
+/h001.7PT4Uyez5Z2DqE5-uWg8XRr2GYYvBu_RYXxiummNEUc> On the right track: a ra=
+ilcard can turn future trips into a present. Photograph: Alius Imago/Getty<=
+/div></td></tr><tr><td align=3D"left" class=3D"text" style=3D"background:#F=
+FFFFF;font-size:0px;padding:0 16px;word-break:break-word;"><div style=3D"fo=
+nt-family:Georgia, serif;font-size:16px;font-weight:400;line-height:22px;te=
+xt-align:left;color:#121212;"><p style=3D"margin: 0 0 16px 0;">These days, =
+I=E2=80=99m happiest when I have a trip in the diary, so a present that giv=
+es me something to count down to is always welcome. <a clicktracking=3Doff =
+href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6=
+KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT5W=
+uiCZ6O2txM1z2GgNpCaDum8BgFrGzPLwiFQCKHm0uYb3-tDnAHgAcXDfB9hT-FvUJ2c_H3Wu9vu=
+tLJjzGknGfWzA18_ZX-3pE7sRWdB8WAKZll7_PHH30KhdPB-WoMReJo7MFCdtOK3EVK01uR-av4=
+kB_LZloKJSR_MoPYMCbnLzkIXg92yI3_7_lfHSY6eEY-mHaS4A5HXNFa89F1Uh8T-5LDTSAbXm_=
+hQrbkHjBsnvlkT_acrKWJWMEfxGhzp24o7Ky8BFOZzg2Mp8911uaajAHz1tLdzm1j9OPQrSVChN=
+BYncEqMief2aSCep8knTCwIFaYLEgdegCxjXEf2p4TnrqrWP77Rnku5gMqCITV-uynKCaX-kuOW=
+5Uwr1e-FhKZs8-rNZiJPK3fSk/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t19/h001.Lz1h516yaeo-i=
+_UbFJavEgahvlH6ubNw8O2r5DQ__RM style=3D"color: #0077B6;">Canopy &amp; Stars=
+ gift cards</a> can be put towards stays in treehouses, woodland cabins and=
+ shepherd=E2=80=99s huts. It=E2=80=99s a fun excuse to swap the usual weeke=
+nd routine for somewhere a little different. And as for getting there, a ra=
+ilcard is another practical gift I=E2=80=99d happily receive. My <a clicktr=
+acking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-ma=
+oMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96Abdf=
+Su9B0i9SmMT5WuiCZ6O2txM1z2GgMPURMDhStN9taxFjYsFRCCtaEjDHvmPgFQbZH1EuKqohzER=
+BI2z8rVrEIn1AHYZJjLhlhKKfXRoiReDwAUBL_SiiKtgBydvUryI7xQjS6L8g5amN4V9167QTvD=
+yVJdrs0tXbYnLh1y5OB-nn_2mG8TnXMoAzfwR9Vb00qs9-vR9hlxkBnMxKvwG19eqkWRo1DVjaV=
+PMsGqY729kF0OSCDe6bcR0vNArVpqSpTrymFRr065QPhcCeypFA3kNCzz89NsM2Ngvjnghu4S5m=
+l5UDtyRYYHpNvl3KDaKPh9jjHFD_wVjJ7fPAZEp39PmGvclBpdledcfJS59yN02ymKPZMh0TA_E=
+-xSDm-go5yLLK1JG4X-mtlT3JOdVy72c3hsk2U7emrcyPjFjQHTYLcLTvFvUmFKA6iz67_GqEpk=
+dhe0Ww/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t20/h001.cU5cyqmpKLVi0QdJysOv8guqOywUVG-J=
+AQxl06pGQQ8 style=3D"color: #0077B6;">Two Together railcard</a> has helped =
+us visit family in Devon and Sunderland for much less than the usual fare, =
+and encouraged us to escape the city for days out and weekends away.</p><p =
+style=3D"margin: 0 0 16px 0;">Not every gift has to be for the person unwra=
+pping it, either. For example, a donation to <a clicktracking=3Doff href=3D=
+"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9amO=
+mIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT5WuiCZ6O2=
+txM1z2GgOseKcCduFzMN5pUO-nmfZQh-YkJ9sZy2UinrOAXDjOfVkzjajEx3-9x49cN9iIwtDG0=
+JQudhvYt1txfajUyXO_QfHzPly9gGlKqR-2iaKB2eLA6YJYZQ3GW9gp7hnBKCKycZqfUohIOTK3=
+L1JKcP_KEt2j0ADqB-wJSWjCHrl-EpMvby7i8DAghfsjjy7_Cfr3dtKJ7VSP38j8m_udksZ-P87=
+UnPuI87r2nGlEYeOBT6-MA5L9PwQMyvj-ipDGV9UbRhcGhhdxORCsamaGy_EqVEnP0hV3ti8h1K=
+Aei2nzlpphwtLdPnT009Q1uXd1ZLoMj-5cCKRU1-Nd5vK21BlU6nlPT11JH31sRQk6A1ezLJFvv=
+UYfL3LkSdGeEqYU77TVRvmss7pbwHXcdi5VfKUD/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t21/h001=
+.9XGrhvhP6m-GSDhgVt2oamH4-TrBLtIzvypzu_xxUX0 style=3D"color: #0077B6;">the =
+Bike Project</a> helps refugees and people seeking asylum access bikes, saf=
+ety equipment and cycling lessons, making everyday journeys a little easier=
+.</p><p style=3D"margin: 0 0 16px 0;">For me, that=E2=80=99s the appeal: le=
+ss to unwrap, more to enjoy or look forward to, and more ways to give back =
+throughout the year. And that all these gifts can be bought at the last min=
+ute and announced with a hastily written card? That=E2=80=99s a welcome bon=
+us too.</p></div></td></tr></tbody></table></td></tr></tbody></table></div>=
+<!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table><=
+/div><!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze P=
+laceholder - Above Section 2 --><table role=3D"presentation"><tbody><tr><td=
+><div style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbo=
+dy></table><!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table ali=
+gn=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" r=
+ole=3D"presentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D=
+"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><=
+div style=3D"margin:0px auto;max-width:600px;"><table align=3D"center" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D=
+"width:100%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:n=
+one;direction:ltr;font-size:0px;padding:0;text-align:center;"><!--[if mso |=
+ IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:598px;" ><![en=
+dif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-=
+size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:=
+top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:t=
+op;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"border-top:1px sol=
+id #999999;padding-bottom:4px;background-color:#FFFFFF"></td></tr><tr><td s=
+tyle=3D"border-top:1px solid #999999;padding-bottom:4px;background-color:#F=
+FFFFF"></td></tr><tr><td style=3D"border-top:1px solid #999999;padding-bott=
+om:4px;background-color:#FFFFFF"></td></tr><tr><td style=3D"border-top:1px =
+solid #999999;background-color:#FFFFFF"></td></tr><tr><td align=3D"left" cl=
+ass=3D"text text-with-border" style=3D"background:#FFFFFF;font-size:0px;pad=
+ding:8px 16px 16px;word-break:break-word;"><div style=3D"font-family:Georgi=
+a, serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><h2 s=
+tyle=3D"margin: 0; font-size: 24px; color: #121212;">This week=E2=80=99s pi=
+cks</h2></div></td></tr><tr><td><table style=3D"border-collapse:collapse;fo=
+nt-size:20px;line-height:22px;table-layout:fixed;width:100%;border:none" cl=
+ass=3D"LINK"><tr><td style=3D"border-top:2px dashed;border-top-color:#99999=
+9;background-color:#FFFFFF;font-size:16px;font-family:Georgia, serif;paddin=
+g:8px 16px 8px 16px;vertical-align:top"><a href=3D"https://ablink.editorial=
+.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418E=
+Z_rQj2ky30TsKe__SH38T7sYH3dzEqCnM3abdBWNfhcXddtMmpWwpnWbCJrrPjAIyPPfOH9bR9f=
+HfksUTr0OBVGt9FOWjqZ_YojD2m3NVkOOifNrPA1ysCXP2GeG_O1qyTvsraAuvpCJcr1jQ2qglj=
+_6lAizkOuRe7SDmUXUDFEiDNqgY_3r5e5hPPyp-i1D2tY5kac2OuagPQ9VH0gMn6Edrem880c8q=
+ekJUw/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t22/h001.SZ4lavModI6MH2z8YXpivB0LOhJgPwe9e=
+vfAlUXqoc0 style=3D"text-decoration: none; color: #0077B6;">The best exerci=
+se bikes for home workouts, spin and getting sweaty, tested</a></td><td wid=
+th=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-top-color=
+:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16px;paddi=
+ng-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.editoria=
+l.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418=
+EZ_rQj2ky30TsKe__SH38T7sYH3dzEqCnM3abdBWNfhcXddtMmpWwpnWbCJrrPjAIyPPfOH9bR9=
+fHfksUTr0OBVGt9FOWjqZ_YojD2m3NVkOOifNrPA1ysCXP2GeG_O1qyTvsraAuvpCJcr1jQ2qgl=
+j_6lAizkOuRe7SDmUXUDFEiDNqgY_3r5e5hPPyp-i1D2tY5kac2OuagPQ9VH0gMn6Edrem880c8=
+qekJUw/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t23/h001.2KurmoCsEQek3Py3nSImPq2EhH0OqWsX=
+C0wDjekwVT8 style=3D"text-decoration: none; color: #0077B6;"><img width=3D"=
+160" style=3D"width:160px" src=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864Ul6FElmjghnoBu-lNUmukzRt=
+VXCSs8Vyz-la5CzeA_Q_rBtbzPpfmC9YleH1PARNvlEan4Bp3XqnA8gVUfraIBMLb4siq46hxkX=
+p_3fkm1m2OyZHEqtf0hsOJiZg5ju8bxNzPW5qODmtGbCxNR4DHtpXdPJ4lyofxxtmreF36QkGw4=
+5CksJnkBGEzSDoo7-PjVm14PduaGRK6yerJv24Oj8/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t24/h0=
+01.kvmIJohcTezq4yHIqt2jgrUuDAfaQuF_pGHPaiJaf1k alt=3D"The best exercise bik=
+es for home workouts, spin and getting sweaty, tested"></a></td></tr><tr><t=
+d style=3D"border-top:2px dashed;border-top-color:#999999;background-color:=
+#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16px=
+;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/ss=
+/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__pvv=
+F_Ta5Zyof6fMuC3g0-MHunaXJrZukaI8zZ5P2rSrGBn0LOBlsVYpjngPbAq4Q7vT8qt0y2rTPsC=
+uHogHKr3hZuOsu-5d1OA-DNl6CxLFOGkm7tsEk5x0UyIHknXnlr_YuLZSpPBLGe6ZNA9P8mV4n5=
+PRuZl929wm4KbmDyjG3VVhro-LwUMiVwEAB0tsiPw_QMDNqKT7QOxIfqZGyIbZ_Dgylw449B34W=
+a1XIkPs/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t25/h001.o7iW0xTyEZTlSJosP492q1MtjlzdF2Q=
+rMmgwNWt8yQE style=3D"text-decoration: none; color: #0077B6;">Want lippy th=
+at lasts? The eight best lip stains for party season and beyond</a></td><td=
+ width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-top-c=
+olor:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16px;p=
+adding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.edit=
+orial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBM=
+v418EZ_rQj2ky30TsKe__pvvF_Ta5Zyof6fMuC3g0-MHunaXJrZukaI8zZ5P2rSrGBn0LOBlsVY=
+pjngPbAq4Q7vT8qt0y2rTPsCuHogHKr3hZuOsu-5d1OA-DNl6CxLFOGkm7tsEk5x0UyIHknXnlr=
+_YuLZSpPBLGe6ZNA9P8mV4n5PRuZl929wm4KbmDyjG3VVhro-LwUMiVwEAB0tsiPw_QMDNqKT7Q=
+OxIfqZGyIbZ_Dgylw449B34Wa1XIkPs/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t26/h001.03ztyw8=
+GyH2WtRyIV9wuVpv6OcQILS0OiEkcBNEYsf8 style=3D"text-decoration: none; color:=
+ #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-86=
+4UlMRG_nAE0fqv2oros0Ezf3TAPywqhFifD-IJ7jzVv2xzcCSof9JIvNJJkh8mQRUL82ICUwgBa=
+gM3k6cC0aJdOHmjMlcfDzr9s9ATZD7_gPBDzV1Ip7dzcKwjEUhaN7hI4t28oEQ-6mshqrHp5dpm=
+2Dd3OmtiqxyYKu9fdAQi1dVdX50abT68eXk-J_ETWIRaT0qG5x5cFbPuD1QGw6vKvq/4wq/vSUM=
+iEhHTC2fhdH29Z-CqQ/t27/h001.D1ta9V_O9d_rNzofHB0g1xzk-sX_EV8TSNUHvNo_BxE alt=
+=3D"Want lippy that lasts? The eight best lip stains for party season and b=
+eyond"></a></td></tr><tr><td style=3D"border-top:2px dashed;border-top-colo=
+r:#999999;background-color:#FFFFFF;font-size:16px;font-family:Georgia, seri=
+f;padding:8px 16px 8px 16px;vertical-align:top"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHe=
+wBMv418EZ_rQj2ky30TsKe__81UKL1N1V05vZZgfvGhqxWxLWhVmQYJZMamHSzycoOm4MKK-1Pu=
+yquewDzzKwhpdio3O-_zqIYKM347bTNcHp1ol-P6Hm_wdjHBp-V0HtBiQFGCsRfU9-3CEL6I51-=
+2NiOrxUOqnc7vlLgjjYJ6e277J4uMmytSxHiaMsL6uBGTpL9NjgwUWPE0PZ_P46U6qZHYwBd26v=
+YZhIpvjmMTFqM2G5hnTZhDn_Pf19ees8JI/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t28/h001.72Pr=
+fo1k_53z9XAqjTTzyka-zbSjlYFJ85SfWVG5keA style=3D"text-decoration: none; col=
+or: #0077B6;">The best vacuum cleaners for hard floors, carpet and pet hair=
+ =E2=80=93 tested</a></td><td width=3D"160px" valign=3D"top" style=3D"borde=
+r-top:2px dashed;border-top-color:#999999;background-color:#FFFFFF;line-hei=
+ght:0px;padding-bottom:16px;padding-top:0;padding-left:0;padding-right:0"><=
+a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6t=
+e6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__81UKL1N1V05vZZgfvGhqxWxLW=
+hVmQYJZMamHSzycoOm4MKK-1PuyquewDzzKwhpdio3O-_zqIYKM347bTNcHp1ol-P6Hm_wdjHBp=
+-V0HtBiQFGCsRfU9-3CEL6I51-2NiOrxUOqnc7vlLgjjYJ6e277J4uMmytSxHiaMsL6uBGTpL9N=
+jgwUWPE0PZ_P46U6qZHYwBd26vYZhIpvjmMTFqM2G5hnTZhDn_Pf19ees8JI/4wq/vSUMiEhHTC=
+2fhdH29Z-CqQ/t29/h001.o_-lxpeX80b4gZQBlGI9nd_Bs6_wr8Itxi378xjaH-0 style=3D"=
+text-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:1=
+60px" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrI=
+n6te6KzY9assuTJHoR_xtxJtNZ-864Umklt0NZC3gj4SxXKh6zycmFxF-xdmfCIm097gL00-x2A=
+PbD83N5NUYhxC86BH-MQB63ZdDyr7dNjr14E13SWHBtNekJ5yvKi_Q7OCBVnliUNtGSfsUMZY5T=
+c1y_LZziAdKJn80vpqiOVyLR4vqhRcEtAwN3caLSYcPY-rsgVxHpAJAA0kcsDq95v1YKZtY2xfz=
+MvALosYPJQrsJ_jig2gK/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t30/h001.n60xE5Yj-Y4cs-t9jr=
+Da6Z66f-ytH6NJAELeIEW9wrk alt=3D"The best vacuum cleaners for hard floors, =
+carpet and pet hair =E2=80=93 tested"></a></td></tr><tr><td style=3D"border=
+-top:2px dashed;border-top-color:#999999;background-color:#FFFFFF;font-size=
+:16px;font-family:Georgia, serif;padding:8px 16px 8px 16px;vertical-align:t=
+op"><a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKB=
+rIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__qpu8VzWxvthcD2XoBFuW=
+vH68fCp59KtcY28EG6rkshGYS2NdWZY2QUXVEm8wumfA4Qh7c1-bEQPvRmx6y0v-DAB8cCRey3-=
+NMSEzkEROBEfVXDMMayfo_zkLeo96EJGSmF3N9WKtA_fDcs0cIc3Q-by_DngZCtEypjMfFFHavQ=
+96-aD08I_BELLS_U_uBhRKz6ctryWx--U7wbnGZm8j9t9cqH_ALAqa1-jlR2abpj0/4wq/vSUMi=
+EhHTC2fhdH29Z-CqQ/t31/h001.hJezjCBz-k8jjLc79OTOoCuesKpX4kXYPzyeeE6atOA styl=
+e=3D"text-decoration: none; color: #0077B6;">The best women=E2=80=99s water=
+proof jackets for every type of adventure, tested</a></td><td width=3D"160p=
+x" valign=3D"top" style=3D"border-top:2px dashed;border-top-color:#999999;b=
+ackground-color:#FFFFFF;line-height:0px;padding-bottom:16px;padding-top:0;p=
+adding-left:0;padding-right:0"><a href=3D"https://ablink.editorial.theguard=
+ian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky3=
+0TsKe__qpu8VzWxvthcD2XoBFuWvH68fCp59KtcY28EG6rkshGYS2NdWZY2QUXVEm8wumfA4Qh7=
+c1-bEQPvRmx6y0v-DAB8cCRey3-NMSEzkEROBEfVXDMMayfo_zkLeo96EJGSmF3N9WKtA_fDcs0=
+cIc3Q-by_DngZCtEypjMfFFHavQ96-aD08I_BELLS_U_uBhRKz6ctryWx--U7wbnGZm8j9t9cqH=
+_ALAqa1-jlR2abpj0/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t32/h001.9lN-lflGJhDwYZtikfiAi=
+cxJoqgBQmreaj1axodRlR0 style=3D"text-decoration: none; color: #0077B6;"><im=
+g width=3D"160" style=3D"width:160px" src=3D"https://ablink.editorial.thegu=
+ardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UkNO9J2gHN5bk=
+Kb6BKChk1b5J4zJxtaGSJdwJ0ozilvfpFVvrvPVyufSVd6d1-QKB62jINGxL01OlFx11wqNhROi=
+zeVSfAvArc8YOnkyRcTOdmVltrZgaW6_sfiAqsf_-p1RfPz4R5kvrST6TQo6vqIRcfkE8xrwTye=
+JKMLnFBgqfBzAgkJ0ceo8c6hx2Kg4jsI-uUK05cmvdPQTPMnMIfG/4wq/vSUMiEhHTC2fhdH29Z=
+-CqQ/t33/h001.67upyUkxd-AZnjzQHKTHSQXX_oKYf-5ck-g9INQYXZk alt=3D"The best w=
+omen=E2=80=99s waterproof jackets for every type of adventure, tested"></a>=
+</td></tr><tr><td style=3D"border-top:2px dashed;border-top-color:#999999;b=
+ackground-color:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8=
+px 16px 8px 16px;vertical-align:top"><a href=3D"https://ablink.editorial.th=
+eguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_r=
+Qj2ky30TsKe__jNXtGgCkQ-E3Gmh-ySfX0HMEOiszstllHUasPCEHTxqAQCXH14C8VHXRVt-Qpk=
+sz90lqmtxzJGpaGjzTW_tsZkQON3GZ0gLwOIUwrx7FANMGGA_QPNPWuDnXlrT-v9lCu9QYuR9wv=
+MpodLugPl7rbiaxC7PgMHri6-3SKsNOqKpx-Zs41Tl4JN2DhLOBmqFU6L7k3nxcTmTZXSfdh-G9=
+SPNvPgRGhfSlU69XjNCS9tI/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t34/h001.wqmSJbwLpqUu-b-=
+WIlxTEmlZh0bgZe4R3P35lomrOsI style=3D"text-decoration: none; color: #0077B6=
+;">Is the Simba Hybrid Pro mattress worth the hype? I slept on it for five =
+months to find out</a></td><td width=3D"160px" valign=3D"top" style=3D"bord=
+er-top:2px dashed;border-top-color:#999999;background-color:#FFFFFF;line-he=
+ight:0px;padding-bottom:16px;padding-top:0;padding-left:0;padding-right:0">=
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6=
+te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__jNXtGgCkQ-E3Gmh-ySfX0HME=
+OiszstllHUasPCEHTxqAQCXH14C8VHXRVt-Qpksz90lqmtxzJGpaGjzTW_tsZkQON3GZ0gLwOIU=
+wrx7FANMGGA_QPNPWuDnXlrT-v9lCu9QYuR9wvMpodLugPl7rbiaxC7PgMHri6-3SKsNOqKpx-Z=
+s41Tl4JN2DhLOBmqFU6L7k3nxcTmTZXSfdh-G9SPNvPgRGhfSlU69XjNCS9tI/4wq/vSUMiEhHT=
+C2fhdH29Z-CqQ/t35/h001.4tewRTKl2_1NtO-dsDWZPi424XwSvGa197laaP1ifLU style=3D=
+"text-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:=
+160px" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBr=
+In6te6KzY9assuTJHoR_xtxJtNZ-864UkTa3mLWf298VUbtc-HxgYd6k7kjmPymxD4xeXcyZWTF=
+TiduWHNQp6t8BU-boTdvavYnbJLOpMOF8gW5EzRz9gzOupvuN28Dbb0J7b6xsjuL6F1h1YfMcm8=
+NbmztPLk7hfiKj6AP-DA94zx3U6IP415kW-PpFZOLV6gQz1TRNJzbbUuo4MMM5mk7Qpz6vFET3o=
+90poaxq4kIHI0c_AThF_b/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t36/h001.NtHP6H7m3FAvzcnOu=
+YdCxiYijIT5hp1q80hY8eC1sHM alt=3D"Is the Simba Hybrid Pro mattress worth th=
+e hype? I slept on it for five months to find out"></a></td></tr><tr><td st=
+yle=3D"border-top:2px dashed;border-top-color:#999999;background-color:#FFF=
+FFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16px;ver=
+tical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/ss/c/u=
+001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBNtMzQ0Z4DlfGTOpXMqWwXp8_83NH3=
+7nYER5r4O7K-Mw7L-jpHs3ziRuc-TzCyD077zCjJXUkvsd74zi2J1y5QCTggdDrYZoatm73damb=
+782ipDMaZBvPid031SxwVyCkcmGsweFEN1lrKx4814QaeOv10xA1R7FOCUvZdcVIR6QpnBSj_1s=
+mG5-hRBQ4Gz0pt-i6EVCt18UJoFdYrt1nocEU608vJzM-_d1uS4OjG5hZq_e3UDWNN9dsKKcTCJ=
+BLsfVeuGVeUM0X1kmG0vfRAw/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t37/h001.xmC0vNko6QieU9=
+neoZHIk9PnSCXgIA9EDG6900qzSAY style=3D"text-decoration: none; color: #0077B=
+6;">The great last-minute gift guide: 20 perfect presents to pick up on Chr=
+istmas Eve</a></td><td width=3D"160px" valign=3D"top" style=3D"border-top:2=
+px dashed;border-top-color:#999999;background-color:#FFFFFF;line-height:0px=
+;padding-bottom:16px;padding-top:0;padding-left:0;padding-right:0"><a href=
+=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9=
+apUCjm_UVImAPea-qhHewBNtMzQ0Z4DlfGTOpXMqWwXp8_83NH37nYER5r4O7K-Mw7L-jpHs3zi=
+Ruc-TzCyD077zCjJXUkvsd74zi2J1y5QCTggdDrYZoatm73damb782ipDMaZBvPid031SxwVyCk=
+cmGsweFEN1lrKx4814QaeOv10xA1R7FOCUvZdcVIR6QpnBSj_1smG5-hRBQ4Gz0pt-i6EVCt18U=
+JoFdYrt1nocEU608vJzM-_d1uS4OjG5hZq_e3UDWNN9dsKKcTCJBLsfVeuGVeUM0X1kmG0vfRAw=
+/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t38/h001.b6lqdgdeRRpSJXAGrxlr4T15298pae_24VSJTH=
+1PtaI style=3D"text-decoration: none; color: #0077B6;"><img width=3D"160" s=
+tyle=3D"width:160px" src=3D"https://ablink.editorial.theguardian.com/ss/c/u=
+001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UnvcXzF87f-Ehc6UybAJ5cWdVOsGhb=
+6kD23Q3QwABoz_3H_zBLvKzwlIJzOZCpHn3cJM4mb8RNUWsE_0KY0zcrX4Cwa2mkbOh22H8YD13=
+x4Hqlz-Ni5f871Yg9vhOY8TygF1VFFdM0SOHLz18pH4nJQmADZxtTkxBUfm9RAUmem9Ws0ucFko=
+JzapdDROEa22O_UzdnzA65l6fZ6wGw_EV-o/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t39/h001.dPP=
+dN5NVuo7AqK6-NYiV1jz5epunePyTgDmpRN4ND8E alt=3D"The great last-minute gift =
+guide: 20 perfect presents to pick up on Christmas Eve"></a></td></tr><tr><=
+td style=3D"border-top:2px dashed;border-top-color:#999999;background-color=
+:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16p=
+x;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/s=
+s/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__IS=
+B75l0-Hr-eBvWQ76jy_1XVUMgRUjmF5pJPffxOWfAN2BuxKMHgEV8WFkMFDDg59XK17MJO6gZbC=
+TlPG8odktpyfBLQbxkl6HeLQtwejw29WFAQCCuFf8HZsbwFoSnwikdClYX_2fUIuTPVYczSNERi=
+dTypW2gSjVMKergsxuOjdjh178ALNJRCOiUiqUzun5W_1sHhRgZ31En42QKJxeaf3kWA0f3gu0d=
+rcxXOKIk/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t40/h001.pXv-AGwqA68VFbrrtqHBrGrpJOB6fk=
+8RZ0FRWI2vdSQ style=3D"text-decoration: none; color: #0077B6;">=E2=80=98Pur=
+e nostalgia=E2=80=99: Georgina Hayden=E2=80=99s best ready-made Christmas k=
+itchen essentials</a></td><td width=3D"160px" valign=3D"top" style=3D"borde=
+r-top:2px dashed;border-top-color:#999999;background-color:#FFFFFF;line-hei=
+ght:0px;padding-bottom:16px;padding-top:0;padding-left:0;padding-right:0"><=
+a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6t=
+e6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__ISB75l0-Hr-eBvWQ76jy_1XVU=
+MgRUjmF5pJPffxOWfAN2BuxKMHgEV8WFkMFDDg59XK17MJO6gZbCTlPG8odktpyfBLQbxkl6HeL=
+Qtwejw29WFAQCCuFf8HZsbwFoSnwikdClYX_2fUIuTPVYczSNERidTypW2gSjVMKergsxuOjdjh=
+178ALNJRCOiUiqUzun5W_1sHhRgZ31En42QKJxeaf3kWA0f3gu0drcxXOKIk/4wq/vSUMiEhHTC=
+2fhdH29Z-CqQ/t41/h001.pW3DDT8tNW88bHMzSOzLYPd2opgJgL6talZIDbIFglE style=3D"=
+text-decoration: none; color: #0077B6;"><img width=3D"160" style=3D"width:1=
+60px" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrI=
+n6te6KzY9assuTJHoR_xtxJtNZ-864UlKYqwANKFmJ_v8079B1bLZbdoOJZeEYYlpxCAyonIMpm=
+pwl5wudprCjQLJy2PEgYOrhSXclAuxVx4rxQul3rT6nfNF5TQ_-6PimWvWU7kyTr9wAC7tS8JGh=
+CGYqw2z8DGkS1i695ypLCg0yhwOWC3VeODi_z4pzkN6iTvdcpjRABU8uojUznRyV-3YeU_kOpwG=
+36LHtezt1xvxdTKxEs-G/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t42/h001.p3qUO3Nq8dRsH8C5Z9=
+Uc9s9S4RqTT4A4a6KQ_jep2DM alt=3D"=E2=80=98Pure nostalgia=E2=80=99: Georgina=
+ Hayden=E2=80=99s best ready-made Christmas kitchen essentials"></a></td></=
+tr></table></td></tr></tbody></table></td></tr></tbody></table></div><!--[i=
+f mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><=
+!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeho=
+lder - Above Section 3 --><table role=3D"presentation"><tbody><tr><td><div =
+style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></t=
+able><!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"=
+center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D=
+"presentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-=
+height:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div st=
+yle=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width=
+:100%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;di=
+rection:ltr;font-size:0px;padding:0;text-align:center;"><!--[if mso | IE]><=
+table role=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+"><tr><td class=3D"" style=3D"vertical-align:top;width:598px;" ><![endif]--=
+><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0=
+px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;wi=
+dth:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;pad=
+ding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" width=3D"100%"><tbody><tr><td style=3D"border-top:1px solid #99=
+9999;padding-bottom:4px;background-color:#121212"></td></tr><tr><td style=
+=3D"border-top:1px solid #999999;padding-bottom:4px;background-color:#12121=
+2"></td></tr><tr><td style=3D"border-top:1px solid #999999;padding-bottom:4=
+px;background-color:#121212"></td></tr><tr><td style=3D"border-top:1px soli=
+d #999999;background-color:#121212"></td></tr><tr><td align=3D"left" class=
+=3D"text text-with-border" style=3D"background:#121212;font-size:0px;paddin=
+g:8px 16px 16px;word-break:break-word;"><div style=3D"font-family:Georgia, =
+serif;font-size:13px;line-height:1;text-align:left;color:#000000;"><h2 styl=
+e=3D"margin: 0; font-size: 24px; color: #FFFFFF;">Editor=E2=80=99s pick</h2=
+></div></td></tr><tr role=3D"presentation"><td style=3D"padding-bottom:8px;=
+border-top:2px dashed #999999;background-color:#121212"></td></tr><tr><td a=
+lign=3D"center" style=3D"background:#121212;font-size:0px;padding:0 16px 0;=
+word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;border-spaci=
+ng:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Paloma Faith lau=
+ghs in a furry hood, surrounded by illustrated cocktails, olives and books"=
+ src=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6=
+KzY9assuTJHoR_xtxJtNZ-864UnqOFaiWjsJ0R2arV5uLbJw52w0abAhrWn2bdKcWhE8cexzcXl=
+KyTTR_se_cxwWYS_-Tyr2RAOtx-mlFgpJ1IyTbHjYWBIcrIhWvnR20Pwjd0LvYVeiXz9d05E9jY=
+9ay22kv4-kKad2NMEsd80VJdBqtPy-Rmz_LBV4ZtgvUDBmFBwvZEiXBylMaqdjmcDNCWopCOKb5=
+DfCpvMq3jmli0WN/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t43/h001.9RVkEylm1fatXWSj70MHjy0=
+YobaTkZHeFT09BHIgBUw style=3D"border:0;display:block;outline:none;text-deco=
+ration:none;height:auto;width:100%;font-size:13px;" width=3D"566" height=3D=
+"auto"></td></tr></tbody></table></td></tr><tr><td align=3D"left" class=3D"=
+text text-with-border" style=3D"background:#121212;font-size:0px;padding:4p=
+x 16px 16px;word-break:break-word;"><div style=3D"font-family:Arial, sans-s=
+erif;font-size:14px;line-height:16.8px;text-align:left;color:#707070;"><img=
+ width=3D"15" alt=3D"camera" src=3D"https://ablink.editorial.theguardian.co=
+m/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864Um26yGjpkrB1RuLDmUmNqb=
+vxDP4TwvNtMnCvv1WhorBBBo3PdTeQz9-qSZMUnauAHmg0-9QUuQKsyIxzOsr4ITMBMPnTZ-KwG=
+G74a10cRJczAbCMQ0WQpxqjPG5oyb5aqAqpHeLZeeaL77cxAsc9gmt/4wq/vSUMiEhHTC2fhdH2=
+9Z-CqQ/t44/h001.wakkmE4rbRHwbCnMpxGRFZEOstJ0zIBvoRd1_B4Dg_4> Paloma Faith t=
+alks puff pastry, party snacks and bondage bears with the Filter. Composite=
+: Jordan Carter/Guardian Design</div></td></tr><tr><td align=3D"left" class=
+=3D"dark-theme-text" style=3D"background:#121212;font-size:0px;padding:0 16=
+px;word-break:break-word;"><div style=3D"font-family:Georgia, serif;font-si=
+ze:16px;font-weight:400;line-height:22px;text-align:left;color:#FFFFFF;"><p=
+ style=3D"margin: 0 0 16px 0;">What=E2=80=99s the best Christmas gift you=
+=E2=80=99ve ever received? I=E2=80=99d be willing to bet it=E2=80=99s not t=
+he same as Paloma Faith=E2=80=99s: she says hers was her =E2=80=9Cboyfriend=
+=E2=80=99s blood in a vial to wear around [her] neck=E2=80=9D. A little mor=
+e adventurous than the usual scented candle, then. And what does Paloma mak=
+e of those? =E2=80=9C[They make] me feel sick in my mouth.=E2=80=9D Ah. Rea=
+d our latest <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.=
+-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__rxdVEYlLIG8=
+ZKOaKRxrVLigy1ORJMR4sZTbePXKE1fv35N_KmK5P306SdVFHcsigpBPjLBG9jclaQY9mv-VxCU=
+2MqGrvq4Fq67fJLPz2a1TDWlnfB6nHJCezcAB9F3kWEHr16o1_r3Q7hOopkCgDC4mEajD8rwOg5=
+mmFrpxstiDUSiC3IcvBfiAPjyXBOEo9_qgxY7rlcSxbOb9HSTcQXi3jqmo6uULWKXZC3fiPUQg/=
+4wq/vSUMiEhHTC2fhdH29Z-CqQ/t45/h001.tdK3_OJHGz0-NoVUmfqLZCnYvGubfFp85OG7mbA=
+QW1s style=3D"color: #FFE500;">How I Christmas Shop</a> for more of Paloma=
+=E2=80=99s Christmas favourites, including a few slightly more conventional=
+ gifts like <a clicktracking=3Doff href=3D"https://ablink.editorial.theguar=
+dian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6=
+bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgP74zQNf_YqblStNoop0e08aa5=
+ixg8BD9STWkJA1uOrLWNo7sN6No8sHIP4_mkdsVmHsR8D5Gc3pS4XV8c1vK_XU1JD2mbbjjtxvc=
+5D3l3qr4LkuypYGs8kNV5jJeAlhIBXxDoMQp2LpNdgtDntksnkAjYaaqZJdiaGj4EsMOViZuOwt=
+7slgHagnMyIZvoATimGWja-QS9PPPiJ4xEiticmrN6Gmr1QhVKsjKqwqaYMa2CMvWr82sRaoDgf=
+miPOgNR86NrIkXKt8Ttk_AUCZ4bAfzjKNR8NIfb0tccXZevuzlyOldN41D42-0MyY4f8brehXTr=
+jKA7oK-2iJxt1mW0c9aG0lUcaJ8QJrFqLfcxpK5yBSNx0oraBJDrlEa3bXy4rZ1UwTKltGMS4-1=
+ClMlMu/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t46/h001.cO0QZGHJJuS8D4izdtJshlDjVPlxFkW0=
+okgeafWhjZE style=3D"color: #FFE500;">tequila</a> and <a clicktracking=3Dof=
+f href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6t=
+e6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmMT=
+5WuiCZ6O2txM1z2GgNv7XsN2U5Wn2QC78QDAC3YRIEVYTcPojPWz_LkkYWKuZspv0Hhpf83fone=
+fTd8NCLYOyxw0y3OJBpHDZ3OUv7xkja0CvxmlFX1-R-8Y0GBpwNHqU-bU63gbC5Sx1b_1A1s2VK=
+rRaC477ipA3dLsn-dniS2yHUK8rkUTU7vw6d9cuGHdq-_8h3sMzguMfhYZaD8nMbfNjCFfeV4_z=
+hor-Y4XI5ZSm11MC5ClHsHTi-eptc0BJ4_A1CvToB5hwMwzJf_sGN1CkosLTtDTquJRqljsx1uj=
+EE3z_VTT5Jv54AmCdUVJild7OZrs3d2guFOs0ACtT8TnZkPPXHUniSIPbE3eCw6ppmXhQEnHFew=
+y9MysVbJr9aDJj33Te6GPzDMo5MY6Tv-swkWx2jfvh9-5Uw8m_IdwoV_T5rDnbof4j3g1bNZNvF=
+b78drYHYclLwT_2I/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t47/h001.OTStymot3kmmWb85nYNoQx=
+siD3b0Btbu73M8fanyhGA style=3D"color: #FFE500;">mint chocolate almonds</a>.=
+</p><p style=3D"margin: 0 0 16px 0;"><strong>Monica Horridge</strong><br><e=
+m>Deputy editor, the Filter</em></p></div></td></tr></tbody></table></td></=
+tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif]--></=
+td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table></td></tr=
+><![endif]--><!-- Braze Placeholder - Above Section 4 --><table role=3D"pre=
+sentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table><!--[if mso | IE]><tr><td class=3D"" =
+width=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" widt=
+h=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-r=
+ule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><=
+table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"border:1px=
+ solid #DCDCDC;border-top:none;direction:ltr;font-size:0px;padding:0;text-a=
+lign:center;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-ali=
+gn:top;width:598px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outloo=
+k-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;display:i=
+nline-block;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><t=
+d style=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><t=
+d style=3D"border-top:1px solid #999999;padding-bottom:4px;background-color=
+:#FFFFFF"></td></tr><tr><td style=3D"border-top:1px solid #999999;padding-b=
+ottom:4px;background-color:#FFFFFF"></td></tr><tr><td style=3D"border-top:1=
+px solid #999999;padding-bottom:4px;background-color:#FFFFFF"></td></tr><tr=
+><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></td><=
+/tr><tr><td align=3D"left" class=3D"text text-with-border" style=3D"backgro=
+und:#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><di=
+v style=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-ali=
+gn:left;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #12=
+1212;">In case you missed it =E2=80=A6</h2></div></td></tr><tr role=3D"pres=
+entation"><td style=3D"padding-bottom:8px;border-top:2px dashed #999999;bac=
+kground-color:#FFFFFF"></td></tr><tr><td align=3D"center" style=3D"backgrou=
+nd:#FFFFFF;font-size:0px;padding:0 16px 0;word-break:break-word;"><table bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td style=3D"w=
+idth:566px;"><img alt=3D"Whisky pours from a decanter into a glass with ice=
+ on a wooden bar" src=3D"https://ablink.editorial.theguardian.com/ss/c/u001=
+.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UnmqD847vvSvgzmwYga7xtqDCTUptyIWL=
+exiVnfx_H69ywousUHeAquqx6fpx4SW5cIvAHXzG6G4HV5odkJPWD8hPfjrmY7r27g28kkdpKPI=
+Scf_h4ggYAkT8gPyoe95y81fWKC8yaiX2QYT7pNl1vhWOwdI3czMTVef7tu4GIiTYlQd9eBU5lT=
+iCVij9Qncr1fXwFTTl1D3Zy_C5ivNtO6/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t48/h001.2Wn4ZH=
+bJWw5TEiTawQX7yOERaMEBVvG-31zzjtioVro style=3D"border:0;display:block;outli=
+ne:none;text-decoration:none;height:auto;width:100%;font-size:13px;" width=
+=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr><tr><td align=
+=3D"left" class=3D"text text-with-border" style=3D"background:#FFFFFF;font-=
+size:0px;padding:4px 16px 16px;word-break:break-word;"><div style=3D"font-f=
+amily:Arial, sans-serif;font-size:14px;line-height:16.8px;text-align:left;c=
+olor:#707070;"><img width=3D"15" alt=3D"camera" src=3D"https://ablink.edito=
+rial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864Um2=
+6yGjpkrB1RuLDmUmNqbvxDP4TwvNtMnCvv1WhorBBBo3PdTeQz9-qSZMUnauAHmg0-9QUuQKsyI=
+xzOsr4ITMBMPnTZ-KwGG74a10cRJczAbCMQ0WQpxqjPG5oyb5aqAqpHeLZeeaL77cxAsc9gmt/4=
+wq/vSUMiEhHTC2fhdH29Z-CqQ/t49/h001.dH1kqQ92M_wOtFtz6q0BXLig9pAIntPeWUgV2VPe=
+rrQ> Sip, sliding away =E2=80=A6 whatever their taste, we=E2=80=99ve got a =
+spirited gift idea for whisky and whiskey fans. Photograph: GMVozd/Getty/iS=
+tockphoto</div></td></tr><tr><td align=3D"left" class=3D"text" style=3D"bac=
+kground:#FFFFFF;font-size:0px;padding:0 16px;word-break:break-word;"><div s=
+tyle=3D"font-family:Georgia, serif;font-size:16px;font-weight:400;line-heig=
+ht:22px;text-align:left;color:#121212;"><p style=3D"margin: 0 0 16px 0;">Wh=
+ether you=E2=80=99re stocking the bar or looking for a last-minute Christma=
+s gift, Joanne Gould=E2=80=99s recently updated guides to the <a href=3D"ht=
+tps://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm=
+_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__KdVEP6vwXsQKuS3ub4ERsDFu3Y-jnTpwOzbdn=
+Wz-dljN1TZskvQeo9_QyiuOW3lSNQHpx7dm8jeAdDs350gJyH9o6ZgBGgENgw7HQpFjWmlbC6EJ=
+puXygVmHu6MUOgr6HliJLoEjZ8l75DwCx--JmsfvNY94hmp_s4y6abgmjEIh2F4Hecu2ScVKETI=
+5gM63/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t50/h001.EZeQS6LnGsFnGmz6JBU-5sOC-5CPkYoJK=
+YupMetHorU style=3D"color: #0077B6;">best gins</a> and <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAP=
+ea-qhHewBMv418EZ_rQj2ky30TsKe__l0vpvgIhX9IZx7CoWFbEGvrNgJp4j0PGsYpMx_mW3YVF=
+op2oG7Jyym_9DwWLjNjtn2DyYThQoqyNOgBLJNkWReGjtQ8c8K_RDMVic4mZ1WqzDqcMQmmEqXs=
+GtMmsfBIVz0HgW2lzSXvh8hSPf6l-JlFE7byfyDxxr6-Xqv9h-xZcKBcAo4iIdP_QShqEqlF0/4=
+wq/vSUMiEhHTC2fhdH29Z-CqQ/t51/h001.SfKFScQObNVXKG2cHlMqd_I02ZLsIc6-mKJB0bD8=
+4xs style=3D"color: #0077B6;">whiskies</a> are full of treats, from a beaut=
+iful <a clicktracking=3Doff href=3D"https://ablink.editorial.theguardian.co=
+m/ss/c/u001.-maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cez=
+aUyBBRtPU96AbdfSu9B0i9SmMT5WuiCZ6O2txM1z2GgP74zQNf_YqblStNoop0e08sYHVNzcSiG=
+RrVm93N7etfn5hPLD0EnjUZF521Fl7G6ZcRJmH75Hp0CmzZQdRJTGqoBkxhuIS2MQOO-4cSWQEL=
+jVG3zF15EvFD_kb_fEEwQuqk5L-GrEhKuoU47kwKCUsIvrtVlxuoxGeIsAyKeUUgHzR-kv-umt4=
+FFWArVBalVzlLDgfdIzUjuRM-ubh9bXYlaAfWh07SuUULQWRByWmWD3jUImeW7ZIPnqem1adleO=
+srYFDJxvUbQWiZAALEmaojLnz0dJTRj93KfZegTA7esJg0mSVLXHrDuy7RGQpiUeXsYS5yAxLgd=
+-sm9VS8woWzABtRlVujbb5G70NWfwMVScz-j674p58S4PKUf-zlAT_-JPvmJfynrcD--FmaJ8-/=
+4wq/vSUMiEhHTC2fhdH29Z-CqQ/t52/h001.98VqrawUtdqMkoUfbLJJBsmPxwFOkV0Cf3gOgp1=
+_0Zs style=3D"color: #0077B6;">Portofino gin</a> to an <a clicktracking=3Do=
+ff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6=
+te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96AbdfSu9B0i9SmM=
+T5WuiCZ6O2txM1z2GgPY9D1bjP4CXuXk9ml_FgNGQarMXzNTUhj-k-w_yLm9Io-MNmmZHG7UChz=
+v4bFpst6YUws5wFe9wZMfqTENi1xcU7bRV2eTexkUPhDn56GlgGqYXt3j3qc3jVKJh7ZJ9klRTi=
+6p6k1_uYsZZrbcaHee0fsV80ss03ZdWzwTJWVcfSWhVB4O9Np2dX81XZxlXwq1iZWulUS-XNqjj=
+dJ-E2xqHmLy8xSc-lHIWWGM0_6XbOkUDbQXmMpA8K011PYJmPkpSv0bpwNzVusAymvpNkhR0TSQ=
+0tYiLRf637nXMAix5ZP0Tn0laSQc9lzxttF8kbwBIyrsAbM2m3QVpLpCyUj0evjCnZKMHzz7mRl=
+SzXBu4n_VN7ExCK_nuM7qKrzfz--wngs6zt_R65lG2JQcy3P1zF6N1ZGvNV7XKdhH0CPnZwedbs=
+m6baakxpZiBZNUctc/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t53/h001.gLpADCVtHRNPQzXVHdiAT=
+O32pwkfnYk1g-HJAWp1AMU style=3D"color: #0077B6;">Indian single malt</a>. An=
+d if you=E2=80=99re hosting non-drinkers =E2=80=93 or trying to keep your o=
+wn consumption down this Christmas =E2=80=93 her guide to the <a href=3D"ht=
+tps://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm=
+_UVImAPea-qhHewBMv418EZ_rQj2ky30TsKe__a8M7YTit4OkvDMoMTI1Q0cth7hkYHtq9h2uJ8=
+iYaP8yGAkrgR4pOWsivqX6OyFjyFrI42WEmcj4KP1XkvPLv-bgPugrhG-NOl3rVKrbcwWGqRf9V=
+1LyJtEjQTklWq46pepyKIkU1fXslUsA3Qcr5PRE478ED89UmhiTZWIooQxiW7LuPTZofY7LQo9Q=
+zXNchECGQxnXoWgBWRld9pxI5a85dQ_yOZrRn9rhLoX252SI/4wq/vSUMiEhHTC2fhdH29Z-CqQ=
+/t54/h001.DYXdNZREscpSkTsESbZCoOa9PMIB61bFpglp6Igyfqo style=3D"color: #0077=
+B6;">best low- and no-alcohol drinks</a> will see you through (the <a click=
+tracking=3Doff href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-=
+maoMBGKBrIn6te6KzY9amOmIY5uS5Vg2_0zlwIW-bBdK-ZC9OrBmwh6bff4cezaUyBBRtPU96Ab=
+dfSu9B0i9SmMT5WuiCZ6O2txM1z2GgO2GHNYy3DxtGpC7rlkmwO0FV7fnlIdzJXh7NJKEe1cgW9=
+-Ys5hxjpijSRkEiMsMN9nnbgufhlZuP93G6bjOPdNfGiRWZmkStrf3qDDfxSmzTqFGMm-vuqnv_=
+Dg36bXY_3El_KjuhJAXkcUVfxlRcBpVdTwQhk41ckHLLwqzDgmAn0_LVWf7DtoWU--7rV_EBLha=
+63tRUsCZYvEZamsKK2UeGxVXaeS4D6xhGIJMC119qu0ujDCxrdNosc_fscTA9VPuk34UrZt23h0=
+yQlTgb6psPO2ReOlswBrXNeWh5ecZVASo3ai36pqbod1tmVdcxHCW1w-fxCNWUqrVPLXDKB5AGK=
+52jJMVEj7hjV-AeRFSjkDjAR2NmUWwAviUmYi-YXVQvsUaiq56RVhERtXdH0K/4wq/vSUMiEhHT=
+C2fhdH29Z-CqQ/t55/h001.2nDUaxOa2GRDYyq5N-w5sBWlQKFdYwdQRyzL9s0lxL8 style=3D=
+"color: #0077B6;">Fortnum &amp; Mason sparkling tea</a> is a Filter festive=
+ favourite).</p></div></td></tr></tbody></table></td></tr></tbody></table><=
+/div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></ta=
+ble></div><!--[if mso | IE]></td></tr></table></td></tr><![endif]-->
+
+<table role=3D"presentation"><tbody><tr><td><div style=3D"height:20px;line-=
+height:20px">=E2=80=8A</div></td></tr></tbody></table><!--[if mso | IE]><tr=
+><td class=3D"" width=3D"600px" ><table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"wi=
+dth:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;m=
+so-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max=
+-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td sty=
+le=3D"border:1px solid #DCDCDC;border-top:none;direction:ltr;font-size:0px;=
+padding:0;text-align:center;"><!--[if mso | IE]><table role=3D"presentation=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=
+=3D"vertical-align:top;width:598px;" ><![endif]--><div class=3D"mj-column-p=
+er-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;directi=
+on:ltr;display:inline-block;vertical-align:top;width:100%;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody><tr><td style=3D"vertical-align:top;padding:0;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"1=
+00%"><tbody><tr><td style=3D"border-top:1px solid #999999;padding-bottom:4p=
+x;background-color:#FFFFFF"></td></tr><tr><td style=3D"border-top:1px solid=
+ #999999;padding-bottom:4px;background-color:#FFFFFF"></td></tr><tr><td sty=
+le=3D"border-top:1px solid #999999;padding-bottom:4px;background-color:#FFF=
+FFF"></td></tr><tr><td style=3D"border-top:1px solid #999999;background-col=
+or:#FFFFFF"></td></tr><tr><td align=3D"left" class=3D"text text-with-border=
+" style=3D"background:#FFFFFF;font-size:0px;padding:8px 16px 16px;word-brea=
+k:break-word;"><div style=3D"font-family:Georgia, serif;font-size:13px;line=
+-height:1;text-align:left;color:#000000;"><h2 style=3D"margin: 0; font-size=
+: 24px; color: #121212;">Get involved</h2></div></td></tr><tr role=3D"prese=
+ntation"><td style=3D"padding-bottom:8px;border-top:2px dashed #999999;back=
+ground-color:#FFFFFF"></td></tr><tr><td align=3D"center" style=3D"backgroun=
+d:#FFFFFF;font-size:0px;padding:0 16px 0;word-break:break-word;"><table bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td style=3D"w=
+idth:566px;"><img alt=3D"A woman lies in bed wearing a pink eye mask, sleep=
+ing with arms crossed under her head" src=3D"https://ablink.editorial.thegu=
+ardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJHoR_xtxJtNZ-864UkdgrbFfteQbk=
+P5iF3Bsjn7v8rHi6_0r5EerHEsMTzePT67a-eCTpYQ_lNhdFW2Q5kiRGUyrFFgzr2OYQ9quL9Ow=
+PtominrdO0PJb9uo0NMirm7lvJqTNyQh2ZpPAp0MiHgDPiyiMkRYgQvg8GxIQfpNe1KPTmLUFFE=
+0ip8SQtNnEM1dUF2nnZ27LfC9LgZJdC1NJai3eCv4WEETXFjOJbP/4wq/vSUMiEhHTC2fhdH29Z=
+-CqQ/t56/h001.OsIK5uIsEfarIA9Umh1_YxETzguC9ILTxEf_sztbtq4 style=3D"border:0=
+;display:block;outline:none;text-decoration:none;height:auto;width:100%;fon=
+t-size:13px;" width=3D"566" height=3D"auto"></td></tr></tbody></table></td>=
+</tr><tr><td align=3D"left" class=3D"text text-with-border" style=3D"backgr=
+ound:#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><d=
+iv style=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px=
+;text-align:left;color:#707070;"><img width=3D"15" alt=3D"camera" src=3D"ht=
+tps://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9assuTJ=
+HoR_xtxJtNZ-864Um26yGjpkrB1RuLDmUmNqbvxDP4TwvNtMnCvv1WhorBBBo3PdTeQz9-qSZMU=
+nauAHmg0-9QUuQKsyIxzOsr4ITMBMPnTZ-KwGG74a10cRJczAbCMQ0WQpxqjPG5oyb5aqAqpHeL=
+ZeeaL77cxAsc9gmt/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t57/h001.IFCs6-T8Q2gocO_KYo-8vG=
+mdAfrq1s83LgpYiYp5o2g> Night shift: what helps you sleep better? Photograph=
+: AnnaStills/Alamy</div></td></tr><tr><td align=3D"left" class=3D"text" sty=
+le=3D"background:#FFFFFF;font-size:0px;padding:0 16px;word-break:break-word=
+;"><div style=3D"font-family:Georgia, serif;font-size:16px;font-weight:400;=
+line-height:22px;text-align:left;color:#121212;"><p style=3D"margin: 0 0 16=
+px 0;">Is there something that=E2=80=99s helped you get a better night=E2=
+=80=99s sleep? From comfy eye masks to breathable bedding, let us know by r=
+eplying to this newsletter or emailing us at <a href=3D"mailto:thefilter@th=
+eguardian.com?utm_term=3Ddispatch_id_for_unsent_campaign&amp;utm_campaign=
+=3DTheFilter&amp;utm_source=3Desp&amp;utm_medium=3DEmail&amp;CMP=3Dthefilte=
+r_email&amp;utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheF=
+ilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"c=
+olor: #0077B6;">thefilter@theguardian.com</a>.</p></div></td></tr></tbody><=
+/table></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table>=
+<![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></t=
+able></td></tr><![endif]--><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table><table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"p=
+adding:0"><div style=3D"margin:0px auto;max-width:600px">
+
+Protect the news
+
+High-quality internationally focused journalism is a
+critical resource. In 2027, help us keep it open and free from
+state or owner interference.
+
+Thank you for your ongoing support. If you can, please
+consider increasing your
+support, perhaps to something like =C2=A320 each month.
+
+( https://ablink.editorial.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDu=
+rkkha6yRzDsqJ00e0uaN7YqP8t-b1qitwIcQ81yKf1twp_0h1eLOtTeoSadQcJfZIgbMZj1RGd3=
+yUGM-EBbhX3HA6x09wavLWwn1DAzIuv309oJvaq8GwJJCCvgbCrtZqc7PUJw2daAGrp0rNYDv5H=
+Of7rupOAJoTbD15jXV9JtLgTDn_9dpt3vJZIZzM7nHtdtthFDMQia_TpGoU_t0TvspOCdb_L_4D=
+WetrU09gA2fHolu3uvb7aRAznSoIuOZebnQz5UIqM2dKQzzXL8UZJayHZ5XZ3h-c_JWE8Vp8fJw=
+tJVhSYiX4O_ZAMNuqa_g/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t58/h001.r-w6dTjrdg2Gp7SN0H=
+5iqglGu81pxVhp-bYaVB5Kexc )
+
+
+Increase your supportIncrease your support=20
+( https://ablink.editorial.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDu=
+rkkha6yRzDsqJ00e0uaN7YqP8t-b1qitwIcQ81yKf1-hR2dFamxyX3Ud3ubmR4nGkAEK9WlJmh-=
+UiA7TFDvLNc6ooLzhimKAzoWdK4kGspbZyWpWb51ULUC6GG5ZZ2Q4mFZD5k-ZFh2rtctw7v5YS3=
+47KgiUM8R8fZk8yXtwr_kXNFrP0VGJhKa22XjWlATqd7aQjp34vH7Ans82Y5xEXF_KL-2ZY0nZ_=
+fd5K0SKo-am8UOpWRhVFFkxEdqfpIcAbCJGAxtyJ4mZ1SMbsIqOmec1Pm8FX4Gbrze2ScWIy6uh=
+XG3PygtHrKNP9PTHdylQ/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t59/h001.nj28ibW-yIjSyxPBb6=
+zrkNYjKhvOgy9hkpRSrPWh3Jw )</div></td></tr></tbody></table><!--[if mso | IE=
+]></table><![endif]--></td></tr></tbody></table></div><!--[if mso | IE]></t=
+d></tr></table><![endif]--><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background:#FFFFFF;=
+background-color:#FFFFFF;width:100%;"><tbody><tr><td><!--[if mso | IE]><tab=
+le align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=
+=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"600" bgcolor=3D=
+"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-r=
+ule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><=
+table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"border:1px=
+ solid #DCDCDC;border-top:5px solid #999999;direction:ltr;font-size:0px;pad=
+ding:16px;text-align:center;"><!--[if mso | IE]><table role=3D"presentation=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" width=
+=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"=
+566" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;"><!--[if mso | IE]><table role=3D=
+"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td cla=
+ss=3D"" style=3D"vertical-align:top;width:396.2px;" ><![endif]--><div class=
+=3D"mj-column-per-70 mj-outlook-group-fix" style=3D"font-size:0px;text-alig=
+n:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;"><=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+" width=3D"100%"><tbody><tr><td style=3D"vertical-align:top;padding:0;paddi=
+ng-right:16px;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" class=3D"te=
+xt text-with-border" style=3D"font-size:0px;padding:0;padding-bottom:16px;w=
+ord-break:break-word;"><div style=3D"font-family:Georgia, serif;font-size:2=
+0px;line-height:20px;text-align:left;color:#000000;">Get in touch</div></td=
+></tr><tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-=
+size:0px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=
+=3D"font-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-h=
+eight:20px;text-align:left;color:#000000;">If you have any questions or com=
+ments about any of our newsletters please email <a href=3D"mailto:newslette=
+rs@theguardian.com" style=3D"text-decoration: underline; color: #0077B6;">n=
+ewsletters@theguardian.com</a></div></td></tr></tbody></table></td></tr></t=
+body></table></div><!--[if mso | IE]></td><td class=3D"" style=3D"vertical-=
+align:top;width:169.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-ou=
+tlook-group-fix" style=3D"font-size:0px;text-align:left;direction:ltr;displ=
+ay:inline-block;vertical-align:top;width:100%;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><t=
+r><td style=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr>=
+<td align=3D"left" style=3D"font-size:0px;padding:0;padding-bottom:16px;wor=
+d-break:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" role=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0p=
+x;"><tbody><tr><td style=3D"width:169px;"><a href=3D"https://ablink.editori=
+al.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9apUCjm_UVImAPea-qhHewBOmsz=
+dHylmJq73khwN4Y9YNSoCblELc-Hke9iLP6I0wMxHzeuBG5282tNh-PG9v2OKOcjLgNS8kJJj7W=
+AJIdZPOsTXrX5CfnKBo4-Ht_T_Jbppn10oo6RK-QlRkASP_Db0V46un1nDAaI8e9JBpDjBVEFA-=
+cERxw3hlFYhAQ3urxQ/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t60/h001.3HETM0ts_KOHLbvOcaxz=
+T5iJG3vHZYhfi4u5Entw-xw target=3D"_blank" style=3D"color: #0077B6;"><img al=
+t=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY=
+9apUCjm_UVImAPea-qhHewBNX4IkWdUcC0D49SqDnFi4H/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t6=
+1/h001.JwFTUxF18sE9lfLhlv3Lsz7HL9vhSi34kTEiyXc5cDE src=3D"https://ablink.ed=
+itorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9arUitl65cjdgVp-GuPV0c=
+pqOer_z8ivQ0di8PSszO1RpGIXfhqeWTSMjDBfku9S0gB2I7xkZ1engNJkieg566UdUY8im5ANg=
+EBG1l-6pcQMIf20U2ZOrqq4PHmlu6NGIE61_y4XrNEsRZrb-EZswEXV9k4Yr_Sux7BWgVagp5Tc=
+S/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t62/h001.JLDnPAdawcPwpAVgro-asGtnmj1ibSCAaSfu_=
+4ns7KE style=3D"border:0;display:block;outline:none;text-decoration:none;he=
+ight:auto;width:100%;font-size:13px;" width=3D"169" height=3D"auto"></a></t=
+d></tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table>=
+</div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></t=
+able></div><!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D""=
+ width=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" wid=
+th=3D"566" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-=
+rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;">=
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" ro=
+le=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction=
+:ltr;font-size:0px;padding:0;padding-bottom:16px;text-align:center;"><!--[i=
+f mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:566px;"=
+ ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=
+=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertic=
+al-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vertica=
+l-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" c=
+lass=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-break:=
+break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-seri=
+f;font-size:13px;line-height:20px;text-align:left;color:#000000;"><a href=
+=3D"https://ablink.editorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9=
+atQ9O7V3_hzjaEyBYE7ZA-1yYbl9Rs5HrvvvaMdzp58DSuI5ArKPwc-woejn7ecU5NLTVUB9BkE=
+xE58uVcRYLcgnMNGYzgAwI23EaoNVVB54tKxXuPci3yQcsiks_U487kIfouRhTBVBiZd2SdNBSy=
+MrHUQ1A6fZhpFZpE8J5CeURxoCEaDXFsHF8z8LZWyo2-mBkQXJavG8duiW7wQYr1o/4wq/vSUMi=
+EhHTC2fhdH29Z-CqQ/t63/h001.VbT1jkgF5Bvn0OXNplEeiYvlNZqyKjbMwjf217Ektl4 styl=
+e=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decoration: n=
+one; color: #0077B6;">Manage your emails</a> | <a href=3D"https://ablink.ed=
+itorial.theguardian.com/ss/c/u001.-maoMBGKBrIn6te6KzY9atQ9O7V3_hzjaEyBYE7ZA=
+-2fmgZf2TdCXFCZAE9_nlLE3loTGCsNQpuDPSOLxjBYDBwFHNUH7m5FWDNSOhY1Sfd1b9BcXklN=
+aF8VjJj8sfyb2Y6cw_Wa_YFYCt5xbEI8bCZbZk4cPcSvcVZMdmJuubAqRkxpxP5Dk3lrv9qWDbT=
+q/4wq/vSUMiEhHTC2fhdH29Z-CqQ/t64/h001.XguzHFMi29NQAGecGOrFvF09MVZhLiPPAbyOR=
+lrwtw8 style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-de=
+coration: none; color: #0077B6;">Unsubscribe</a></div></td></tr></tbody></t=
+able></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><!=
+[endif]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></tab=
+le></td></tr><tr><td class=3D"" width=3D"600px" ><table align=3D"center" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentat=
+ion" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-height:0px=
+;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"mar=
+gin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><t=
+body><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-align:cent=
+er;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;wi=
+dth:566px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-f=
+ix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-blo=
+ck;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=
+=3D"vertical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=
+=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break=
+:break-word;"><p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; ma=
+rgin: 0px auto; width: 100%;"></p><!--[if mso | IE]><table align=3D"center"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"border-top:solid=
+ 1px #DCDCDC;font-size:1px;margin:0px auto;width:566px;" role=3D"presentati=
+on" width=3D"566px" ><tr><td style=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]--></td></tr><tr><td align=3D"left" class=3D"tex=
+t text-with-border" style=3D"font-size:0px;padding:0;word-break:break-word;=
+"><div style=3D"font-family:Guardian Text Sans, Arial, sans-serif;font-size=
+:13px;line-height:20px;text-align:left;color:#999999;">You are receiving th=
+is email because you are a subscriber to The Filter. Guardian News &amp; Me=
+dia Limited - a member of Guardian Media Group PLC. Registered Office: King=
+s Place, 90 York Way, London, N1 9GU. Registered in England No. 908396</div=
+></td></tr></tbody></table></td></tr></tbody></table></div><!--[if mso | IE=
+]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso=
+ | IE]></td></tr></table></td></tr></table><![endif]--></td></tr></tbody></=
+table></div><!--[if mso | IE]></td></tr></table><![endif]--></td></tr></tbo=
+dy></table></div></body></html>
+--e0e92f629775d87b65dbbc4b016bc30bf6853c5124093ba65f26998e9dc0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w=
+3.org/TR/REC-html40/loose.dtd">
+<html><body><img src=3D"https://ablink.editorial.theguardian.com/ss/o/u001.=
+OMpll5AjohZ3LgbA8XhVqA/4wq/vSUMiEhHTC2fhdH29Z-CqQ/ho.gif" alt=3D"" width=3D=
+"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px !imp=
+ortant;border-width:0 !important;margin-top:0 !important;margin-bottom:0 !i=
+mportant;margin-right:0 !important;margin-left:0 !important;padding-top:0 !=
+important;padding-bottom:0 !important;padding-right:0 !important;padding-le=
+ft:0 !important;"/>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">What to gift instead. Plus: Paloma Faith=E2=80=99s fest=
+ive favourites</div>
+<div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-s=
+ize:1px;color:#ffffff;line-height:1px;max-height:0px;max-width:0px;opacity:=
+0;overflow:hidden;">=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=
+=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =
+=EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=
+=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =
+=E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=
+=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =
+=E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=
+=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=
+=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=
+=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=
+=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =
+=CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=
+=87 =EF=BB=BF =CD=8F =E2=80=8C =C2=A0 =E2=80=87 =EF=BB=BF =CD=8F =E2=80=8C =
+=C2=A0 =E2=80=87 =EF=BB=BF </div>
+<p>
+
+
+
+
+
+
+
+
+
+</p>
+<title>Forget Christmas gifts that gather dust: here=E2=80=99s what I=E2=80=
+=99m giving instead | The Guardian</title>
+<!--[if !mso]><!--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedg=
+e">
+<!--<![endif]--><meta http-equiv=3D"Content-Type" content=3D"text/html; cha=
+rset=3DUTF-8">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1">
+<style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style>
+<!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><style type=3D"text/css">@media only screen and (min-width:=
+480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-70 { width:70% !important; max-width: 70%; }
+.mj-column-per-30 { width:30% !important; max-width: 30%; }
+      }</style>
+<style media=3D"screen and (min-width:480px)">.moz-text-html .mj-column-per=
+-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-70 { width:70% !important; max-width: 70%; }
+.moz-text-html .mj-column-per-30 { width:30% !important; max-width: 30%; }<=
+/style>
+<style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style>
+<meta name=3D"format-detection" content=3D"telephone=3Dno, date=3Dno, addre=
+ss=3Dno, email=3Dno, url=3Dno">
+<div aria-label=3D"Forget Christmas gifts that gather dust: here=E2=80=99s =
+what I=E2=80=99m giving instead | The Guardian" aria-roledescription=3D"ema=
+il" style=3D"background-color:#FFFFFF;" role=3D"article" lang=3D"en" dir=3D=
+"auto">
+<!--{% comment %} Required Campaign-level variables {% endcomment %} {% ass=
+ign
+				identity_newsletter_id =3D "the-filter" %} {% assign utm_campaign =3D
+				"TheFilter" %} {% assign CMP =3D "thefilter_email" %} {% capture
+				unsub_url %}{{content_blocks.${Editorial_UnsubscribeLogic}}}{% endcaptu=
+re %}
+				{% assign dispatch_id =3D {{campaign.${dispatch_id}}} %} {% assign
+				url_parameters_unstripped =3D "utm_term=3D" | append: dispatch_id | app=
+end:
+				"&utm_campaign=3D" | append: utm_campaign | append:
+				"&utm_source=3Desp&utm_medium=3DEmail&CMP=3D" | append: CMP %}--><!--[i=
+f mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" width=3D"=
+600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:e=
+xactly;"><![endif]--><div style=3D"margin:0px auto;max-width:600px;"><table=
+ align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;f=
+ont-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;dire=
+ction:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td></td></tr>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;word-break:break-=
+word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pres=
+entation" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr=
+><td style=3D"width:598px;"><img alt=3D"The Filter - The Guardian" src=3D"h=
+ttps://i.guim.co.uk/img/uploads/2024/10/04/The_Filter.jpg?quality=3D85&amp;=
+dpr=3D2&amp;width=3D650&amp;s=3D69fc2ecc8e89219127e0bf9e042ae1b0" style=3D"=
+border:0;display:block;outline:none;text-decoration:none;height:auto;width:=
+100%;font-size:13px;" width=3D"598" height=3D"auto"></td></tr></tbody></tab=
+le></td></tr>
+<tr><td>
+
+<table align=3D"center" border=3D"0" cellspacing=3D"0" cellpadding=3D"0" st=
+yle=3D"width: 100%; max-width: 600px;">
+	<tr>
+		<td class=3D"y-bg" style=3D"width: 100%; max-width: 600px; padding: 0px;"=
+ align=3D"center" bgcolor=3D"#ffffff">
+			<!--[if (gte mso 9)|(IE)]>
+			<table width=3D"100%">
+				<tr>
+					<td width=3D"100%" valign=3D"top">
+						<![endif]-->=20
+					=09
+						<div style=3D"width: 100%; display: inline-block; vertical-align: top=
+; max-width: 600px;">
+							<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=3D"=
+0" style=3D"border-collapse: collapse; mso-table-lspace: 0pt; mso-table-rsp=
+ace: 0pt;">
+						=09
+							<tr>
+												<td align=3D"left" bgcolor=3D"#F6F6F6" style=3D"padding: 10px;"=
+>
+													<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0">
+														<tr>
+															<td style=3D"font-size: 14px; line-height: 18px; color: #000=
+000; font-family: Helvetica, Arial, sans-serif;" align=3D"left">
+															The Guardian=E2=80=99s journalism is independent. We will ea=
+rn a commission if you buy something through an affiliate link. <a href=3D"=
+https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTN=
+tZQ7fIEMgszcCSneHEDeJTUL46BRSeX6bElifru_PxVAEBb_aDG7gUfWjkxTo2BDlgOpF7WVO8x=
+mHsteLM69EoIWRXaUOXNd2CtNJtw3T7SVllzJqMo7OQstcKQtoQ/4wq/vSUMiEhHTC2fhdH29Z-=
+CqQ/h65/h001.ln4UFxD1KpcS2_nXfC6HW_Vctt9CWEIJTC7c43rO9E0" target=3D"_blank"=
+>Learn more</a>.
+															</td>
+														=09
+														</tr>
+													</table>
+												</td>
+											</tr>
+
+													</table>
+												</div>
+</td>
+											</tr>
+
+							</table>
+					=09
+						<!--[if (gte mso 9)|(IE)]>
+					</td>
+					<td width=3D"60%" valign=3D"top">
+						<![endif]-->
+			=09
+
+=09
+
+<img src=3D"https://email.mvt.theguardian.com/1.gif?identity_id=3D13579145&=
+amp;variant=3DEditorial_TheFilterDisclaimer&amp;send_id=3D6b2799196250f7c9a=
+4198f056d90215a&amp;position=3D" alt=3D"" width=3D"1" height=3D"1" border=
+=3D"0" style=3D"display: block !important; height: 1px !important; width: 1=
+px !important; margin: 0; padding: 0; border-width: 0;">
+</td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 0px 0px;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cel=
+lspacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;bord=
+er-spacing:0px;"><tbody><tr><td style=3D"width:598px;"><img alt=3D"A deck o=
+verlooks misty Northumberland hills, beside a house with glowing windows at=
+ dawn" src=3D"https://i.guim.co.uk/img/media/2d49000dff239565076864ecc82efe=
+3f346be1cd/0_0_5000_4000/master/5000.jpg?quality=3D85&amp;dpr=3D2&amp;width=
+=3D650&amp;s=3Deea48a861573190e27b40653d6b5622b" style=3D"border:0;display:=
+block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13=
+px;" width=3D"598" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text headline-text" style=3D"background:#FF=
+FFFF;font-size:0px;padding:16px;word-break:break-word;"><div style=3D"font-=
+family:Georgia, serif;font-size:13px;line-height:1;text-align:left;color:#0=
+00000;">
+<div style=3D"font-size:14px;line-height:17px;font-family:Arial, sans-serif=
+;font-weight:700;color:#BB3B80;margin-bottom:8px">20/12/2026</div>
+<h1 style=3D"font-size: 24px; line-height: 29px; font-weight: 700; color: #=
+000000; margin: 0 0 16px 0;">Forget Christmas gifts that gather dust: here=
+=E2=80=99s what I=E2=80=99m giving instead</h1>
+<div style=3D"font-weight:400;font-size:20px;line-height:24px;margin:0;colo=
+r:#121212"><p style=3D"margin: 0 0 16px 0;">From olive oil subscriptions to=
+ treehouse stays, these thoughtful gifts go beyond the big day. Plus, Palom=
+a Faith spills her festive favourites</p></div>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;direction:ltr;font-si=
+ze:0px;padding:0;padding-top:0px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" style=3D"background:#FFFFFF;font-size:0px;padding:16=
+px 16px 0;word-break:break-word;"><table cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"100%" border=3D"0" style=3D"color:#000000;font-family:Georgia, s=
+erif;font-size:13px;line-height:22px;table-layout:auto;width:100%;border:no=
+ne;"><tr><td valign=3D"top"><span style=3D"font-size:24px;font-style:italic=
+;font-family:Georgia, serif;font-weight:400;line-height:140%;color:#BB3B80"=
+>Aimee Robinson</span></td></tr></table></td></tr>
+<tr><td style=3D"border-top:2px dashed;border-top-color:#999999;background-=
+color:#FFFFFF;padding-bottom:8px">=C2=A0</td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">Every Christmas, I question how much more =
+stuff we all really need. We=E2=80=99ve all unwrapped a present that wasn=
+=E2=80=99t quite right, only for it to end up gathering dust or quietly mak=
+e its way into the regifting pile (or be donated to charity =E2=80=93 see <=
+a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc=
+_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdxDXZpreMfsBCaloxsg2x4m99-=
+iqCNEQ96d4ff1D9ERjbMKNkBJ5hbwnrZclO_CGwH5OeZUKny-MhMCCC6GBxAuswgkDuc_Xhq3AU=
+m9THsRPNf35b4CL1ZdC1g-jeL32b2tcvBQ5QyacAkYiXGkAdkAWN7mW6vgG4ALML608ko_WmyLO=
+s4byS9ysBoq5QO3fLQ0Zjx_nUXFv0uRKWd9F1pUbupbbZKX0a-BOPDuUoHJA/4wq/vSUMiEhHTC=
+2fhdH29Z-CqQ/h66/h001.a7-uoj5vlexAGI2Uj9lXZQHOtJX-_uZzYHpRK1VSpE0" style=3D=
+"color: #0077B6;">last week=E2=80=99s newsletter</a>). I=E2=80=99d rather g=
+ive something the recipient can look forward to long after the decorations =
+have come down, whether that=E2=80=99s a charity donation, an experience or=
+ a subscription to, say, a nice coffee or olive oil =E2=80=93 something the=
+y use every day, elevated a little.</p>
+<p style=3D"margin: 0 0 16px 0;">When I was asked to put together a guide t=
+o <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFu=
+ifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdQ0kZRgDXay-A0e8LP0YZIr=
+4JoNcCPY-G3y-jNxgxFU9kvaPBCJE7rP_8C0zNCBm9neiFrFIe6xxky1PxQ4gM5I7PZbODT0Sv9=
+xTeqXmiHxprgPqdAGyN0WxmLil6FBZBmTFYgDYfgW_GLglXoo9u63pTFF8zSB6tGLLVU0hfaHq6=
+9UOqFs0kL8G83mfdlXQmXD_qWM4--kdVISU0Tc1NSJDFrFVmRS-Y10Dqdu5IzqNU9A5l8YQ3-40=
+jf6hhuv8w/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h67/h001.wOzHghyXkTLkGlpxAv3uuGQ0dkXP2=
+R4FLuvm6HL-7RY" style=3D"color: #0077B6;">subscription, experience and char=
+ity gifts</a> for the Filter, I was pleasantly reminded of one of my favour=
+ite gifts as a teenager, a Kerrang! subscription. I spent every Wednesday l=
+ooking forward to the latest issue landing on my doormat. Maybe not everyon=
+e shares my enthusiasm for 2000s rock bands, but the many types of subscrip=
+tions available now =E2=80=93 from <a clicktracking=3D"off" href=3D"https:/=
+/go.skimresources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.loveche=
+ese.co.uk/product/simply-cheese-subscription&sref=3Dhttps://www.theguardian=
+.com/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dust-what-im-givi=
+ng-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DThe=
+Filter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"=
+color: #0077B6;">cheese</a> to <a clicktracking=3D"off" href=3D"https://go.=
+skimresources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://stripeandstare.=
+com/collections/comfort-club-subscriptions&sref=3Dhttps://www.theguardian.c=
+om/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dust-what-im-giving=
+-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFi=
+lter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"co=
+lor: #0077B6;">knickers</a> to <a clicktracking=3D"off" href=3D"https://go.=
+skimresources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.thewillough=
+bybookclub.co.uk/products/bespoke-gift-book-subscription&sref=3Dhttps://www=
+.theguardian.com/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dust-=
+what-im-giving-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_ca=
+mpaign=3DTheFilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_emai=
+l" style=3D"color: #0077B6;">books</a> =E2=80=93 mean you can find a lovely=
+ idea for almost anyone.</p>
+</div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"A colourf=
+ul bouquet with roses, tall green spears and pink blooms sits in a glass va=
+se" src=3D"https://i.guim.co.uk/img/media/cb8e65594189fe098825f4c7295f1aa6f=
+4172d2c/178_0_5355_4284/master/5355.jpg?quality=3D85&amp;dpr=3D1&amp;width=
+=3D600&amp;s=3Dace619d2aa432f922fc0fb6533a8853a" style=3D"border:0;display:=
+block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13=
+px;" width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> In full bloom: a Freddie=E2=80=99s Flowers subs=
+cription keeps the bouquets coming. Photograph: Zo=C3=AB Phillimore/The Gua=
+rdian</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">My friend Carris is already a convert. =E2=
+=80=9CI was stumped for gift ideas last year,=E2=80=9D she says. =E2=80=9CM=
+y mum loves flowers but never buys them for herself, so I decided to treat =
+her to a <a clicktracking=3D"off" href=3D"https://go.skimresources.com/?id=
+=3D114047X1572903&xs=3D1&url=3Dhttps://www.bloomandwild.com/send-flowers/ta=
+gonly/bundle&sref=3Dhttps://www.theguardian.com/thefilter/2026/dec/18/newsl=
+etter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=3D6b279919=
+6250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3Desp&utm_medi=
+um=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Bloom &amp; Wil=
+d subscription</a>. It means she has enjoyed a fresh bouquet every month th=
+is year, and she absolutely loves it!=E2=80=9D The Filter=E2=80=99s favouri=
+te flower subscription, <a clicktracking=3D"off" href=3D"https://go.skimres=
+ources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.freddiesflowers.co=
+m/flower-gifts/subscriptions&sref=3Dhttps://www.theguardian.com/thefilter/2=
+026/dec/18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas&utm=
+_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_sourc=
+e=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;"=
+>Freddie=E2=80=99s Flowers</a>, costs a little more but offers <a href=3D"h=
+ttps://ablink.editorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNt=
+ZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdf6HlewT7ZI4KLd8pOuRzV6sE4fz-l_qEx156=
+K7Hn6yb7V9zgkHxKyrbkgHyTiKEJUZyOy_n1liZbjVx_ksUFr-JpnLkNw4Kj2gkXaArsS5Olw8K=
+LfzyEoHv875ttFhPxcnL2Uig0od1TiuQdGFlONQVS9rPymLk6fn2WmiuRkAYshn71pAP0pT9CdU=
+y0rT7BxAC5v1dyuPtO6-HFkbLD4w/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h68/h001.FOsEO8z5gr=
+xKBmJTqvARen2ZjLR-E6CDbyLxGFzCI_U" style=3D"color: #0077B6;">dramatic bouqu=
+ets</a> our tester, Zo=C3=AB Phillimore, loved. (As ever, be cautious if yo=
+ur recipient has pets.)</p>
+<p style=3D"margin: 0 0 16px 0;">For foodies, a subscription could also mak=
+e a more original gift than a traditional hamper. My partner is the chef in=
+ our house, and <a clicktracking=3D"off" href=3D"https://go.skimresources.c=
+om/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.citizensofsoil.com/product=
+s/gift-an-olive-oil-subscription&sref=3Dhttps://www.theguardian.com/thefilt=
+er/2026/dec/18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas=
+&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_s=
+ource=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077=
+B6;">Citizens of Soil=E2=80=99s Olive Oil Club</a> was a big hit with him, =
+letting him try oils from independent Mediterranean producers he=E2=80=99d =
+never find during the weekly shop. He loves the packaging, too.</p>
+<p style=3D"margin: 0 0 16px 0;">If you=E2=80=99re buying for children, the=
+y may appreciate a break from the annual toy overwhelm (their parents certa=
+inly will). And a subscription makes the present last longer. If they alrea=
+dy have a Toniebox, the Beautiful Book Company=E2=80=99s <a clicktracking=
+=3D"off" href=3D"https://go.skimresources.com/?id=3D114047X1572903&xs=3D1&u=
+rl=3Dhttps://www.thebeautifulbookcompany.com/product-page/tonie-character-s=
+ubscription&sref=3Dhttps://www.theguardian.com/thefilter/2026/dec/18/newsle=
+tter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=3D6b2799196=
+250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3Desp&utm_mediu=
+m=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Tonie character =
+subscription</a> sends a new gift-wrapped character, chosen around the chil=
+d=E2=80=99s age and interests, each month. The idea came from my friend Cha=
+rlotte, whose children, aged four and six, love their Toniebox. =E2=80=9CIt=
+=E2=80=99s really helped with my daughter=E2=80=99s reading and comprehensi=
+on,=E2=80=9D she says. Or maybe a magazine subscription =E2=80=93 they may =
+be as excited about the <a clicktracking=3D"off" href=3D"https://go.skimres=
+ources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://subscribe.arcade.thewe=
+ekjunior.co.uk/uk/the-week-junior-subscription/dp/327a4e09&sref=3Dhttps://w=
+ww.theguardian.com/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dus=
+t-what-im-giving-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_=
+campaign=3DTheFilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_em=
+ail" style=3D"color: #0077B6;">Week Junior</a> arriving as I was about Kerr=
+ang!</p>
+<hr class=3D"dinkus" style=3D"border-color: #BB3B80; border-width: 4px; bor=
+der-style: solid; max-width: 280px; margin: 16px 0 10px;">
+<p style=3D"margin: 0 0 16px 0; font-size: 24px; line-height: 28px; padding=
+-bottom: 16px; margin-bottom: 8px;"><strong>Something to look forward to</s=
+trong></p>
+</div></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"A yellow =
+train passes beneath a footbridge near Teignmouth, with the sea visible ahe=
+ad" src=3D"https://i.guim.co.uk/img/media/e8bf94a94318ae6ea4d92a77b9b95d978=
+d621822/0_0_4100_3280/master/4100.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D=
+600&amp;s=3De7824f0fa1b36ee87a98bb3367503f42" style=3D"border:0;display:blo=
+ck;outline:none;text-decoration:none;height:auto;width:100%;font-size:13px;=
+" width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> On the right track: a railcard can turn future =
+trips into a present. Photograph: Alius Imago/Getty</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;">
+<p style=3D"margin: 0 0 16px 0;">These days, I=E2=80=99m happiest when I ha=
+ve a trip in the diary, so a present that gives me something to count down =
+to is always welcome. <a clicktracking=3D"off" href=3D"https://go.skimresou=
+rces.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.canopyandstars.co.uk=
+/gift-cards/&sref=3Dhttps://www.theguardian.com/thefilter/2026/dec/18/newsl=
+etter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=3D6b279919=
+6250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3Desp&utm_medi=
+um=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Canopy &amp; St=
+ars gift cards</a> can be put towards stays in treehouses, woodland cabins =
+and shepherd=E2=80=99s huts. It=E2=80=99s a fun excuse to swap the usual we=
+ekend routine for somewhere a little different. And as for getting there, a=
+ railcard is another practical gift I=E2=80=99d happily receive. My <a clic=
+ktracking=3D"off" href=3D"https://go.skimresources.com/?id=3D114047X1572903=
+&xs=3D1&url=3Dhttps://www.thetrainline.com/trains/great-britain/railcards/t=
+wo-together-railcard&sref=3Dhttps://www.theguardian.com/thefilter/2026/dec/=
+18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=3D=
+6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3Desp&=
+utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Two Tog=
+ether railcard</a> has helped us visit family in Devon and Sunderland for m=
+uch less than the usual fare, and encouraged us to escape the city for days=
+ out and weekends away.</p>
+<p style=3D"margin: 0 0 16px 0;">Not every gift has to be for the person un=
+wrapping it, either. For example, a donation to <a clicktracking=3D"off" hr=
+ef=3D"https://go.skimresources.com/?id=3D114047X1572903&xs=3D1&url=3Dhttps:=
+//the-bike-project-winter-appeal.raiselysite.com/&sref=3Dhttps://www.thegua=
+rdian.com/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dust-what-im=
+-giving-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=
+=3DTheFilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" sty=
+le=3D"color: #0077B6;">the Bike Project</a> helps refugees and people seeki=
+ng asylum access bikes, safety equipment and cycling lessons, making everyd=
+ay journeys a little easier.</p>
+<p style=3D"margin: 0 0 16px 0;">For me, that=E2=80=99s the appeal: less to=
+ unwrap, more to enjoy or look forward to, and more ways to give back throu=
+ghout the year. And that all these gifts can be bought at the last minute a=
+nd announced with a hastily written card? That=E2=80=99s a welcome bonus to=
+o.</p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 2 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">This week=E2=80=99s picks</h2></div></td></tr>
+<tr><td><table style=3D"border-collapse:collapse;font-size:20px;line-height=
+:22px;table-layout:fixed;width:100%;border:none" class=3D"LINK">
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdN=
+mS26Hc7rMtTZ4ZjWx83BQNq8Rc80nYb5r69UeX1uMCSusg8JuRj3G30Su7PS8O--ArNz1vjjn8K=
+GKGAkn0brma6Bi_5rVeArg5vPpJL7CIMygK2moBlM96_8oGeOfcxyP3ySpGlWvk9IntG_W3tINd=
+9anlOGbwEiWy4g41ONWW8UefY93RjWYCZbUpGfTkKPkFFStyqzxaYg5BXK2QZbg/4wq/vSUMiEh=
+HTC2fhdH29Z-CqQ/h69/h001.R71QXgu8uQGfPF0qHuN7-Yv4tA2dSKyWYQQoXyMkskY" style=
+=3D"text-decoration: none; color: #0077B6;">The best exercise bikes for hom=
+e workouts, spin and getting sweaty, tested</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhdNmS26Hc7rMtTZ4ZjWx83BQNq8Rc80nYb5r69UeX1uMCSusg8JuR=
+j3G30Su7PS8O--ArNz1vjjn8KGKGAkn0brma6Bi_5rVeArg5vPpJL7CIMygK2moBlM96_8oGeOf=
+cxyP3ySpGlWvk9IntG_W3tINd9anlOGbwEiWy4g41ONWW8UefY93RjWYCZbUpGfTkKPkFFStyqz=
+xaYg5BXK2QZbg/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h70/h001.Pkm3gvyEMVn6yxbzrqwRmq9PD=
+0MRUAa2SmIJ8Sw2EGM" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/71=
+008f7264e32aede34a6ce0fccde941079067d5/0_0_5000_4000/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3D3f4ccdcc26632084cee56996f532cacb" alt=3D=
+"The best exercise bikes for home workouts, spin and getting sweaty, tested=
+"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdT=
+LIEQf_zd1pNKQx66l1qKZbdUGWLWsJ-jhcObss2D_xfICQY8COxVsXnv5EEB3ON59Aa8LmYlhR0=
+FMVh9ZvR17GuZk-E34HaWl4thBLRq13roWWEnhPPMqakkoy9FoZGFI59YpMOu8chYw9BcIl7b3F=
+e8-sC29cLbXN-dKRUM34XnO7Ev6ABHnP70oLTTpTIhbYXADKzKvUcrKH5LlHvug/4wq/vSUMiEh=
+HTC2fhdH29Z-CqQ/h71/h001.ccejikZPjTpkZ-3y5Jy8R1EP2pqHQwdP-I7aW5R7Y6A" style=
+=3D"text-decoration: none; color: #0077B6;">Want lippy that lasts? The eigh=
+t best lip stains for party season and beyond</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhdTLIEQf_zd1pNKQx66l1qKZbdUGWLWsJ-jhcObss2D_xfICQY8CO=
+xVsXnv5EEB3ON59Aa8LmYlhR0FMVh9ZvR17GuZk-E34HaWl4thBLRq13roWWEnhPPMqakkoy9Fo=
+ZGFI59YpMOu8chYw9BcIl7b3Fe8-sC29cLbXN-dKRUM34XnO7Ev6ABHnP70oLTTpTIhbYXADKzK=
+vUcrKH5LlHvug/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h72/h001.VJ0GqI4IoTPpmmJQG-ejQ-pQ2=
+TeJlgDLEu3N0E5c224" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/eb=
+6265a4ba3b71208fda7a66df037eb77f9d030e/0_0_5000_4000/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3Dfbc9b99e7b5210010dc666a4c682ea12" alt=3D=
+"Want lippy that lasts? The eight best lip stains for party season and beyo=
+nd"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhd1=
+4-0_zatbCCIs81pjcVGXHBtI9RxUbclmybo9_dAb01grjiy6VlwQZUER05fF4SK4kSwNQz6bCHH=
+hnLA9vWnKq9JldFIMt2fVPFMrV8gG687Z-jbkMT3-R4wkamImQ1pyKb2v-_biLiYAW2evKpBlCh=
+FNMTN_c2pZQmmNKapYm10SYZCYSA8HlfO3hpfEN5iGz4yTG4plfVideC_K0Pemw/4wq/vSUMiEh=
+HTC2fhdH29Z-CqQ/h73/h001.CpIImYPxVIqfp1H82y-jvFOiINnX31gFWH1Zd64nUpM" style=
+=3D"text-decoration: none; color: #0077B6;">The best vacuum cleaners for ha=
+rd floors, carpet and pet hair =E2=80=93 tested</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhd14-0_zatbCCIs81pjcVGXHBtI9RxUbclmybo9_dAb01grjiy6Vl=
+wQZUER05fF4SK4kSwNQz6bCHHhnLA9vWnKq9JldFIMt2fVPFMrV8gG687Z-jbkMT3-R4wkamImQ=
+1pyKb2v-_biLiYAW2evKpBlChFNMTN_c2pZQmmNKapYm10SYZCYSA8HlfO3hpfEN5iGz4yTG4pl=
+fVideC_K0Pemw/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h74/h001.pxVtHUzdnhBUY74V0vhbjavDT=
+v1Gu5LQLp-EQ2p1gpQ" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/e8=
+52a11f56767da7011f5c1a36e345ab5e73d789/0_0_5000_4000/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3D13fdb7cc2ae325b71c4d401d5b3c2ea0" alt=3D=
+"The best vacuum cleaners for hard floors, carpet and pet hair =E2=80=93 te=
+sted"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhd7=
+fG0BqyRJQ788YvWV44YGjU0EN4o3i33du6grkqEdHFqJOHIMWiHPOeNwGMFtTcyvXxmXh9bDR05=
+WKcHXvOa-u83MdKd6G4KTwjWwzUw-CEN4IiV5qZzh5_4dZJouZVjG0sDacwaBbCTXwLAPEXLJGh=
+deW2qMNHxq79mZ9Oh5Ep11YIqQ0c7ykuUi64m-M0Mkbkxy_dj2hS0aDO7XtmmCQ/4wq/vSUMiEh=
+HTC2fhdH29Z-CqQ/h75/h001.0HxWADoT9z3ByQoaN51ow91yygAdvSFvgO8_diZRki8" style=
+=3D"text-decoration: none; color: #0077B6;">The best women=E2=80=99s waterp=
+roof jackets for every type of adventure, tested</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhd7fG0BqyRJQ788YvWV44YGjU0EN4o3i33du6grkqEdHFqJOHIMWi=
+HPOeNwGMFtTcyvXxmXh9bDR05WKcHXvOa-u83MdKd6G4KTwjWwzUw-CEN4IiV5qZzh5_4dZJouZ=
+VjG0sDacwaBbCTXwLAPEXLJGhdeW2qMNHxq79mZ9Oh5Ep11YIqQ0c7ykuUi64m-M0Mkbkxy_dj2=
+hS0aDO7XtmmCQ/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h76/h001.C0yRkGB4BFxvZmGLivKQas0WW=
+gJhWhy5otyeGGm_ErE" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/cf=
+a1229dd4451c764468707926ba791ccb80496c/0_0_5000_4000/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3Dd3ba546c9b09417b58bcf36042336ec7" alt=3D=
+"The best women=E2=80=99s waterproof jackets for every type of adventure, t=
+ested"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdN=
+whMIqsrKdNEKkUiZJ2y88svJ_0sSJvBhCIC41V974-XnikxA9GBbvL4MR2JOi4Ku_aGRyVrjHUj=
+Surd-kWx3DkOI6WCJlo8z8SQo0_4O38eJX_A3Cqw6IgytZCFc9rwEdTLsb-e7td3kRZjYkI26DD=
+KrJD1KJQZm1R_BBKm9wGqCKYxS2FjDCXOedLjJ6oX4z14QHv9NFhVaWWTMSKCpg/4wq/vSUMiEh=
+HTC2fhdH29Z-CqQ/h77/h001.QaEcwY9zcoPGOvWfPuqHAwveJaYKeGErkAF7Sat7N9M" style=
+=3D"text-decoration: none; color: #0077B6;">Is the Simba Hybrid Pro mattres=
+s worth the hype? I slept on it for five months to find out</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhdNwhMIqsrKdNEKkUiZJ2y88svJ_0sSJvBhCIC41V974-XnikxA9G=
+BbvL4MR2JOi4Ku_aGRyVrjHUjSurd-kWx3DkOI6WCJlo8z8SQo0_4O38eJX_A3Cqw6IgytZCFc9=
+rwEdTLsb-e7td3kRZjYkI26DDKrJD1KJQZm1R_BBKm9wGqCKYxS2FjDCXOedLjJ6oX4z14QHv9N=
+FhVaWWTMSKCpg/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h78/h001.qU0ZWFGndqbf7MZkmT6he7L2F=
+Qu3mFxKN_Ctk1oOHf4" style=3D"text-decoration: none; color: #0077B6;"><img w=
+idth=3D"160" style=3D"width:160px" src=3D"https://i.guim.co.uk/img/media/41=
+3b74686ce88d2bbda85db2d05164ae6aeb0b36/0_0_5000_4000/500.jpg?quality=3D85&a=
+mp;dpr=3D2&amp;width=3D160&amp;s=3D9c41caebd3e23ae8ce2a7721b3e93a16" alt=3D=
+"Is the Simba Hybrid Pro mattress worth the hype? I slept on it for five mo=
+nths to find out"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDxw1gdjy0zXbjvhONyOTRqe=
+_1Zjap3g5q9kNuC1TTwU0dW7NGTZpR9cOLnQSYIS-QOwUQWqh3a8MYfyhVPEHZ9RR2j1D3SRk-b=
+yxMTijRIxke0ztwXnlDVokrX46HAcMnoc7GvIevERQGs1rRIwjwMmeizqZQ7SVL37iqQ4iMdkBL=
+TQY-N9fN5afgbzz3MziyyrraF6B0WZqrUYNe2id1RitFlAE6HvC-ow8k9BBksd11qCwUzuXW9eu=
+NdJ3w4eIU/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h79/h001.faMZVAm-_QSyaKTWxHIitmBSMZRYE=
+5DBhd6nyCAdt20" style=3D"text-decoration: none; color: #0077B6;">The great =
+last-minute gift guide: 20 perfect presents to pick up on Christmas Eve</a>=
+</td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDxw1gdjy0zXbjvhONyOTRqe_1Zjap3g5q9kNuC1TTwU0dW7NGTZpR9cOLnQSYIS-QOwUQWqh3=
+a8MYfyhVPEHZ9RR2j1D3SRk-byxMTijRIxke0ztwXnlDVokrX46HAcMnoc7GvIevERQGs1rRIwj=
+wMmeizqZQ7SVL37iqQ4iMdkBLTQY-N9fN5afgbzz3MziyyrraF6B0WZqrUYNe2id1RitFlAE6Hv=
+C-ow8k9BBksd11qCwUzuXW9euNdJ3w4eIU/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h80/h001.yoA0=
+cspjohmdN4jathM47Lb2o7mhbHfRnQx2U0fPVTU" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/3908e1c7cecbd73581e8d0b5b6edbbcf819f46a1/0_0_5000_4000/5=
+00.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D84b5b05bada39713ff9=
+5fba62ce500da" alt=3D"The great last-minute gift guide: 20 perfect presents=
+ to pick up on Christmas Eve"></a></td>
+</tr>
+<tr>
+<td style=3D"border-top:2px dashed;border-top-color:#999999;background-colo=
+r:#FFFFFF;font-size:16px;font-family:Georgia, serif;padding:8px 16px 8px 16=
+px;vertical-align:top"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhdO=
+gdeJTl8cKUzt8op4wzxDsho9hFjrmfXa-bVWiJl4_iPIMAzi6TgA8anbYAv6fjYPQhTWl9VuH_6=
+Go6a6fUtrjE0avKKAUi2OrQNdQ3GskTrtcP0n-DXHZzGR79OP_ltiOKILj6qWIzoujnt5Goxf69=
+y-FjA55EoxS-owkm_-cEdIJSFoz0k55lMf0lYzXaCE43-yrVSwKxHFddldEV0iS3OETpo_oVCpr=
+Xcyeui23Y/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h81/h001.4moMq7IhuIRveWVttVCTH2aS85L_n=
+XJE087ECvBLO-E" style=3D"text-decoration: none; color: #0077B6;">=E2=80=98P=
+ure nostalgia=E2=80=99: Georgina Hayden=E2=80=99s best ready-made Christmas=
+ kitchen essentials</a></td>
+<td width=3D"160px" valign=3D"top" style=3D"border-top:2px dashed;border-to=
+p-color:#999999;background-color:#FFFFFF;line-height:0px;padding-bottom:16p=
+x;padding-top:0;padding-left:0;padding-right:0"><a href=3D"https://ablink.e=
+ditorial.theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSne=
+HEDaFmBUB9FtCbwr3Z1kJxhdOgdeJTl8cKUzt8op4wzxDsho9hFjrmfXa-bVWiJl4_iPIMAzi6T=
+gA8anbYAv6fjYPQhTWl9VuH_6Go6a6fUtrjE0avKKAUi2OrQNdQ3GskTrtcP0n-DXHZzGR79OP_=
+ltiOKILj6qWIzoujnt5Goxf69y-FjA55EoxS-owkm_-cEdIJSFoz0k55lMf0lYzXaCE43-yrVSw=
+KxHFddldEV0iS3OETpo_oVCprXcyeui23Y/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h82/h001._hzg=
+ijAS0FEU77e4hg9cXyCOF9GGebFkmJXtrJhiz0w" style=3D"text-decoration: none; co=
+lor: #0077B6;"><img width=3D"160" style=3D"width:160px" src=3D"https://i.gu=
+im.co.uk/img/media/20ca3d7d438ab701127a13507e28c00395fb5ac9/1430_556_5679_4=
+546/500.jpg?quality=3D85&amp;dpr=3D2&amp;width=3D160&amp;s=3D788ce8c0266f6b=
+4a2587a4ceab6e0cbc" alt=3D"=E2=80=98Pure nostalgia=E2=80=99: Georgina Hayde=
+n=E2=80=99s best ready-made Christmas kitchen essentials"></a></td>
+</tr>
+</table></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 3 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#121212"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#121212"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#121212;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #FFFFFF=
+;">Editor=E2=80=99s pick</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#121212"></td></tr>
+<tr><td align=3D"center" style=3D"background:#121212;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Paloma Fa=
+ith laughs in a furry hood, surrounded by illustrated cocktails, olives and=
+ books" src=3D"https://i.guim.co.uk/img/media/4b85cbc2de810e87efdc756c96f45=
+d463b46e293/4_0_2462_1969/master/2462.png?quality=3D85&amp;dpr=3D1&amp;widt=
+h=3D600&amp;s=3Dad166ecf99dd3908546dd2e3497b3980" style=3D"border:0;display=
+:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:1=
+3px;" width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#121212;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Paloma Faith talks puff pastry, party snacks an=
+d bondage bears with the Filter. Composite: Jordan Carter/Guardian Design</=
+div></td></tr>
+<tr><td align=3D"left" class=3D"dark-theme-text" style=3D"background:#12121=
+2;font-size:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-f=
+amily:Georgia, serif;font-size:16px;font-weight:400;line-height:22px;text-a=
+lign:left;color:#FFFFFF;">
+<p style=3D"margin: 0 0 16px 0;">What=E2=80=99s the best Christmas gift you=
+=E2=80=99ve ever received? I=E2=80=99d be willing to bet it=E2=80=99s not t=
+he same as Paloma Faith=E2=80=99s: she says hers was her =E2=80=9Cboyfriend=
+=E2=80=99s blood in a vial to wear around [her] neck=E2=80=9D. A little mor=
+e adventurous than the usual scented candle, then. And what does Paloma mak=
+e of those? =E2=80=9C[They make] me feel sick in my mouth.=E2=80=9D Ah. Rea=
+d our latest <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.=
+Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhd0uuKs1pPCCN=
+WIzc4xDovkHkmVMNo2Ad4gQ4qFpFlr7H5FYfQ985X4AhjgdxeBx6P8714riGh2jBIBuGd-nQbRs=
+SOvZc5_AhMHHfB7jg-PEGNJYDUNik3FaBBlHun1QUXvf6N84n6_oj5SOGWfp_6vgXR8PCdMDArR=
+rdGb9KmJqUVVmXwlAid9WszvuSaaqKt_iDBH8MZYImXvFuvBi9_jKAmoVx86NTM1V5ANt-AxJI/=
+4wq/vSUMiEhHTC2fhdH29Z-CqQ/h83/h001.GlMJ_M8lQ-kBg3dmzrxqzpoTKHNWH--27dhKx-E=
+JW0U" style=3D"color: #FFE500;">How I Christmas Shop</a> for more of Paloma=
+=E2=80=99s Christmas favourites, including a few slightly more conventional=
+ gifts like <a clicktracking=3D"off" href=3D"https://go.skimresources.com/?=
+id=3D114047X1572903&xs=3D1&url=3Dhttps://www.amazon.co.uk/1800-Tequila-Silv=
+er-70-cl/dp/B008O42DO0&sref=3Dhttps://www.theguardian.com/thefilter/2026/de=
+c/18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=
+=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3De=
+sp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #FFE500;">tequ=
+ila</a> and <a clicktracking=3D"off" href=3D"https://go.skimresources.com/?=
+id=3D114047X1572903&xs=3D1&url=3Dhttps://www.hartsofstur.com/forest-feast-1=
+20g-peppermint-cream-dark-chocolate-almonds-5994.html&sref=3Dhttps://www.th=
+eguardian.com/thefilter/2026/dec/18/newsletter-forget-gifts-gather-dust-wha=
+t-im-giving-christmas&utm_term=3D6b2799196250f7c9a4198f056d90215a&utm_campa=
+ign=3DTheFilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3Dthefilter_email" =
+style=3D"color: #FFE500;">mint chocolate almonds</a>.</p>
+<p style=3D"margin: 0 0 16px 0;"><strong>Monica Horridge</strong><br><em>De=
+puty editor, the Filter</em></p>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- Braze Placeh=
+older - Above Section 4 --><table role=3D"presentation"><tbody><tr><td><div=
+ style=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></=
+table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">In case you missed it =E2=80=A6</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"Whisky po=
+urs from a decanter into a glass with ice on a wooden bar" src=3D"https://i=
+.guim.co.uk/img/media/4f0e4eba6da8a7a22f17932bf8177f7dfb42d30f/0_0_4800_384=
+0/master/4800.jpg?quality=3D85&amp;dpr=3D1&amp;width=3D600&amp;s=3Dad4c4a64=
+70010fa43af128b452585113" style=3D"border:0;display:block;outline:none;text=
+-decoration:none;height:auto;width:100%;font-size:13px;" width=3D"566" heig=
+ht=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Sip, sliding away =E2=80=A6 whatever their tast=
+e, we=E2=80=99ve got a spirited gift idea for whisky and whiskey fans. Phot=
+ograph: GMVozd/Getty/iStockphoto</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Whether you=E2=80=99re stoc=
+king the bar or looking for a last-minute Christmas gift, Joanne Gould=E2=
+=80=99s recently updated guides to the <a href=3D"https://ablink.editorial.=
+theguardian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB=
+9FtCbwr3Z1kJxhdpZXWqnlbLWWuP1yUmNHreRF_M78KLBgwmYorMcdLt5_qOi4EHS1ejjsDFTDT=
+R4f7FKnrDCqzobW8bOnZHG-M2ozEbmYSRBlh-czOG-ge1Up8bk_PLMGE18gbsfV39av-f3eiMwV=
+P4Sv40Sl-9aGPEooNgEVvGZkycuwf0vT38LbGq0sE8eo9afw3yhwtXf0C/4wq/vSUMiEhHTC2fh=
+dH29Z-CqQ/h84/h001.SjwBNIQ89haoa2MgZUNDa91BI00QwIk-E01UqCeYibk" style=3D"co=
+lor: #0077B6;">best gins</a> and <a href=3D"https://ablink.editorial.thegua=
+rdian.com/ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbw=
+r3Z1kJxhdlsi1o3iNvIGKRyPMKhcaZ0mfAFCF1URrDgG_EUlfcvZNlOMZjVsWcryUuYlKCJkEWx=
+UOct22ptkoae4nB3UFRMIzXkJOk4OccauCiryJMGhjoIarv7jQkmhj930Xcx812XTsw8YAzwdwY=
+NW_YnhDvT6v4T4r6HzOmnfGhwXTB3Vq-9uzNmtCSNjO--RVP6rn/4wq/vSUMiEhHTC2fhdH29Z-=
+CqQ/h85/h001.2fUI2bYYaZvdehGqUqlowlvK1kWFg6pgm20C4DJFBhk" style=3D"color: #=
+0077B6;">whiskies</a> are full of treats, from a beautiful <a clicktracking=
+=3D"off" href=3D"https://go.skimresources.com/?id=3D114047X1572903&xs=3D1&u=
+rl=3Dhttps://www.amazon.co.uk/Portofino-Dry-Gin-500-ml/dp/B08TDC246Y&sref=
+=3Dhttps://www.theguardian.com/thefilter/2026/dec/18/newsletter-forget-gift=
+s-gather-dust-what-im-giving-christmas&utm_term=3D6b2799196250f7c9a4198f056=
+d90215a&utm_campaign=3DTheFilter&utm_source=3Desp&utm_medium=3DEmail&CMP=3D=
+thefilter_email" style=3D"color: #0077B6;">Portofino gin</a> to an <a click=
+tracking=3D"off" href=3D"https://go.skimresources.com/?id=3D114047X1572903&=
+xs=3D1&url=3Dhttps://www.masterofmalt.com/whiskies/rampur/rampur-double-cas=
+k-single-malt-whisky/&sref=3Dhttps://www.theguardian.com/thefilter/2026/dec=
+/18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=
+=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3De=
+sp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Indi=
+an single malt</a>. And if you=E2=80=99re hosting non-drinkers =E2=80=93 or=
+ trying to keep your own consumption down this Christmas =E2=80=93 her guid=
+e to the <a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.Yw_J=
+kLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEDaFmBUB9FtCbwr3Z1kJxhd_XynblADHUYAbga=
+t_igm5uphFtktsDMSYvs6A3C7x6R9c8SNZRrjtKQc2se5hAvs_3KBqHT4YlbMw8gJWUp2Wr4LCg=
+iBteohu1sODfNkxrg2GqBN4D-9VzLkYGNMhyKIy0oq_oTgvFeqCewBjBjfb03nqwolhIGzFHbOL=
+cVYz9wIRwAlLqouJr0FqOhieDgFDva689YCwswrY2cfUyLoaLol1SC7wTVwVP3M-EYADy4/4wq/=
+vSUMiEhHTC2fhdH29Z-CqQ/h86/h001.NwXCDBA5rbbEGeups3PgDeIPAHKPZPvV4QgasWzJAMs=
+" style=3D"color: #0077B6;">best low- and no-alcohol drinks</a> will see yo=
+u through (the <a clicktracking=3D"off" href=3D"https://go.skimresources.co=
+m/?id=3D114047X1572903&xs=3D1&url=3Dhttps://www.fortnumandmason.com/fortnum=
+-s-sparkling-tea-0-abv&sref=3Dhttps://www.theguardian.com/thefilter/2026/de=
+c/18/newsletter-forget-gifts-gather-dust-what-im-giving-christmas&utm_term=
+=3D6b2799196250f7c9a4198f056d90215a&utm_campaign=3DTheFilter&utm_source=3De=
+sp&utm_medium=3DEmail&CMP=3Dthefilter_email" style=3D"color: #0077B6;">Fort=
+num &amp; Mason sparkling tea</a> is a Filter festive favourite).</p></div>=
+</td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><!-- START - DO N=
+OT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+
+<!-- LIFECYCLE START -->
+<!-- Churn risk --><table role=3D"presentation"><tbody><tr><td><div style=
+=3D"height:20px;line-height:20px">=E2=80=8A</div></td></tr></tbody></table>
+<!--[if mso | IE]><tr><td class=3D"" width=3D"600px" ><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"pres=
+entation" style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-heigh=
+t:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=
+=3D"margin:0px auto;max-width:600px;"><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:10=
+0%;"><tbody><tr><td style=3D"border:1px solid #DCDCDC;border-top:none;direc=
+tion:ltr;font-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+98px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;padding-bottom:4px;background=
+-color:#FFFFFF"></td></tr>
+<tr><td style=3D"border-top:1px solid #999999;background-color:#FFFFFF"></t=
+d></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:8px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Georgia, serif;font-size:13px;line-height:1;text-align:l=
+eft;color:#000000;"><h2 style=3D"margin: 0; font-size: 24px; color: #121212=
+;">Get involved</h2></div></td></tr>
+<tr role=3D"presentation"><td style=3D"padding-bottom:8px;border-top:2px da=
+shed #999999;background-color:#FFFFFF"></td></tr>
+<tr><td align=3D"center" style=3D"background:#FFFFFF;font-size:0px;padding:=
+0 16px 0;word-break:break-word;"><table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"border-collapse:collapse;borde=
+r-spacing:0px;"><tbody><tr><td style=3D"width:566px;"><img alt=3D"A woman l=
+ies in bed wearing a pink eye mask, sleeping with arms crossed under her he=
+ad" src=3D"https://i.guim.co.uk/img/media/1d7a3a54fb8070f924b9cb28a3d33df6d=
+8ecea9c/688_0_6880_5504/master/6880.jpg?quality=3D85&amp;dpr=3D1&amp;width=
+=3D600&amp;s=3D70eab4ab4c45a52d594218124e07d8ac" style=3D"border:0;display:=
+block;outline:none;text-decoration:none;height:auto;width:100%;font-size:13=
+px;" width=3D"566" height=3D"auto"></td></tr></tbody></table></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"background:=
+#FFFFFF;font-size:0px;padding:4px 16px 16px;word-break:break-word;"><div st=
+yle=3D"font-family:Arial, sans-serif;font-size:14px;line-height:16.8px;text=
+-align:left;color:#707070;">
+<img width=3D"15" alt=3D"camera" src=3D"https://i.guim.co.uk/img/uploads/20=
+22/11/24/camera.png?quality=3D85&amp;dpr=3D2&amp;width=3D15&amp;s=3D03fdaa2=
+70619d86dd802c1c43bef847c"> Night shift: what helps you sleep better? Photo=
+graph: AnnaStills/Alamy</div></td></tr>
+<tr><td align=3D"left" class=3D"text" style=3D"background:#FFFFFF;font-size=
+:0px;padding:0 16px;word-break:break-word;"><div style=3D"font-family:Georg=
+ia, serif;font-size:16px;font-weight:400;line-height:22px;text-align:left;c=
+olor:#121212;"><p style=3D"margin: 0 0 16px 0;">Is there something that=E2=
+=80=99s helped you get a better night=E2=80=99s sleep? From comfy eye masks=
+ to breathable bedding, let us know by replying to this newsletter or email=
+ing us at <a href=3D"mailto:thefilter@theguardian.com?utm_term=3Ddispatch_i=
+d_for_unsent_campaign&amp;utm_campaign=3DTheFilter&amp;utm_source=3Desp&amp=
+;utm_medium=3DEmail&amp;CMP=3Dthefilter_email&amp;utm_term=3D6b2799196250f7=
+c9a4198f056d90215a&amp;utm_campaign=3DTheFilter&amp;utm_source=3Desp&amp;ut=
+m_medium=3DEmail&amp;CMP=3Dthefilter_email" style=3D"color: #0077B6;">thefi=
+lter@theguardian.com</a>.</p></div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><![endif]--><table role=3D"pr=
+esentation"><tbody><tr><td><div style=3D"height:20px;line-height:20px">=E2=
+=80=8A</div></td></tr></tbody></table>
+<table width=3D"100%" role=3D"presentation"><tbody><tr><td style=3D"padding=
+:0"><div style=3D"margin:0px auto;max-width:600px">
+<!-- START - DO NOT EDIT -->
+
+<!-- END - DO NOT EDIT -->
+
+<!-- LIFECYCLE START -->
+
+<!-- Support Free Independent Journalism -->
+<table width=3D"100%">
+  <tbody>
+			<tr><td><table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" role=3D"presentation" align=3D"center">
+											<tr>
+							  <td class=3D"img pb-20" style=3D"font-size: 0pt; line-height: 0pt;=
+ padding-bottom: 20px;" align=3D"left">&nbsp;</td>
+							</tr>
+												<tr>
+													<td style=3D"border-right-width: 5px; border-right-color: #FFE=
+500; border-right-style: solid; border-bottom-width: 5px; border-bottom-col=
+or: #FFE500; border-bottom-style: solid;" align=3D"center">
+														<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellpadd=
+ing=3D"0" align=3D"center">
+															<tr>
+																<td style=3D"border: 5px solid #052962;" bgcolor=3D"#f1f8fc=
+">
+																	<table width=3D"100%" border=3D"0" cellspacing=3D"0" cellp=
+adding=3D"0" role=3D"presentation">
+																		<tr>
+																			<td class=3D"title-24 c-blue p-15" style=3D"font-size: 2=
+0px; line-height: 22px; font-family: 'GH Guardian Headline', Georgia, serif=
+; font-weight: normal; color: #052962; padding: 15px;" align=3D"left">
+																				<p class=3D"title-24 c-blue reset" style=3D"font-size: =
+20px; line-height: 22px; font-family: 'GH Guardian Headline', Georgia, seri=
+f; font-weight: normal; color: #052962; margin: 0; padding: 0;" align=3D"le=
+ft">
+																					<strong>Protect the news</strong>
+																				</p>
+																			</td>
+																		</tr>
+																	=09
+																		<tr>
+																			<td class=3D"px-15 py-10" style=3D"padding-left: 15px; p=
+adding-right: 15px; padding-bottom: 10px;">
+																				<table width=3D"100%" border=3D"0" cellspacing=3D"0" ce=
+llpadding=3D"0" role=3D"presentation">
+																					<tr>
+																						<td class=3D"text-16 pb-15" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; padding-bottom: 15px;" align=3D"left">
+																							<p class=3D"text-16 reset" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; margin: 0; padding: 0;" align=3D"left">
+														High-quality internationally focused journalism is a critical=
+ resource. In 2027, help us keep it open and free from state or owner inter=
+ference.=20
+																							</p>
+																						</td>
+																					</tr>
+
+																						<td class=3D"text-16 pb-15" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; padding-bottom: 15px; padding-top: 10px;=
+" align=3D"left">
+																							<p class=3D"text-16 reset" style=3D"font-size: 16px;=
+ line-height: 20px; color: #000001; font-family: 'GH Guardian Headline', Ge=
+orgia, serif; font-weight: normal; margin: 0; padding: 0;" align=3D"left">=20
+ <b><span style=3D"background-color: #ffe500;"><a href=3D"https://ablink.ed=
+itorial.theguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDurkkha6yRzDsqJ00e0ua=
+N7YqP8t-b1qitwIcQ81yKf1twp_0h1eLOtTeoSadQcJfZIgbMZj1RGd3yUGM-EBbhX3HA6x09wa=
+vLWwn1DAzIuv309oJvaq8GwJJCCvgbCrtZqc7PUJw2daAGrp0rNYDv5HOf7rupOAJoTbD15jXV9=
+JtLgTDn_9dpt3vJZIZzM7nHtdtthFDMQia_TpGoU_t0TvspOCdb_L_4DWetrU09gA2fHolu3uvb=
+7aRAznSoIuOZebnQz5UIqM2dKQzzXL8UZJayHZ5XZ3h-c_JWE8Vp8fJwtJVhSYiX4O_ZAMNuqa_=
+g/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h87/h001.yvf380Bbc_494NvRYTiXL7EByrTHPsmwDKsoq=
+CL_vVo" conversion=3D"false" title=3D"" style=3D"text-decoration: none; col=
+or: #000000;"><u>Thank you for your ongoing support. If you can, please con=
+sider increasing your support, perhaps to something like =C2=A320 each mont=
+h.</u></a></span></b>
+																							=09
+																							</p>
+																						</td>
+																				=09
+																				=09
+																					<tr>
+																						<td align=3D"left" class=3D"bg-fix pt-10" style=3D"pa=
+dding-bottom: 10px;">
+																							<!-- Button -->
+																							<div>
+																								<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-mi=
+crosoft-com:vml" xmlns:w=3D"urn:schemas-microsoft-com:office:word" href=3D"=
+https://manage.theguardian.com/support?lid=3Dqx1850tkc4g2&&utm_source=3Deml=
+&utm_medium=3Demedt&utm_campaign=3Dthefilter&utm_content=3DEditorial_CNRetF=
+ooterEOY26SPlusUpsell26&CMP_TU=3Dmawns&CMP_BUNIT=3Dedtrl&utm_term=3D6b27991=
+96250f7c9a4198f056d90215a" style=3D"height:40px;v-text-anchor:middle;width:=
+140px;" arcsize=3D"50%" strokecolor=3D"#866d4f" fillcolor=3D"#866d4f"><w:an=
+chorlock></w:anchorlock><center class=3D"ff-text-sans" style=3D"color:#0529=
+62; font-family: Arial, sans-serif; font-size:15px; line-height:19px; font-=
+weight:bold;"><span class=3D"keep-blue">Increase&nbsp;your&nbsp;support</sp=
+an></center></v:roundrect><![endif]--><a href=3D"https://ablink.editorial.t=
+heguardian.com/ss/c/u001.esXgILXMyVQPF_XoiNIFDurkkha6yRzDsqJ00e0uaN7YqP8t-b=
+1qitwIcQ81yKf1-hR2dFamxyX3Ud3ubmR4nGkAEK9WlJmh-UiA7TFDvLNc6ooLzhimKAzoWdK4k=
+GspbZyWpWb51ULUC6GG5ZZ2Q4mFZD5k-ZFh2rtctw7v5YS347KgiUM8R8fZk8yXtwr_kXNFrP0V=
+GJhKa22XjWlATqd7aQjp34vH7Ans82Y5xEXF_KL-2ZY0nZ_fd5K0SKo-am8UOpWRhVFFkxEdqfp=
+IcAbCJGAxtyJ4mZ1SMbsIqOmec1Pm8FX4Gbrze2ScWIy6uhXG3PygtHrKNP9PTHdylQ/4wq/vSU=
+MiEhHTC2fhdH29Z-CqQ/h88/h001.khcoo37ifdd43tqirruC8BZFqjvi7TaUTIzAGWYDidc" t=
+arget=3D"_blank" style=3D"background-color: #FFE500; border-radius: 40px; c=
+olor: #052962; display: inline-block; font-family: 'Guardian Text Sans Regu=
+lar', Arial, sans-serif; font-size: 15px; line-height: 19px; text-align: ce=
+nter; text-decoration: none; min-width: auto; -webkit-text-size-adjust: non=
+e; white-space: nowrap; mso-hide: all; padding: 6px 15px;"><strong>Increase=
+&nbsp;your&nbsp;support</strong></a>
+																							</div>
+																							<!-- END Button -->
+																						</td>
+																					</tr>
+																				</table>
+																			</td>
+																		</tr>
+																	</table>
+																</td>
+															</tr>
+														</table>
+													</td>
+												</tr>
+												<tr>
+													<td class=3D"img pb-20" style=3D"font-size: 0pt; line-height: =
+0pt; padding-bottom: 10px;" align=3D"left">&nbsp;</td>
+												</tr>
+											</table></td></tr>
+										=09
+<img src=3D"https://email.mvt.theguardian.com/1.gif?identity_id=3D13579145&=
+amp;variant=3DEditorial_CNRetFooterEOY26SPlusUpsell26&amp;send_id=3D6b27991=
+96250f7c9a4198f056d90215a&amp;position=3Dfooter&amp;" alt=3D"" width=3D"1" =
+height=3D"1" border=3D"0" style=3D"display: block !important; height: 1px !=
+important; width: 1px !important; margin: 0; padding: 0; border-width: 0;">
+  </tbody>
+</table>
+<!-- END Support Free Independent Journalism -->
+
+
+<!-- SUPPORTERS END -->
+
+
+<!-- SINGLES START -->
+</div></td></tr></tbody></table>
+<!--[if mso | IE]></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]--><table align=3D"center" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"background:#FFFFFF;background-color:#FFFFFF;width:100%;"><tbody><tr><td=
+>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:600px;" wid=
+th=3D"600" bgcolor=3D"#FFFFFF" ><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px aut=
+o;max-width:600px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><t=
+d style=3D"border:1px solid #DCDCDC;border-top:5px solid #999999;direction:=
+ltr;font-size:0px;padding:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" width=3D"600px" ><table align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"p=
+resentation" style=3D"width:566px;" width=3D"566" ><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly;"><![endif]--><div styl=
+e=3D"margin:0px auto;max-width:566px;"><table align=3D"center" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:1=
+00%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;padding:0;text-al=
+ign:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:3=
+96.2px;" ><![endif]--><div class=3D"mj-column-per-70 mj-outlook-group-fix" =
+style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;v=
+ertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ve=
+rtical-align:top;padding:0;padding-right:16px;"><table border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Georgia, serif;font-size:20px;line-height:20px;text-align:left;colo=
+r:#000000;">Get in touch</div></td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;padding-bottom:16px;word-break:break-word;"><div style=3D"font=
+-family:Guardian Text Sans, Arial, sans-serif;font-size:13px;line-height:20=
+px;text-align:left;color:#000000;">If you have any questions or comments ab=
+out any of our newsletters please email <a href=3D"mailto:newsletters@thegu=
+ardian.com" style=3D"text-decoration: underline; color: #0077B6;">newslette=
+rs@theguardian.com</a>
+</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;width:169=
+.8px;" ><![endif]--><div class=3D"mj-column-per-30 mj-outlook-group-fix" st=
+yle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ver=
+tical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"vert=
+ical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left" =
+style=3D"font-size:0px;padding:0;padding-bottom:16px;word-break:break-word;=
+"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentat=
+ion" style=3D"border-collapse:collapse;border-spacing:0px;"><tbody><tr><td =
+style=3D"width:169px;"><a href=3D"https://ablink.editorial.theguardian.com/=
+ss/c/u001.Yw_JkLMEmFuifc_XG18IRyTNtZQ7fIEMgszcCSneHEBlRXChRrlHyDctO_P2Zbh9N=
+Uyt-nWMhZgbsyZvs0hOKak6I2odCDuX7d4Sjd12zCWzpXUmshqzg66yNbaUJqpMJxTUOHHvabPY=
+9C5IZilgCz6DjXt3iGrtaUs6QVV_aeNGsRcM11QM7OoQXUG-1U6Bq8vHs5oP5WMHwLUybSgZpQ/=
+4wq/vSUMiEhHTC2fhdH29Z-CqQ/h89/h001.xKe0wYVB_XD5NtzNT6i2xIzhWK4uNwglHJ4H2JX=
+IdM4" target=3D"_blank" style=3D"color: #0077B6;"><img alt=3D"https://www.t=
+heguardian.com/uk" src=3D"https://cdn.braze.eu/appboy/communication/assets/=
+image_assets/images/614211d0ff8fcb5f969e0ccd/original.png?1631719888" style=
+=3D"border:0;display:block;outline:none;text-decoration:none;height:auto;wi=
+dth:100%;font-size:13px;" width=3D"169" height=3D"auto"></a></td></tr></tbo=
+dy></table></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;padding-bottom:16px;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td align=3D"left"=
+ class=3D"text text-with-border" style=3D"font-size:0px;padding:0;word-brea=
+k:break-word;"><div style=3D"font-family:Guardian Text Sans, Arial, sans-se=
+rif;font-size:13px;line-height:20px;text-align:left;color:#000000;">
+<a href=3D"https://ablink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71=
+YMHfBFwuXBK43AaH4pdDevU7uuHt6IZbxvYUugvSfAWls5d_gmRwfMLEdzJ6bT1zFLvkOitC0HF=
+3kbbdQB21dXooz_348NT4nqgjjM8t_GQ0s29_nRt5GANX0ByJIAYY-Xje3nppZBIZjRrJiHa2sW=
+WRivhPb11dqNcYYoZX4yVL_2kY8p1RZb3vOtsf8A7pBVb1LjoS0Skj1iOGp0CEP11YaULIm4/4w=
+q/vSUMiEhHTC2fhdH29Z-CqQ/h90/h001.TITgh7pEVjKwgV9eWiKKYlRMqkrOmHqXmPupamdGd=
+iE" style=3D"font-family: Guardian Text Sans, Arial, sans-serif; text-decor=
+ation: none; color: #0077B6;">Manage your emails</a> | <a href=3D"https://a=
+blink.editorial.theguardian.com/ss/c/u001.HT6_61rcAeQ71YMHfBFwuXBK43AaH4pdD=
+evU7uuHt6K_5zaO_ntyE7Unu01EppyvGETeBl6q8pRHQpPnXT70fjbDksHhD-YLGxrMBR5CMCf6=
+1vWDeXubN1BfR0J4vaWxbEnBDxJlLIlgoZ5zDkICSSZrd1mAvKZ16CTTx8Ho4T7Yt7AE9Es22QX=
+lG_jjp8bc/4wq/vSUMiEhHTC2fhdH29Z-CqQ/h91/h001.u5RFtBjDk3qf86ApfWbqNvPwbFJQ_=
+qiT644QTFYoaZc" style=3D"font-family: Guardian Text Sans, Arial, sans-serif=
+; text-decoration: none; color: #0077B6;">Unsubscribe</a>
+</div></td></tr></tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr><tr><td class=3D"" width=3D"6=
+00px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"" role=3D"presentation" style=3D"width:566px;" width=3D"566=
+" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exac=
+tly;"><![endif]--><div style=3D"margin:0px auto;max-width:566px;"><table al=
+ign=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pre=
+sentation" style=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font=
+-size:0px;padding:0;text-align:center;">
+<!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"=
+0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:5=
+66px;" ><![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" s=
+tyle=3D"font-size:0px;text-align:left;direction:ltr;display:inline-block;ve=
+rtical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" width=3D"100%"><tbody><tr><td style=3D"ver=
+tical-align:top;padding:0;"><table border=3D"0" cellpadding=3D"0" cellspaci=
+ng=3D"0" role=3D"presentation" width=3D"100%"><tbody>
+<tr><td align=3D"center" style=3D"font-size:0px;padding:0;padding-bottom:16=
+px;word-break:break-word;">
+<p style=3D"border-top: solid 1px #DCDCDC; font-size: 1px; margin: 0px auto=
+; width: 100%;"></p>
+<!--[if mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" style=3D"border-top:solid 1px #DCDCDC;font-size:1px;margin:=
+0px auto;width:566px;" role=3D"presentation" width=3D"566px" ><tr><td style=
+=3D"height:0;line-height:0;"> &nbsp;
+</td></tr></table><![endif]-->
+</td></tr>
+<tr><td align=3D"left" class=3D"text text-with-border" style=3D"font-size:0=
+px;padding:0;word-break:break-word;"><div style=3D"font-family:Guardian Tex=
+t Sans, Arial, sans-serif;font-size:13px;line-height:20px;text-align:left;c=
+olor:#999999;">You are receiving this email because you are a subscriber to=
+ The Filter. Guardian News &amp; Media Limited - a member of Guardian Media=
+ Group PLC. Registered Office: Kings Place, 90 York Way, London, N1 9GU. Re=
+gistered in England No. 908396</div></td></tr>
+</tbody></table></td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+</td></tr></tbody></table></div>
+<!--[if mso | IE]></td></tr></table><![endif]-->
+</td></tr></tbody></table>
+</div>
+</body></html>
+
+--e0e92f629775d87b65dbbc4b016bc30bf6853c5124093ba65f26998e9dc0--

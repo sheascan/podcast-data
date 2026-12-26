@@ -1,0 +1,999 @@
+Delivered-To: m.ike.mcconigley@gmail.com
+Received: by 2002:a05:6504:3254:b0:322:ebb3:6db6 with SMTP id o20csp5488937lts;
+        Mon, 21 Dec 2026 09:02:08 -0800 (PST)
+X-Received: by 2002:a05:6122:21a3:b0:5ea:e196:272d with SMTP id 71dfb90a1353d-5f1d9c9f57bmr2289937e0c.6.1797872527708;
+        Mon, 21 Dec 2026 09:02:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797872527; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HbXEAwtyBHQVI+io3JhVSsMb+BtoBdDbPT4Ttl6bFcbeXa4doWn6wrhkBo4CYeS4pS
+         cU1DzXD+/fWGuZ6j3oSnNQmiMyoNJC3Uy2yHWqgkqGhchBqyoVjxR3RNYJpHNsjo4UPM
+         1Wf9AQYqTMBVnQyU7neHw38xIUTfpdw2ujt4R/CsMmM/j+fFD9UHj8bImPC8LbvHw4Ag
+         7AzreuStFxz70kEkp457ijkUW61QH91TlDqcvAqR0M1sLoUtH1KZZpyJvAgDiCFu4jqR
+         XxqgBDKMsnI2N/kldiE5cG2vKuv7b+vBnIqMt20GUYemn0Jc2AZx8YmwVlTidWPwyvSO
+         6uqA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=list-unsubscribe:list-unsubscribe-post:precedence:mime-version
+         :subject:message-id:to:from:date:dkim-signature:dkim-signature;
+        bh=fhQyR1hFm21qpzmFdWdOoSieo0YuDjHqHZ+VYfwWQzU=;
+        fh=mzqY7NEmODHKJczJs8+j4iO37HCGFqhFcn02BBJl2YM=;
+        b=jO2P4CIanQEQvLFXOJpgqI5QjlkK5IB80++IvrQkCA6X8zdNiqeX0Ep54HponbK4vE
+         6uRI84wgwhDGphaZT0ajFCQWPNVdLcArA2HzqseENeu6xsXODc/MdGGDHnMRtVRm+vYC
+         Es0HI8UQ3LXMlFVPfrCB663vjEeUwKx2/jT9Jz+9VxAkj+rTmfBUi4Z3Cd5zjsubfC17
+         Wze7WcDObF8kbfnyextJVL5SQqHYF1QVn5MIWb5Qr7GPpcOotKy49u4gTi5M2m/siI5o
+         6jqz1/lSOoMKCEFNLzwRVommT8jJvwZz/i6zThruuGN2DYqvc+SQFh2ppcCPO46Ag58Y
+         Pvog==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@newsletter.thetimes.com header.s=sailthru header.b=KKP6rzEZ;
+       dkim=pass header.i=@pmta.sailthru.com header.s=mt header.b=WQI1SIXU;
+       spf=pass (google.com: domain of delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com designates 192.64.237.75 as permitted sender) smtp.mailfrom=delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thetimes.com
+Return-Path: <delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com>
+Received: from mta237-75.sailthru.com (mta237-75.sailthru.com. [192.64.237.75])
+        by mx.google.com with ESMTPS id 6a1803df08f44-9246ef8304fsi85711806d6.577.2026.12.21.09.02.07
+        for <m.ike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 09:02:07 -0800 (PST)
+Received-SPF: pass (google.com: domain of delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com designates 192.64.237.75 as permitted sender) client-ip=192.64.237.75;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@newsletter.thetimes.com header.s=sailthru header.b=KKP6rzEZ;
+       dkim=pass header.i=@pmta.sailthru.com header.s=mt header.b=WQI1SIXU;
+       spf=pass (google.com: domain of delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com designates 192.64.237.75 as permitted sender) smtp.mailfrom=delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=thetimes.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=sailthru; d=newsletter.thetimes.com;
+ h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:
+ List-Unsubscribe-Post:List-Unsubscribe; i=noreply@newsletter.thetimes.com;
+ bh=fhQyR1hFm21qpzmFdWdOoSieo0YuDjHqHZ+VYfwWQzU=;
+ b=KKP6rzEZZJU+qUs59kRVr8IosmicAmQfFQHFfjD/XiHdk9ITthoOSqFvZZNKuD4Wr8C6iTsEbZvx
+   YlkNUeHdGdfrjp8necu++kllyLcB3zAuxyGN2609472QrtIayE2t/jHcKOPQO9ASSvQcyUJYuiUi
+   Y94JrfP5Vmtl3n3rXXYJlj+uE+Yw1Wjn3ApmidoGbVtwO+voEloFUIN7DKysy2LCUdtwqbJ1Xxln
+   DdiLDKl+8/5cYrkApw8dFpCSeheHJS7IIO/Wlp8+DmzfX+qGl7VP1WCNSMKm5ezrlzfMlebhiCtK
+   7Unqt2nuaD1VipfLqMX9NcfHbyZSoP2OSriUHw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; s=mt; d=pmta.sailthru.com;
+ h=Date:From:To:Message-ID:Subject:MIME-Version:Content-Type:
+ List-Unsubscribe-Post:List-Unsubscribe;
+ bh=fhQyR1hFm21qpzmFdWdOoSieo0YuDjHqHZ+VYfwWQzU=;
+ b=WQI1SIXUzetToHBOaxGX8yOtXZFn9HIhun18r9k9cO6PhYUjOPDheceG2dC7HBVZ+d1nGHV3Skkp
+   PPjSEsuZ1rrZfXsV1wCddcqYHqOyLfvU6+wHQ/HnoZJKYKWfvFOjT71qiI7RIoM6fEyXkfrmhaV1
+   DDpF1Z9GYnrEN7PjELQ=
+Received: from pmta-prod-relay4.sailthru.cloud (10.55.88.100) by pmta236-241.sailthru.com id h55dou3791sa for <m.ike.mcconigley@gmail.com>; Mon, 21 Dec 2026 11:02:01 -0600 (envelope-from <delivery_20261221120201.49010633.37878@bounce.newsletter.thetimes.com>)
+Date: Mon, 21 Dec 2026 12:02:01 -0500 (EST)
+From: Times Football <noreply@newsletter.thetimes.com>
+To: m.ike.mcconigley@gmail.com
+Message-ID: <20261221120201.49010633.37878@sailthru.com>
+Subject: Can I go to the Boxing Day game?
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_29416016_1811076503.1797872521802"
+Precedence: bulk
+x-job: 9245-49010633-20261221
+X-Feedback-ID: 9245:49010633:campaign:sailthru
+X-TM-ID: 20261221120201.49010633.37878
+X-Info: Message sent by sailthru.com customer The Times UK
+X-Info: We do not permit unsolicited commercial email
+X-Info: Please report abuse by forwarding complete headers to
+X-Info: abuse@sailthru.com
+X-Mailer: sailthru.com
+X-JMailer: aws-campaign-mailer-17.sailthru.cloud
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Unsubscribe-Web: https://link.thetimes.com/oc/6a464fcf7d55e1fcfb02eb9ct6guh.t86/e6d02dbd
+List-Unsubscribe: <https://link.thetimes.com/oc/6a464fcf7d55e1fcfb02eb9ct6guh.t86/e6d02dbd>,<mailto:unsubscribe_20261221120201.49010633.37878@mx.sailthru.com>
+X-rpcampaign: stnrp49010633
+X-steri: 49010633.37878.0
+
+------=_Part_29416016_1811076503.1797872521802
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html><html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"u=
+rn:schemas-microsoft-com:office:office" lang=3D"en"><head><title></title><m=
+eta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8"><met=
+a name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"><!--=
+[if mso]>
+<xml><w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word"><w:D=
+ontUseAdvancedTypographyReadingMail/></w:WordDocument>
+<o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch><o:AllowPNG/=
+></o:OfficeDocumentSettings></xml>
+<![endif]--><!--[if !mso]><!--><!--<![endif]--><style>
+*{box-sizing:border-box}body{margin:0;padding:0}a[x-apple-data-detectors]{c=
+olor:inherit!important;text-decoration:inherit!important}#MessageViewBody a=
+{color:inherit;text-decoration:none}p{line-height:inherit}.desktop_hide,.de=
+sktop_hide table{mso-hide:all;display:none;max-height:0;overflow:hidden}.im=
+age_block img+div{display:none}sub,sup{font-size:75%;line-height:0} @media =
+(max-width:620px){.desktop_hide table.icons-outer{display:inline-table!impo=
+rtant}.image_block div.fullWidth{max-width:100%!important}.row-content{widt=
+h:100%!important}.stack .column{width:100%!important;display:block}.mobile_=
+hide{min-height:0;max-height:0;max-width:0;display:none;overflow:hidden;fon=
+t-size:0}.desktop_hide,.desktop_hide table{display:table!important;max-heig=
+ht:none!important}.social_block .social-table{display:inline-block!importan=
+t}.row .side{display:none}.row-6 .column-2 .block-1.text_block td.pad,.row-=
+7 .column-2 .block-1.text_block td.pad,.row-8 .column-2 .block-1.text_block=
+ td.pad{padding:10px 5px 20px 5px!important}.row-6 .column-1 .block-1.image=
+_block td.pad,.row-7 .column-1 .block-1.image_block td.pad,.row-8 .column-1=
+ .block-1.image_block td.pad{padding:8px 0 0 0!important}.row-6 .column-1,.=
+row-7 .column-1,.row-8 .column-1{padding:0 5px!important}}
+</style><!--[if mso ]><style>sup, sub { font-size: 100% !important; } sup {=
+ mso-text-raise:10% } sub { mso-text-raise:-10% }</style> <![endif]--></hea=
+d><body class=3D"body" style=3D"margin:0;padding:0;-webkit-text-size-adjust=
+:none;text-size-adjust:none;background-color:#f5f5f5"><div class=3D"sailthr=
+u-emco-preheader" style=3D"display: none; max-height: 0px; overflow: hidden=
+;">Your weekly briefing | Football |</div><div style=3D"display:none"><a hr=
+ef=3D""><img src=3D"https://link.thetimes.com/img/6a464fcf7d55e1fcfb02eb9ct=
+6guh.t86/24deb001.gif" alt=3D"" border=3D"0" /></a></div><table class=3D"nl=
+-container" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;backg=
+round-color:#f5f5f5"><tbody><tr><td><table class=3D"row row-1"=20
+align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0=
+;background-color:#fff"><tbody><tr><td><table class=3D"row-content" align=
+=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presen=
+tation" style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#ff=
+f;border-radius:0;color:#000;width:600px;margin:0 auto" width=3D"600"><tbod=
+y><tr><td class=3D"column column-1" width=3D"50%"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;font-weight:400;text-align:l=
+eft;vertical-align:top;width:50%"><table width=3D"100%" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspa=
+ce:0;mso-table-rspace:0"><tr><td class=3D"col-pad" style=3D"padding-bottom:=
+5px;padding-top:5px"><table class=3D"text_block block-1" width=3D"100%" bor=
+der=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"mso-table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td=20
+class=3D"pad" style=3D"padding-top:5px;padding-left:5px;padding-right:5px">=
+<div style=3D"font-family:Arial,sans-serif"><div class style=3D"font-size:1=
+4px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line-height=
+-alt:16.8px;color:#696969;line-height:1.2"><p style=3D"margin:0;font-size:1=
+4px;text-align:left;mso-line-height-alt:16.8px"><span style=3D"word-break: =
+break-word; color: #555555; font-size: 11px;"><span style=3D""><a href=3D"h=
+ttps://link.thetimes.com/view/6a464fcf7d55e1fcfb02eb9ct6guh.t86/0f804c43" t=
+arget=3D"_blank" rel=3D"noopener" style=3D"text-decoration: underline; colo=
+r: #696969;">View in browser</a>=C2=A0</span></span></p></div></div></td></=
+tr></table></td></tr>
+</table></td><td class=3D"column column-2" width=3D"50%" style=3D"mso-table=
+-lspace:0;mso-table-rspace:0;font-weight:400;text-align:left;vertical-align=
+:top;width:50%"><table width=3D"100%" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rsp=
+ace:0"><tr><td class=3D"col-pad" style=3D"padding-bottom:5px;padding-top:5p=
+x"><table class=3D"text_block block-1" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><=
+td class=3D"pad" style=3D"padding-top:5px;padding-left:5px;padding-right:5p=
+x"><div style=3D"font-family:Arial,sans-serif"><div class style=3D"font-siz=
+e:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line-hei=
+ght-alt:16.8px;color:#696969;line-height:1.2"><p style=3D"margin:0;font-siz=
+e:14px;text-align:right;mso-line-height-alt:16.8px">
+<span style=3D"word-break: break-word; font-size: 11px;"><a href=3D"https:/=
+/link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9ob21lLnRoZXRpbWVzLmNvbS9=
+uZXdzbGV0dGVycw/6a464fcf7d55e1fcfb02eb9cBd7436908" target=3D"_blank" style=
+=3D"text-decoration: underline; color: #696969;" rel=3D"noopener">Unsubscri=
+be</a></span></p></div></div></td></tr></table></td></tr></table></td></tr>=
+</tbody></table></td></tr></tbody></table><table class=3D"row row-2" align=
+=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff"><tbod=
+y><tr><td><table class=3D"row-content stack" align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-tabl=
+e-lspace:0;mso-table-rspace:0;background-color:#fff;color:#000;width:600px;=
+margin:0 auto" width=3D"600"><tbody><tr><td class=3D"column column-1" width=
+=3D"100%"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;font-weight:400;text-align:l=
+eft;border-top:00px solid transparent;vertical-align:top;width:100%"><table=
+ width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"pr=
+esentation" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=
+=3D"col-pad" style=3D"padding-bottom:10px"><table class=3D"image_block bloc=
+k-1" width=3D"100%" border=3D"0" cellpadding=3D"5" cellspacing=3D"0" role=
+=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td c=
+lass=3D"pad"=20
+style=3D"width:100%" align=3D"center"><div style=3D"max-width:150px"><a hre=
+f=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGl=
+tZXMuY29tLw/6a464fcf7d55e1fcfb02eb9cB86948177" target=3D"_blank"><img src=
+=3D"https://media.sailthru.com/composer/images/bazh/so1qeqwa/5jw/es9/m4c/Du=
+al%20masthead.png" style=3D"display:block;height:auto;border:0;width:100%" =
+width=3D"150" alt=3D"" title=3D"" height=3D"auto"></a></div></td></tr></tab=
+le><table class=3D"divider_block block-2" width=3D"100%" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad" style=
+=3D"padding-left:5px;padding-right:5px" align=3D"center"><table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" width=3D"100%" =
+style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"divider_in=
+ner" style=3D"font-size:1px;line-height:1px;border-top:4px solid #000"><spa=
+n style=3D"word-break: break-word;">&#8202;</span></td></tr></table></td></=
+tr></table><table class=3D"image_block mobile_hide block-3" width=3D"100%"=
+=20
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad" style=3D"=
+width:100%;padding-bottom:5px;padding-left:5px;padding-right:5px" align=3D"=
+center"><div class=3D"fullWidth" style=3D"max-width:588px"><a href=3D"https=
+://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL=
+3Nwb3J0L2Zvb3RiYWxs/6a464fcf7d55e1fcfb02eb9cB9a66129a" target=3D"_blank"><i=
+mg src=3D"https://media.sailthru.com/composer/images/sailthru-prod-74t/Foot=
+ball%20Banner%20desktop_4.png"=20
+style=3D"display:block;height:auto;border:0;width:100%" width=3D"588" alt=
+=3D"" title=3D"" height=3D"auto"></a></div></td></tr></table><table class=
+=3D"image_block desktop_hide block-4" width=3D"100%" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:=
+0;mso-table-rspace:0;mso-hide:all;display:none;max-height:0;overflow:hidden=
+"><tr><td class=3D"pad" style=3D"width:100%;padding-bottom:5px;padding-left=
+:5px;padding-right:5px" align=3D"center"><div class=3D"fullWidth"=20
+style=3D"max-width:588px"><a href=3D"https://link.thetimes.com/click/490106=
+33.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3Nwb3J0L2Zvb3RiYWxs/6a464fcf7d55e=
+1fcfb02eb9cC9a66129a" target=3D"_blank"><img src=3D"https://media.sailthru.=
+com/composer/images/sailthru-prod-74t/Football%20Banner%20mobile_3.png" sty=
+le=3D"display:block;height:auto;border:0;width:100%" width=3D"588" alt=3D""=
+ title=3D"" height=3D"auto"></a></div></td></tr></table><table class=3D"htm=
+l_block block-5" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0=
+"><tr><td=20
+class=3D"pad"><div style=3D"font-family:Arial,Helvetica Neue,Helvetica,sans=
+-serif;text-align:center" align=3D"center"><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" data-lt-version=3D"3.0.0" style=
+=3D"width: 100%; max-width: 300px; margin: 0 auto; table-layout: fixed;">
+<tr>
+<td align=3D"center" style=3D"line-height: 1px; width: 300px; max-width: 30=
+0px;">
+<a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9zbGkud=
+GhldGltZXMuY29tL2NsaWNrP3M9MjcxNTQwJmU9bS5pa2UubWNjb25pZ2xleUBnbWFpbC5jb20m=
+cD00OTAxMDYzMyZsY3RnPTZhNDY0ZmNmN2Q1NWUxZmNmYjAyZWI5YyZzdHBlPWRlZmF1bHQ/6a4=
+64fcf7d55e1fcfb02eb9cB2d9210fe" rel=3D"nofollow" target=3D"_blank" style=3D=
+"display: block; width: 100%; max-width: 300px;">
+<img src=3D"https://sli.thetimes.com/imp?s=3D271540&e=3Dm.ike.mcconigley@gm=
+ail.com&p=3D49010633&lctg=3D6a464fcf7d55e1fcfb02eb9c&stpe=3Ddefault&li_coor=
+d=3Ddesktop&collapse_width=3D300"=20
+border=3D"0"=20
+width=3D"300"=20
+style=3D"display: block; width: 100%; max-width: 300px; height: auto;" />
+</a>
+</td>
+</tr>
+</table></div></td></tr></table></td></tr></table></td></tr></tbody></table=
+></td></tr></tbody></table><table class=3D"row row-3" align=3D"center" widt=
+h=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff=
+"><tbody><tr><td><table class=3D"row-content" align=3D"center" border=3D"0"=
+ cellpadding=3D"0"=20
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0;background-color:#fff;color:#000;width:600px;margin:0 auto" wid=
+th=3D"600"><tbody><tr><td class=3D"column column-1" width=3D"16.66666666666=
+6668%" style=3D"mso-table-lspace:0;mso-table-rspace:0;font-weight:400;text-=
+align:left;vertical-align:top;width:16.666666666666668%"><table class=3D"im=
+age_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:=
+0">
+<tr><td class=3D"pad" style=3D"width:100%;padding-top:5px;padding-left:5px"=
+ align=3D"left"><div style=3D"max-width:95px"><a href=3D"https://link.theti=
+mes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3Byb2ZpbGUvdG=
+9tLWNsYXJrZQ/6a464fcf7d55e1fcfb02eb9cB5d8a1a0b" target=3D"_blank"><img=20
+src=3D"https://ci3.googleusercontent.com/meips/ADKq_NaEyq7n89c_jw8wyMlS-ffy=
+NkiSGJHWpsJQh7jlc0MT0LUvf7Shf2BsvnpfIrSorJ-zx3NbQa1wtFOlZPssv-cqMDLxJcmJp4n=
+vrAyIC5LkWXIS0uHRZnHs1ERexfX1evWtsu4hrp772gMpXw-1NWt2snDLEjr1L5c=3Ds0-d-e1-=
+ft#https://media.sailthru.com/fss/fvbdit/4df7a273-b61b-43a7-ac0b-2c6d25171f=
+bc/CLARKE_TOM_ROUNDEL_1.png" style=3D"display:block;height:auto;border:0;wi=
+dth:100%" width=3D"95" alt=3D"" title=3D"" height=3D"auto"></a></div></td><=
+/tr></table></td><td class=3D"column column-2"=20
+width=3D"83.33333333333333%" style=3D"mso-table-lspace:0;mso-table-rspace:0=
+;font-weight:400;text-align:left;vertical-align:top;width:83.33333333333333=
+%"><table class=3D"text_block block-1" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace=
+:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad" style=3D=
+"padding-top:5px;padding-bottom:2px;padding-left:5px;padding-right:5px"><di=
+v style=3D"font-family:Georgia,'Times New Roman',serif"><div class=20
+style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;m=
+so-line-height-alt:16.8px;color:#000;line-height:1.2"><p style=3D"margin:0;=
+font-size:14px;mso-line-height-alt:16.8px"><span style=3D"word-break: break=
+-word; font-size: 18px; color: #000000;"><strong><a href=3D"https://link.th=
+etimes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3Byb2ZpbGU=
+vdG9tLWNsYXJrZQ/6a464fcf7d55e1fcfb02eb9cC5d8a1a0b" target=3D"_blank" style=
+=3D"text-decoration:underline;color:#000000;" rel=3D"noopener">Tom Clarke</=
+a></strong></span></p></div></div></td></tr></table><table=20
+class=3D"text_block block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0;word-break:break-word"><tr><td class=3D"pad" style=3D"padding-t=
+op:5px;padding-bottom:2px;padding-left:5px;padding-right:5px"><div style=3D=
+"font-family:Arial,sans-serif"><div class style=3D"font-size:14px;font-fami=
+ly:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line-height-alt:16.8px;c=
+olor:#696969;line-height:1.2"><p=20
+style=3D"margin:0;font-size:14px;mso-line-height-alt:16.8px">Sports Editor =
+and host of The Game podcast</p></div></div></td></tr></table></td></tr></t=
+body></table></td></tr></tbody></table><table class=3D"row row-4" align=3D"=
+center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;backgroun=
+d-color:#fff"><tbody><tr><td><table class=3D"row-content stack" align=3D"ce=
+nter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;color:=
+#000;width:600px;margin:0 auto" width=3D"600"><tbody><tr><td class=3D"colum=
+n column-1" width=3D"100%" style=3D"mso-table-lspace:0;mso-table-rspace:0;f=
+ont-weight:400;text-align:left;vertical-align:top;width:100%"><table class=
+=3D"text_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rs=
+pace:0;word-break:break-word"><tr><td class=3D"pad"=20
+style=3D"padding-top:15px;padding-bottom:15px;padding-left:5px;padding-righ=
+t:5px"><div style=3D"font-family:Georgia,'Times New Roman',serif"><div clas=
+s style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif=
+;mso-line-height-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;=
+font-size:18px;mso-line-height-alt:27px"><span style=3D"word-break: break-w=
+ord; font-size: 18px;">=E2=80=9CWell, you=E2=80=99ll have to ask your mum.=
+=E2=80=9D&nbsp;</span></p><p dir=3D"auto"=20
+style=3D"margin:0;font-size:18px;mso-line-height-alt:21px">&nbsp;</p><p dir=
+=3D"auto" style=3D"margin:0;font-size:18px;mso-line-height-alt:27px"><span =
+style=3D"word-break: break-word; font-size: 18px;">He=E2=80=99s always been=
+ a bit of a wimp, my dad, especially when it concerns my mother and trips t=
+o the football. To be fair, she was born in Oldham; they make them tough up=
+ there.&nbsp;</span></p><p dir=3D"auto" style=3D"margin:0;font-size:18px;ms=
+o-line-height-alt:21px">&nbsp;</p><p dir=3D"auto"=20
+style=3D"margin:0;font-size:18px;mso-line-height-alt:27px"><span style=3D"w=
+ord-break: break-word; font-size: 18px;">The =E2=80=9Cask=E2=80=9D I was ta=
+sked with was simple. Could Dad and I spend Boxing Day driving from Salford=
+ to Lincoln and back (240 miles) to watch Lincoln almost certainly lose to =
+high-flying West Bromwich Albion, even though me, my wife and daughter had =
+only just arrived at their house?</span></p><p dir=3D"auto" style=3D"margin=
+:0;mso-line-height-alt:21px">&nbsp;</p><p dir=3D"auto"=20
+style=3D"margin:0;mso-line-height-alt:27px"><span style=3D"word-break: brea=
+k-word; font-size: 18px;">No biggy, right?&nbsp;</span></p></div></div></td=
+></tr></table><table class=3D"image_block block-2" width=3D"100%" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-=
+table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad" style=3D"width:100=
+%;padding-left:5px;padding-right:5px" align=3D"center"><div class=3D"fullWi=
+dth" style=3D"max-width:588px"><img=20
+src=3D"https://media.sailthru.com/fss/fvbdit/1da6848a-7c57-44e0-b957-d10245=
+ef7af1/RexShutterstock2026ChampionshipFootballWestBro17538055aijpg-JS113035=
+7274_3you.jpg" style=3D"display:block;height:auto;border:0;width:100%" widt=
+h=3D"588" alt=3D"" title=3D"" height=3D"auto"></div></td></tr></table><tabl=
+e class=3D"text_block block-3" width=3D"100%" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-t=
+able-rspace:0;word-break:break-word"><tr><td class=3D"pad"=20
+style=3D"padding-top:12px;padding-bottom:15px;padding-left:5px;padding-righ=
+t:5px"><div style=3D"font-family:Arial,sans-serif"><div class style=3D"font=
+-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line=
+-height-alt:16.8px;color:#000;line-height:1.2"><p style=3D"margin:0;font-si=
+ze:14px;mso-line-height-alt:16.8px">
+<span style=3D"word-break: break-word; color: #000000;">An impressive West =
+Brom side visit Lincoln on Boxing Day <span style=3D"word-break: break-word=
+; color: #6a6a6a; font-size: 11px;"><span style=3D"word-break: break-word;"=
+>PITT/ACTION PLUS/SHUTTERSTOCK</span></span></span></p></div></div></td></t=
+r></table><table class=3D"text_block block-4" width=3D"100%" border=3D"0" c=
+ellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table=
+-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td=20
+class=3D"pad" style=3D"padding-bottom:15px;padding-left:5px;padding-right:5=
+px"><div style=3D"font-family:Georgia,'Times New Roman',serif"><div class s=
+tyle=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;ms=
+o-line-height-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;fon=
+t-size:18px;mso-line-height-alt:27px"><span style=3D"word-break: break-word=
+; font-size: 18px;">=E2=80=9COh go on then,=E2=80=9D my mum said, just as m=
+y own wife had done days earlier.</span></p><p=20
+style=3D"margin:0;font-size:18px;mso-line-height-alt:21px">&nbsp;</p><p sty=
+le=3D"margin:0;font-size:18px;mso-line-height-alt:27px"><span style=3D"word=
+-break: break-word; font-size: 18px;">I have had many people remark on my a=
+ttendances at Lincoln games in the same year I became a dad for the first t=
+ime. A colleague recently remarked: =E2=80=9CI don=E2=80=99t know how you=
+=E2=80=99re getting away with all these Lincoln games, mate!=E2=80=9D Maybe=
+ I=E2=80=99m not.&nbsp;</span></p></div></div></td></tr></table><table=20
+class=3D"image_block block-5" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-ta=
+ble-rspace:0"><tr><td class=3D"pad" style=3D"width:100%;padding-left:5px;pa=
+dding-right:5px" align=3D"center"><div class=3D"fullWidth" style=3D"max-wid=
+th:588px"><img src=3D"https://media.sailthru.com/fss/fvbdit/78b1eed0-7bf3-4=
+6c3-aa1d-04bd79c5945b/av033_lincoln_vs_wycombe_260425-JS1090100772_9rtk.jpg=
+" style=3D"display:block;height:auto;border:0;width:100%" width=3D"588" alt=
+=3D""=20
+title=3D"" height=3D"auto"></div></td></tr></table><table class=3D"text_blo=
+ck block-6" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;word-=
+break:break-word"><tr><td class=3D"pad" style=3D"padding-top:12px;padding-b=
+ottom:15px;padding-left:5px;padding-right:5px"><div style=3D"font-family:Ar=
+ial,sans-serif"><div class=20
+style=3D"font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-s=
+erif;mso-line-height-alt:16.8px;color:#000;line-height:1.2"><p style=3D"mar=
+gin:0;font-size:14px;mso-line-height-alt:16.8px"><span style=3D"word-break:=
+ break-word; color: #000000;">Lincoln=E2=80=99s League One triumph coincide=
+d with me having a two-month-old <span style=3D"word-break: break-word; col=
+or: #6a6a6a; font-size: 11px;"><span style=3D"word-break: break-word;">ANDR=
+EW VAUGHAN</span></span></span></p></div></div></td></tr></table>
+<table class=3D"text_block block-7" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;=
+mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad" style=3D"pa=
+dding-bottom:10px;padding-left:5px;padding-right:5px"><div style=3D"font-fa=
+mily:Georgia,'Times New Roman',serif"><div class style=3D"font-size:14px;fo=
+nt-family:Georgia,Times,'Times New Roman',serif;mso-line-height-alt:21px;co=
+lor:#000;line-height:1.5"><p=20
+style=3D"margin:0;font-size:18px;mso-line-height-alt:27px"><span style=3D"w=
+ord-break: break-word; color: #000000;">Since my daughter was born in March=
+ I have attended 16 Lincoln games, home and away, which even with our promo=
+tion to the Championship factored in, is a big number.&nbsp;</span></p></di=
+v></div></td></tr></table><table class=3D"html_block block-8" width=3D"100%=
+" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" st=
+yle=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad">
+<div style=3D"font-family:Arial,Helvetica Neue,Helvetica,sans-serif;text-al=
+ign:center" align=3D"center"><div style=3D"text-align: center; width: 100%;=
+">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" da=
+ta-lt-version=3D"3.0.0" style=3D"border-collapse: collapse; margin: 0 auto;=
+ max-width: 600px; width: 100%; table-layout: fixed;">
+<tr>
+<td align=3D"center" style=3D"line-height: 1px; padding: 0;">
+<a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9zbGkud=
+GhldGltZXMuY29tL2NsaWNrP3M9MjY0MzA3JmU9bS5pa2UubWNjb25pZ2xleUBnbWFpbC5jb20m=
+cD00OTAxMDYzMyZsY3RnPTZhNDY0ZmNmN2Q1NWUxZmNmYjAyZWI5YyZzdHBlPWRlZmF1bHQ/6a4=
+64fcf7d55e1fcfb02eb9cCfb8e8e2b" rel=3D"nofollow" target=3D"_blank" style=3D=
+"display: block;">
+<img src=3D"https://sli.thetimes.com/imp?s=3D264307&e=3Dm.ike.mcconigley@gm=
+ail.com&p=3D49010633&lctg=3D6a464fcf7d55e1fcfb02eb9c&stpe=3Ddefault&li_coor=
+d=3Ddesktop&collapse_width=3D600"=20
+border=3D"0"=20
+width=3D"600"=20
+style=3D"border: 0; display: block; height: auto; max-width: 600px; width: =
+100%;" />
+</a>
+</td>
+</tr>
+</table>
+</div></div></td></tr></table></td></tr></tbody></table></td></tr></tbody><=
+/table><table class=3D"row row-5" align=3D"center" width=3D"100%" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-=
+table-lspace:0;mso-table-rspace:0;background-color:#fff"><tbody><tr><td><ta=
+ble class=3D"row-content stack" align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;backgr=
+ound-color:#fff;color:#000;width:600px;margin:0 auto" width=3D"600"><tbody>=
+<tr><td class=3D"column column-1" width=3D"100%" style=3D"mso-table-lspace:=
+0;mso-table-rspace:0;font-weight:400;text-align:left;vertical-align:top;wid=
+th:100%"><table class=3D"text_block block-1" width=3D"100%" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-=
+lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad"=20
+style=3D"padding-top:10px;padding-bottom:15px;padding-left:5px;padding-righ=
+t:5px"><div style=3D"font-family:Georgia,'Times New Roman',serif"><div clas=
+s style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif=
+;mso-line-height-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;=
+font-size:18px;mso-line-height-alt:27px">My wife, undoubtedly a legend, rec=
+ently said: =E2=80=9CI don=E2=80=99t fully understand why you always want t=
+o go to the football, but I understand that it=E2=80=99s really important t=
+o you.=E2=80=9D
+</p><p style=3D"margin:0;font-size:18px;mso-line-height-alt:21px">&nbsp;</p=
+><p style=3D"margin:0;font-size:18px;mso-line-height-alt:27px">And you can=
+=E2=80=99t say it any better than that, can you? Being a football fan is si=
+lly, time-consuming, expensive, often infuriating and, at this time of wide=
+r reflection, essentially meaningless. But it does matter. To me, and lots =
+of you.&nbsp;</p></div></div></td></tr></table><table class=3D"image_block =
+block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><=
+td class=3D"pad" style=3D"width:100%;padding-left:5px;padding-right:5px" al=
+ign=3D"center"><div class=3D"fullWidth" style=3D"max-width:588px"><img src=
+=3D"https://media.sailthru.com/fss/fvbdit/c9b47418-20f7-4098-bd4e-9f43156cc=
+4d7/GETTY_Stockport+County+FC+v+Lincoln+City+-+Sky+Bet+League+One_SPO_GYI22=
+52856006jpg-JS1047985732_g8r1.jpg" style=3D"display:block;height:auto;borde=
+r:0;width:100%" width=3D"588" alt=3D"" title=3D"" height=3D"auto"></div></t=
+d>
+</tr></table><table class=3D"text_block block-3" width=3D"100%" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-ta=
+ble-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad=
+" style=3D"padding-top:12px;padding-bottom:15px;padding-left:5px;padding-ri=
+ght:5px"><div style=3D"font-family:Arial,sans-serif"><div class style=3D"fo=
+nt-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-li=
+ne-height-alt:16.8px;color:#000;line-height:1.2"><p=20
+style=3D"margin:0;font-size:14px;mso-line-height-alt:16.8px"><span style=3D=
+"word-break: break-word; color: #000000;">Lincoln striker Rob Street scores=
+ the late winner on Boxing Day 2025. I sang =E2=80=9CRob Street again Ole O=
+le=E2=80=9D until the new year <span style=3D"word-break: break-word; color=
+: #6a6a6a; font-size: 11px;"><span style=3D"word-break: break-word;">ANDREW=
+ VAUGHAN</span></span></span></p></div></div></td></tr></table><table class=
+=3D"text_block block-4" width=3D"100%" border=3D"0" cellpadding=3D"0"=20
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0;word-break:break-word"><tr><td class=3D"pad" style=3D"padding-b=
+ottom:15px;padding-left:5px;padding-right:5px"><div style=3D"font-family:Ge=
+orgia,'Times New Roman',serif"><div class style=3D"font-size:14px;font-fami=
+ly:Georgia,Times,'Times New Roman',serif;mso-line-height-alt:21px;color:#00=
+0;line-height:1.5"><p style=3D"margin:0;font-size:18px;mso-line-height-alt:=
+27px">
+<span style=3D"word-break: break-word; font-size: 18px; color: #000000;">An=
+d that is no better encapsulated than by the tradition of the Boxing Day ga=
+me. We head out to watch our team, often leaving partners, kids and rarely-=
+seen family members behind with the wine and washing up, and we go and shou=
+t at 11 men in the cold and rain. Last year we travelled to Stockport and s=
+aw Lincoln win 2-1 with a last-minute penalty. Class.</span></p></div></div=
+></td></tr></table><table=20
+class=3D"image_block block-5" width=3D"100%" border=3D"0" cellpadding=3D"0"=
+ cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-ta=
+ble-rspace:0"><tr><td class=3D"pad" style=3D"width:100%;padding-left:5px;pa=
+dding-right:5px" align=3D"center"><div class=3D"fullWidth" style=3D"max-wid=
+th:588px"><img src=3D"https://media.sailthru.com/fss/fvbdit/6c1fa8ef-cad3-4=
+f9d-9892-80ddca945bd9/IMG_5453_ku2r.jpg" style=3D"display:block;height:auto=
+;border:0;width:100%" width=3D"588" alt=3D"" title=3D"" height=3D"auto"></d=
+iv></td>
+</tr></table><table class=3D"text_block block-6" width=3D"100%" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-ta=
+ble-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad=
+" style=3D"padding-top:12px;padding-bottom:15px;padding-left:5px;padding-ri=
+ght:5px"><div style=3D"font-family:Arial,sans-serif"><div class style=3D"fo=
+nt-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-li=
+ne-height-alt:16.8px;color:#000;line-height:1.2"><p=20
+style=3D"margin:0;font-size:14px;mso-line-height-alt:16.8px"><span style=3D=
+"word-break: break-word; color: #000000;">Amy alongside me at a Lincoln gam=
+e on a cold Tuesday night, early in our relationship, before she realised I=
+ was a bit mad&nbsp;</span></p></div></div></td></tr></table><table class=
+=3D"text_block block-7" width=3D"100%" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rs=
+pace:0;word-break:break-word"><tr><td class=3D"pad"=20
+style=3D"padding-left:5px;padding-right:5px"><div style=3D"font-family:Geor=
+gia,'Times New Roman',serif"><div class style=3D"font-size:14px;font-family=
+:Georgia,Times,'Times New Roman',serif;mso-line-height-alt:21px;color:#000;=
+line-height:1.5"><p style=3D"margin:0;font-size:18px;mso-line-height-alt:27=
+px">So for this final Football newsletter before Christmas, I would like to=
+ propose a toast.</p><p style=3D"margin:0;font-size:18px;mso-line-height-al=
+t:21px">&nbsp;</p><p=20
+style=3D"margin:0;font-size:18px;mso-line-height-alt:27px">First, to all of=
+ you wonderful subscribers and readers for being part of The Times football=
+ team in 2026 =E2=80=94 we have enjoyed writing for you and hearing from yo=
+u throughout the season. If you go to a Boxing Day game, in either triumph =
+or disaster, do email me and let me know.</p><p style=3D"margin:0;font-size=
+:18px;mso-line-height-alt:21px">&nbsp;</p><p style=3D"margin:0;font-size:18=
+px;mso-line-height-alt:27px">
+But most importantly, to my wife, my mum and all the other wives, husbands,=
+ partners and family members who suffer our nonsense throughout the season =
+and then, just when the house is maybe at its busiest and most stressful, g=
+ive us one more pass on Boxing Day. You really are the very best of us.</p>=
+<p style=3D"margin:0;font-size:18px;mso-line-height-alt:21px">&nbsp;</p><p =
+style=3D"margin:0;font-size:18px;mso-line-height-alt:27px">Cheers, and Merr=
+y Christmas.&nbsp;</p></div></div></td></tr></table>
+<table class=3D"divider_block block-8" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace=
+:0;mso-table-rspace:0"><tr><td class=3D"pad" style=3D"padding-top:30px;padd=
+ing-bottom:5px;padding-left:5px;padding-right:5px" align=3D"center"><table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" widt=
+h=3D"100%" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D=
+"divider_inner" style=3D"font-size:1px;line-height:1px;border-top:4px solid=
+ #008347">
+<span style=3D"word-break: break-word;">&#8202;</span></td></tr></table></t=
+d></tr></table><table class=3D"text_block block-9" width=3D"100%" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-=
+table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"p=
+ad" style=3D"padding-top:5px;padding-bottom:10px;padding-left:5px;padding-r=
+ight:5px"><div style=3D"font-family:Georgia,'Times New Roman',serif"><div c=
+lass=20
+style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;m=
+so-line-height-alt:16.8px;color:#000;line-height:1.2"><p style=3D"margin:0;=
+font-size:14px;text-align:left;mso-line-height-alt:16.8px"><span style=3D"w=
+ord-break: break-word; color: #000000;"><strong><span style=3D"word-break: =
+break-word; font-size: 22px;">Fixtures to watch</span></strong></span></p><=
+/div></div></td></tr></table><table class=3D"text_block block-10" width=3D"=
+100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;word-b=
+reak:break-word"><tr><td class=3D"pad" style=3D"padding-bottom:10px;padding=
+-left:5px;padding-right:5px"><div style=3D"font-family:Georgia,'Times New R=
+oman',serif"><div class style=3D"font-size:14px;font-family:Georgia,Times,'=
+Times New Roman',serif;mso-line-height-alt:21px;color:#000;line-height:1.5"=
+><p style=3D"margin:0;font-size:18px;mso-line-height-alt:27px">
+<span style=3D"word-break: break-word; font-size: 18px;"><strong>Aston Vill=
+a v Leeds United</strong>, <em>Boxing Day, 12.30pm</em></span><br><span sty=
+le=3D"word-break: break-word; font-size: 18px;">If it were not for my drive=
+ to Lincoln, this would be a great way to start a lazy day on the couch. Vi=
+lla=E2=80=99s young attacking talent against Leeds=E2=80=99 high-intensity =
+warriors.&nbsp;</span></p><p style=3D"margin:0;mso-line-height-alt:21px">&n=
+bsp;</p><p style=3D"margin:0;font-size:18px;mso-line-height-alt:27px">
+<span style=3D"word-break: break-word; font-size: 18px;"><strong>Newcastle =
+United v Manchester City</strong>, <em>Boxing Day, 8pm</em></span><br><span=
+ style=3D"word-break: break-word; font-size: 18px;">Four wins in five but a=
+ derby defeat by Sunderland =E2=80=94 how good are Newcastle? This should b=
+e a good way to find out.</span></p><p style=3D"margin:0;mso-line-height-al=
+t:21px">&nbsp;</p><p style=3D"margin:0;font-size:18px;mso-line-height-alt:2=
+7px">
+<span style=3D"word-break: break-word; font-size: 18px;"><strong>Manchester=
+ United v Nottingham Forest</strong>, <em>Sunday, 4.30pm</em></span><br><sp=
+an style=3D"word-break: break-word; font-size: 18px;">United are bottom. Th=
+ings can only get better. Can=E2=80=99t they?</span></p></div></div></td></=
+tr></table><table class=3D"html_block block-11" width=3D"100%" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-tab=
+le-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad"><div=20
+style=3D"font-family:Arial,Helvetica Neue,Helvetica,sans-serif;text-align:c=
+enter" align=3D"center"><div style=3D"text-align: center; width: 100%;">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" da=
+ta-lt-version=3D"3.0.0" style=3D"border-collapse: collapse; margin: 0 auto;=
+ max-width: 600px; width: 100%; table-layout: fixed;">
+<tr>
+<td align=3D"center" style=3D"line-height: 1px; padding: 0;">
+<a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9zbGkud=
+GhldGltZXMuY29tL2NsaWNrP3M9MjY0MzEyJmU9bS5pa2UubWNjb25pZ2xleUBnbWFpbC5jb20m=
+cD00OTAxMDYzMyZsY3RnPTZhNDY0ZmNmN2Q1NWUxZmNmYjAyZWI5YyZzdHBlPWRlZmF1bHQ/6a4=
+64fcf7d55e1fcfb02eb9cDba96f9b0" rel=3D"nofollow" target=3D"_blank" style=3D=
+"display: block;">
+<img src=3D"https://sli.thetimes.com/imp?s=3D264312&e=3Dm.ike.mcconigley@gm=
+ail.com&p=3D49010633&lctg=3D6a464fcf7d55e1fcfb02eb9c&stpe=3Ddefault&li_coor=
+d=3Ddesktop&collapse_width=3D600"=20
+border=3D"0"=20
+width=3D"600"=20
+style=3D"border: 0; display: block; height: auto; max-width: 600px; width: =
+100%;" />
+</a>
+</td>
+</tr>
+</table>
+</div></div></td></tr></table><table class=3D"divider_block block-12" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad"=
+ style=3D"padding-top:15px;padding-bottom:5px;padding-left:5px;padding-righ=
+t:5px" align=3D"center"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" width=3D"100%"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"divider_in=
+ner" style=3D"font-size:1px;line-height:1px;border-top:4px solid #008347"><=
+span style=3D"word-break: break-word;">&#8202;</span></td></tr></table></td=
+></tr></table><table class=3D"text_block block-13" width=3D"100%" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-=
+table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"p=
+ad" style=3D"padding-left:5px;padding-right:5px"><div=20
+style=3D"font-family:Georgia,'Times New Roman',serif"><div class style=3D"f=
+ont-size:14px;font-family:Georgia,Times,'Times New Roman',serif;mso-line-he=
+ight-alt:25.2px;color:#000;line-height:1.8"><p style=3D"margin:0;font-size:=
+14px;text-align:left;mso-line-height-alt:25.2px"><span style=3D"word-break:=
+ break-word; color: #000000;"><strong><span style=3D"word-break: break-word=
+; font-size: 22px;">Recommended reads</span></strong></span></p></div></div=
+></td></tr></table></td></tr></tbody></table></td></tr>
+</tbody></table><table class=3D"row row-6" align=3D"center" width=3D"100%" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff"><tbody><t=
+r><td><table class=3D"row-content stack" align=3D"center" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-ls=
+pace:0;mso-table-rspace:0;background-color:#fff;border-radius:0;color:#000;=
+width:600px;margin:0 auto" width=3D"600"><tbody><tr><td class=3D"column col=
+umn-1"=20
+width=3D"33.333333333333336%" style=3D"mso-table-lspace:0;mso-table-rspace:=
+0;font-weight:400;text-align:left;vertical-align:top;width:33.3333333333333=
+36%"><table class=3D"image_block block-1" width=3D"100%" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lsp=
+ace:0;mso-table-rspace:0"><tr><td class=3D"pad" style=3D"width:100%;padding=
+-top:8px;padding-left:5px;padding-right:5px" align=3D"center"><div class=3D=
+"fullWidth" style=3D"max-width:190px"><img=20
+src=3D"https://media.sailthru.com/fss/fvbdit/166103be-c49e-4234-a116-1cf37a=
+27c817/7008f58a-a2ba-495c-871a-7573a7ebc10a_2ve.jpg" style=3D"display:block=
+;height:auto;border:0;width:100%" width=3D"190" alt=3D"" title=3D"" height=
+=3D"auto"></div></td></tr></table></td><td class=3D"column column-2" width=
+=3D"66.66666666666667%" style=3D"mso-table-lspace:0;mso-table-rspace:0;font=
+-weight:400;text-align:left;vertical-align:top;width:66.66666666666667%"><t=
+able width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><=
+td class=3D"col-pad" style=3D"padding-top:5px"><table class=3D"text_block b=
+lock-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;word-brea=
+k:break-word"><tr><td class=3D"pad" style=3D"padding-bottom:20px;padding-le=
+ft:5px;padding-right:5px"><div style=3D"font-family:Georgia,'Times New Roma=
+n',serif"><div class=20
+style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;m=
+so-line-height-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;fo=
+nt-size:14px;mso-line-height-alt:21px">
+<span style=3D"word-break: break-word; color: #000000;"><span style=3D"word=
+-break: break-word;"><span style=3D"word-break: break-word; font-size: 18px=
+;"><a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly93d3=
+cudGhldGltZXMuY29tL3Nwb3J0L2Zvb3RiYWxsL2FydGljbGUvYmF5ZXItbGV2ZXJrdXNlbi1id=
+W5kZXNsaWdhLWhhcnJ5LWthbmUtZ2VybWFueS1odzhxODl2N3c/6a464fcf7d55e1fcfb02eb9c=
+B1cebbfa1" target=3D"_blank" style=3D"text-decoration: underline; color: #0=
+06699;" rel=3D"noopener">Four teams separated by two points =E2=80=94 this =
+is Europe=E2=80=99s best title race</a>: Bayer Leverkusen are top of the Bu=
+ndesliga at Christmas, while Bayern Munich, hindered by a long injury list,=
+ sit a lowly fourth. By <strong>Ian Hawkey</strong>
+<br></span></span></span></p></div></div></td></tr></table></td></tr></tabl=
+e></td></tr></tbody></table></td></tr></tbody></table><table class=3D"row r=
+ow-7" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" cellsp=
+acing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rsp=
+ace:0;background-color:#fff"><tbody><tr><td><table class=3D"row-content sta=
+ck" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;border=
+-radius:0;color:#000;width:600px;margin:0 auto" width=3D"600"><tbody><tr><t=
+d class=3D"column column-1" width=3D"33.333333333333336%" style=3D"mso-tabl=
+e-lspace:0;mso-table-rspace:0;font-weight:400;text-align:left;vertical-alig=
+n:top;width:33.333333333333336%"><table class=3D"image_block block-1" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad"=
+=20
+style=3D"width:100%;padding-top:8px;padding-left:5px;padding-right:5px" ali=
+gn=3D"center"><div class=3D"fullWidth" style=3D"max-width:190px"><img src=
+=3D"https://media.sailthru.com/fss/fvbdit/a02ea413-c329-42c2-89ad-26d4bcc0a=
+ecf/04a9379d-f83f-4267-8a34-84182830b8ca_5rib.jpg" style=3D"display:block;h=
+eight:auto;border:0;width:100%" width=3D"190" alt=3D"" title=3D"" height=3D=
+"auto"></div></td></tr></table></td><td class=3D"column column-2" width=3D"=
+66.66666666666667%"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;font-weight:400;text-align:l=
+eft;vertical-align:top;width:66.66666666666667%"><table width=3D"100%" bord=
+er=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D=
+"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"col-pad" style=3D"=
+padding-top:5px"><table class=3D"text_block block-1" width=3D"100%" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"m=
+so-table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=
+=3D"pad"=20
+style=3D"padding-bottom:20px;padding-left:5px;padding-right:5px"><div style=
+=3D"font-family:Georgia,'Times New Roman',serif"><div class style=3D"font-s=
+ize:14px;font-family:Georgia,Times,'Times New Roman',serif;mso-line-height-=
+alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;font-size:14px;ms=
+o-line-height-alt:27px">
+<span style=3D"word-break: break-word; font-size: 18px;"><a href=3D"https:/=
+/link.thetimes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3N=
+wb3J0L2Zvb3RiYWxsL2FydGljbGUvYXVzdGluLW1hY3BoZWUtY2hlbHNlYS14YWJpLWFsb25zby=
+1hc3Rvbi12aWxsYS1wOGhuemg2OHA/6a464fcf7d55e1fcfb02eb9cB18df28ae" target=3D"=
+_blank" style=3D"text-decoration: underline; color: #006699;" rel=3D"noopen=
+er">Chelsea=E2=80=99s set-piece specialist who Xabi Alonso wanted at Real M=
+adrid</a>: Dead-ball coaches were once considered boring but Austin MacPhee=
+ is proving an inspiration, with the players thriving on his forensic appro=
+ach. By <strong>Peter Rutzler</strong></span></p></div></div></td></tr></ta=
+ble></td>
+</tr></table></td></tr></tbody></table></td></tr></tbody></table><table cla=
+ss=3D"row row-8" align=3D"center" width=3D"100%" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;=
+mso-table-rspace:0;background-color:#fff"><tbody><tr><td><table class=3D"ro=
+w-content stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:=
+0;background-color:#fff;border-radius:0;color:#000;width:600px;margin:0 aut=
+o"=20
+width=3D"600"><tbody><tr><td class=3D"column column-1" width=3D"33.33333333=
+3333336%" style=3D"mso-table-lspace:0;mso-table-rspace:0;font-weight:400;te=
+xt-align:left;vertical-align:top;width:33.333333333333336%"><table class=3D=
+"image_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspa=
+ce:0"><tr><td class=3D"pad" style=3D"width:100%;padding-top:8px;padding-lef=
+t:5px;padding-right:5px" align=3D"center"><div class=3D"fullWidth"=20
+style=3D"max-width:190px"><img src=3D"https://media.sailthru.com/fss/fvbdit=
+/d2a84129-9b55-4ea2-ac71-b3de7c17ee64/658ccf7a-4a3a-437b-b603-6a7a1c47afc1_=
+8vc5.jpg" style=3D"display:block;height:auto;border:0;width:100%" width=3D"=
+190" alt=3D"" title=3D"" height=3D"auto"></div></td></tr></table></td><td c=
+lass=3D"column column-2" width=3D"66.66666666666667%" style=3D"mso-table-ls=
+pace:0;mso-table-rspace:0;font-weight:400;text-align:left;vertical-align:to=
+p;width:66.66666666666667%"><table width=3D"100%" border=3D"0"=20
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-tabl=
+e-lspace:0;mso-table-rspace:0"><tr><td class=3D"col-pad" style=3D"padding-t=
+op:5px"><table class=3D"text_block block-1" width=3D"100%" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-l=
+space:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad" sty=
+le=3D"padding-left:5px;padding-right:5px"><div style=3D"font-family:Georgia=
+,'Times New Roman',serif"><div class=20
+style=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;m=
+so-line-height-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;fo=
+nt-size:14px;mso-line-height-alt:27px">
+<span style=3D"word-break: break-word; font-size: 18px;"><a href=3D"https:/=
+/link.thetimes.com/click/49010633.37878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3N=
+wb3J0L2Zvb3RiYWxsL2FydGljbGUvcHJlbWllci1sZWFndWUtcGF0aC1uZXdjYXN0bGUtc3RhZG=
+l1bS1tYXJ0aW4tc2FtdWVsLWI1ZDlrbWh3dg/6a464fcf7d55e1fcfb02eb9cBbf9b1286" tar=
+get=3D"_blank" style=3D"text-decoration: underline; color: #0068A5;" rel=3D=
+"noopener">Premier League=E2=80=99s path is forcing Newcastle to sell their=
+ memories</a>: We=E2=80=99ll keep losing grounds like St James=E2=80=99 Par=
+k because now that owner investment is a crime, milking fans is a vital way=
+ for clubs to make cash. By&nbsp;<strong>Martin Samuel</strong><br></span><=
+/p></div></div></td></tr></table>
+</td></tr></table></td></tr></tbody></table></td></tr></tbody></table><tabl=
+e class=3D"row row-9" align=3D"center" width=3D"100%" border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace=
+:0;mso-table-rspace:0;background-color:#fff"><tbody><tr><td><table class=3D=
+"row-content stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspa=
+cing=3D"0" role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;border=
+-radius:0;color:#000;width:600px;margin:0 auto" width=3D"600"><tbody><tr><t=
+d class=3D"column column-1" width=3D"100%" style=3D"mso-table-lspace:0;mso-=
+table-rspace:0;font-weight:400;text-align:left;vertical-align:top;width:100=
+%"><table class=3D"divider_block block-1" width=3D"100%" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lsp=
+ace:0;mso-table-rspace:0"><tr><td class=3D"pad"=20
+style=3D"padding-top:30px;padding-bottom:5px;padding-left:5px;padding-right=
+:5px" align=3D"center"><table border=3D"0" cellpadding=3D"0" cellspacing=3D=
+"0" role=3D"presentation" width=3D"100%" style=3D"mso-table-lspace:0;mso-ta=
+ble-rspace:0"><tr><td class=3D"divider_inner" style=3D"font-size:1px;line-h=
+eight:1px;border-top:4px solid #008347"><span style=3D"word-break: break-wo=
+rd;">&#8202;</span></td></tr></table></td></tr></table><table class=3D"text=
+_block block-2" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;word-b=
+reak:break-word"><tr><td class=3D"pad" style=3D"padding-top:5px;padding-bot=
+tom:10px;padding-left:5px;padding-right:5px"><div style=3D"font-family:Geor=
+gia,'Times New Roman',serif"><div class style=3D"font-size:14px;font-family=
+:Georgia,Times,'Times New Roman',serif;mso-line-height-alt:16.8px;color:#00=
+0;line-height:1.2"><p style=3D"margin:0;font-size:14px;text-align:left;mso-=
+line-height-alt:16.8px">
+<span style=3D"word-break: break-word; color: #000000;"><strong><span style=
+=3D"word-break: break-word; font-size: 22px;">What do you want to read next=
+ time?</span></strong></span></p></div></div></td></tr></table><table class=
+=3D"text_block block-3" width=3D"100%" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rs=
+pace:0;word-break:break-word"><tr><td class=3D"pad" style=3D"padding-bottom=
+:5px;padding-left:5px;padding-right:5px"><div=20
+style=3D"font-family:Georgia,'Times New Roman',serif"><div class style=3D"f=
+ont-size:14px;font-family:Georgia,Times,'Times New Roman',serif;mso-line-he=
+ight-alt:21px;color:#000;line-height:1.5"><p style=3D"margin:0;font-size:18=
+px;mso-line-height-alt:27px"><span style=3D"word-break: break-word; color: =
+#000000;"><span style=3D"word-break: break-word;">We like to answer your qu=
+eries in the newsletter as often as possible, so if you have a burning ques=
+tion, email us using the button below.</span></span></p>
+</div></div></td></tr></table><table class=3D"button_block block-4" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"mso-table-lspace:0;mso-table-rspace:0"><tr><td class=3D"pad"=
+ style=3D"padding-top:5px;padding-bottom:10px;padding-left:5px;padding-righ=
+t:5px" align=3D"left"><a href=3D"mailto:football@thetimes.co.uk?subject=3DT=
+imes%20Football%20newsletter:%20question" target=3D"_blank" style=3D"color:=
+#ffffff;text-decoration:none;"><!--[if mso]>
+<v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=3D"urn:schem=
+as-microsoft-com:office:word"  href=3D"mailto:football@thetimes.co.uk?subje=
+ct=3DTimes%20Football%20newsletter:%20question"  style=3D"height:42px;width=
+:100px;v-text-anchor:middle;" arcsize=3D"0%" fillcolor=3D"#008347">
+<v:stroke dashstyle=3D"Solid" weight=3D"0px" color=3D"#008347"/>
+<w:anchorlock/>
+<v:textbox inset=3D"0px,0px,0px,0px">
+<center dir=3D"false" style=3D"color:#ffffff;font-family:Arial, sans-serif;=
+font-size:16px">
+<![endif]-->
+<span class=3D"button" style=3D"background-color: #008347; border-bottom: 0=
+px solid transparent; border-left: 0px solid transparent; border-radius: 0p=
+x; border-right: 0px solid transparent; border-top: 0px solid transparent; =
+color: #ffffff; display: inline-block; font-family: 'Helvetica Neue', Helve=
+tica, Arial, sans-serif; font-size: 16px; font-weight: 400; mso-border-alt:=
+ none; text-align: center; width: auto; word-break: keep-all; letter-spacin=
+g: normal;"><span class=3D"btn-pad" style=3D"word-break: break-word; paddin=
+g-left: 20px; padding-right: 20px; padding-top: 5px; padding-bottom: 5px; d=
+isplay: block;"><span style=3D"word-break: break-word; line-height: 32px;">=
+Email us</span></span></span>
+<!--[if mso]></center></v:textbox></v:roundrect><![endif]--></a></td></tr><=
+/table></td></tr></tbody></table></td></tr></tbody></table><table class=3D"=
+row row-10" align=3D"center" width=3D"100%" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0;background-color:#fff"><tbody><tr><td><table class=3D"row-conte=
+nt stack" align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"=
+ role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;color:=
+#000;width:600px;margin:0 auto" width=3D"600"><tbody><tr><td class=3D"colum=
+n column-1" width=3D"100%" style=3D"mso-table-lspace:0;mso-table-rspace:0;f=
+ont-weight:400;text-align:left;vertical-align:top;width:100%"><table class=
+=3D"html_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rs=
+pace:0"><tr><td class=3D"pad"><div=20
+style=3D"font-family:Arial,Helvetica Neue,Helvetica,sans-serif;text-align:c=
+enter" align=3D"center"><table align=3D"center" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" data-lt-version=3D"3.0.0" style=3D"width: 100%; max-w=
+idth: 300px; margin: 0 auto; table-layout: fixed;">
+<tr>
+<td align=3D"center" style=3D"line-height: 1px; width: 300px; max-width: 30=
+0px;">
+<a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9zbGkud=
+GhldGltZXMuY29tL2NsaWNrP3M9MjcxNTQwJmU9bS5pa2UubWNjb25pZ2xleUBnbWFpbC5jb20m=
+cD00OTAxMDYzMyZsY3RnPTZhNDY0ZmNmN2Q1NWUxZmNmYjAyZWI5YyZzdHBlPWRlZmF1bHQ/6a4=
+64fcf7d55e1fcfb02eb9cE2d9210fe" rel=3D"nofollow" target=3D"_blank" style=3D=
+"display: block; width: 100%; max-width: 300px;">
+<img src=3D"https://sli.thetimes.com/imp?s=3D271540&e=3Dm.ike.mcconigley@gm=
+ail.com&p=3D49010633&lctg=3D6a464fcf7d55e1fcfb02eb9c&stpe=3Ddefault&li_coor=
+d=3Ddesktop&collapse_width=3D300"=20
+border=3D"0"=20
+width=3D"300"=20
+style=3D"display: block; width: 100%; max-width: 300px; height: auto;" />
+</a>
+</td>
+</tr>
+</table></div></td></tr></table><table class=3D"icons_block block-2" width=
+=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"mso-table-lspace:0;mso-table-rspace:0;text-align:center;line=
+-height:0"><tr><td class=3D"pad" style=3D"vertical-align:middle;color:#000;=
+font-family:inherit;font-size:14px" align=3D"center"><table class=3D"icons-=
+outer" cellpadding=3D"0" cellspacing=3D"0"=20
+role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;displa=
+y:inline-table"><tr><td style=3D"vertical-align:middle;text-align:center;pa=
+dding-top:20px;padding-bottom:15px;padding-left:5px;padding-right:5px"><img=
+ class=3D"icon" src=3D"https://media.sailthru.com/composer/images/sailthru-=
+prod-74t/Tickicon.png" alt=3D"" height=3D"auto" width=3D"32" align=3D"cente=
+r" style=3D"display:block;height:auto;margin:0 auto;border:0"></td></tr></t=
+able></td></tr></table><table class=3D"text_block block-3" width=3D"100%"=
+=20
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"mso-table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td c=
+lass=3D"pad" style=3D"padding-bottom:5px;padding-left:5px;padding-right:5px=
+"><div style=3D"font-family:Georgia,'Times New Roman',serif"><div class sty=
+le=3D"font-size:14px;font-family:Georgia,Times,'Times New Roman',serif;mso-=
+line-height-alt:25.2px;color:#000;line-height:1.8"><p style=3D"margin:0;fon=
+t-size:14px;text-align:center;mso-line-height-alt:25.2px">
+<span style=3D"word-break: break-word; color: #000000;"><strong><span style=
+=3D"word-break: break-word; font-size: 22px;">... that=E2=80=99s all for no=
+w</span></strong></span></p></div></div></td></tr></table></td></tr></tbody=
+></table></td></tr></tbody></table><table class=3D"row row-11" align=3D"cen=
+ter" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:0;background=
+-color:#fff"><tbody><tr><td><table class=3D"row-content stack" align=3D"cen=
+ter"=20
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" styl=
+e=3D"mso-table-lspace:0;mso-table-rspace:0;background-color:#fff;color:#000=
+;width:600px;margin:0 auto" width=3D"600"><tbody><tr><td class=3D"column co=
+lumn-1" width=3D"100%" style=3D"mso-table-lspace:0;mso-table-rspace:0;font-=
+weight:400;text-align:left;vertical-align:top;width:100%"><table class=3D"t=
+ext_block block-1" width=3D"100%" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation"=20
+style=3D"mso-table-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><=
+td class=3D"pad" style=3D"padding-left:5px;padding-right:5px"><div style=3D=
+"font-family:Georgia,'Times New Roman',serif"><div class style=3D"font-size=
+:14px;font-family:Georgia,Times,'Times New Roman',serif;mso-line-height-alt=
+:21px;color:#000;line-height:1.5"><p style=3D"margin:0;font-size:18px;text-=
+align:center;mso-line-height-alt:27px">
+<span style=3D"word-break: break-word; color: #000000;">What did you think =
+of today=E2=80=99s newsletter? Tell us what you=E2=80=99d like to see more =
+of by emailing us at <a href=3D"mailto:footballnewsletter@thetimes.co.uk?su=
+bject=3DTimes%20Football%20newsletter:%20feedback" target=3D"_blank" title=
+=3D"footballnewsletter@thetimes.co.uk" rel=3D"noopener" style=3D"text-decor=
+ation: underline; color: #006699;">football@thetimes.co.uk</a></span></p></=
+div></div></td></tr></table><table class=3D"social_block block-2" width=3D"=
+100%" border=3D"0" cellpadding=3D"0"=20
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0"><tr><td class=3D"pad" style=3D"padding-top:20px;padding-bottom=
+:10px;padding-left:10px;padding-right:10px" align=3D"center"><table class=
+=3D"social-table" width=3D"126px" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-table-rspace:=
+0"><tr><td style=3D"padding:0"><a href=3D"https://link.thetimes.com/externa=
+l/49010633.37878/aHR0cHM6Ly93d3cuZmFjZWJvb2suY29tL1RoZVRpbWVzU3BvcnQv/6a464=
+fcf7d55e1fcfb02eb9cBaf97bcfd" target=3D"_blank"><img=20
+src=3D"https://app-rsrc.getbee.io/public/resources/social-networks-icon-set=
+s/circle-color/facebook@2x.png" width=3D"32" height=3D"auto" alt=3D"Faceboo=
+k" title=3D"Facebook" style=3D"display:block;height:auto;border:0"></a></td=
+><td style=3D"padding:0 0 0 15px"><a href=3D"https://link.thetimes.com/exte=
+rnal/49010633.37878/aHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS90aW1lc3Nwb3J0Lz9obD1=
+lbg/6a464fcf7d55e1fcfb02eb9cB847fcca7" target=3D"_blank"><img src=3D"https:=
+//app-rsrc.getbee.io/public/resources/social-networks-icon-sets/circle-colo=
+r/instagram@2x.png" width=3D"32" height=3D"auto" alt=3D"Instagram" title=3D=
+"Instagram"=20
+style=3D"display:block;height:auto;border:0"></a></td><td style=3D"padding:=
+0 0 0 15px"><a href=3D"https://link.thetimes.com/external/49010633.37878/aH=
+R0cHM6Ly91ay5saW5rZWRpbi5jb20vY29tcGFueS90aGUtdGltZXM/6a464fcf7d55e1fcfb02e=
+b9cB4a630cd5" target=3D"_blank"><img src=3D"https://app-rsrc.getbee.io/publ=
+ic/resources/social-networks-icon-sets/circle-color/linkedin@2x.png" width=
+=3D"32" height=3D"auto" alt=3D"LinkedIn" title=3D"LinkedIn" style=3D"displa=
+y:block;height:auto;border:0"></a></td></tr></table></td></tr></table><tabl=
+e class=3D"text_block block-3" width=3D"100%" border=3D"0" cellpadding=3D"0=
+"=20
+cellspacing=3D"0" role=3D"presentation" style=3D"mso-table-lspace:0;mso-tab=
+le-rspace:0;word-break:break-word"><tr><td class=3D"pad" style=3D"padding-t=
+op:5px;padding-bottom:10px;padding-left:5px;padding-right:5px"><div style=
+=3D"font-family:Arial,sans-serif"><div class style=3D"font-size:14px;font-f=
+amily:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line-height-alt:21px;=
+color:#696969;line-height:1.5"><p style=3D"margin:0;font-size:18px;text-ali=
+gn:center;mso-line-height-alt:21px">
+<span style=3D"word-break: break-word; font-size: 14px;">Download our app f=
+or <a href=3D"https://link.thetimes.com/external/49010633.37878/aHR0cHM6Ly9=
+wbGF5Lmdvb2dsZS5jb20vc3RvcmUvYXBwcy9kZXRhaWxzP2lkPXVrLmNvLnRoZXRpbWVzJmhsPW=
+VuX0dCJmdsPVVT/6a464fcf7d55e1fcfb02eb9cB910551e8" target=3D"_blank" style=
+=3D"text-decoration: underline; color: #1d1d1b;" rel=3D"noopener">Android</=
+a> and <a href=3D"https://link.thetimes.com/external/49010633.37878/aHR0cHM=
+6Ly9hcHBzLmFwcGxlLmNvbS9nYi9hcHAvdGhlLXRpbWVzLXRoZS1zdW5kYXktdGltZXMvaWQ0Mz=
+Y3OTIzMjE/6a464fcf7d55e1fcfb02eb9cB3279552f" target=3D"_blank" style=3D"tex=
+t-decoration: underline; color: #1d1d1b;" rel=3D"noopener">IOS</a></span></=
+p></div></div></td></tr></table><table class=3D"text_block block-4" width=
+=3D"100%" border=3D"0"=20
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"mso-tabl=
+e-lspace:0;mso-table-rspace:0;word-break:break-word"><tr><td class=3D"pad" =
+style=3D"padding-top:5px;padding-bottom:10px;padding-left:5px;padding-right=
+:5px"><div style=3D"font-family:Arial,sans-serif"><div class style=3D"font-=
+size:14px;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;mso-line-=
+height-alt:21px;color:#1d1d1b;line-height:1.5"><p style=3D"margin:0;font-si=
+ze:18px;text-align:center;mso-line-height-alt:21px">
+<span style=3D"word-break: break-word; font-size: 14px;"><a href=3D"https:/=
+/link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9ob21lLnRoZXRpbWVzLmNvbS9=
+uZXdzbGV0dGVycw/6a464fcf7d55e1fcfb02eb9cCd7436908" target=3D"_blank" style=
+=3D"text-decoration: underline; color: #1d1d1b;" rel=3D"noopener">See all o=
+ur newsletters</a> <span style=3D"word-break: break-word; color: #e4e4e4;">=
+|</span> <a href=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6=
+Ly93d3cudGhldGltZXMuY29tL3N0YXRpYy9uZXdzLXVrLXByaXZhY3ktY29va2llLXBvbGljeS8=
+jaW50cm9kdWN0aW9uMQ/6a464fcf7d55e1fcfb02eb9cB4024a5ae" target=3D"_blank" st=
+yle=3D"text-decoration: underline; color: #1d1d1b;" rel=3D"noopener">Privac=
+y Policy</a> <span style=3D"word-break: break-word; color: #e4e4e4;">| <a h=
+ref=3D"https://link.thetimes.com/click/49010633.37878/aHR0cHM6Ly9ob21lLnRoZ=
+XRpbWVzLmNvbS9uZXdzbGV0dGVycw/6a464fcf7d55e1fcfb02eb9cDd7436908" target=3D"=
+_blank" style=3D"text-decoration: underline; color: #1d1d1b;" rel=3D"noopen=
+er">Unsubscribe</a> | <a href=3D"https://link.thetimes.com/click/49010633.3=
+7878/aHR0cHM6Ly93d3cudGhldGltZXMuY29tL3N0YXRpYy90ZXJtcy1hbmQtY29uZGl0aW9ucy=
+8/6a464fcf7d55e1fcfb02eb9cB8cff7481" target=3D"_blank" style=3D"text-decora=
+tion: underline; color: #1d1d1b;" rel=3D"noopener">Terms of service</a></sp=
+an></span>
+</p></div></div></td></tr></table><table class=3D"text_block block-5" width=
+=3D"100%" border=3D"0" cellpadding=3D"5" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"mso-table-lspace:0;mso-table-rspace:0;word-break:break-word"=
+><tr><td class=3D"pad"><div style=3D"font-family:Arial,sans-serif"><div cla=
+ss style=3D"font-size:14px;font-family:'Helvetica Neue',Helvetica,Arial,san=
+s-serif;mso-line-height-alt:21px;color:#696969;line-height:1.5"><p style=3D=
+"margin:0;font-size:14px;mso-line-height-alt:18px">
+<span style=3D"word-break: break-word; font-size: 12px;">You have received =
+this as part of your subscription. If you <a href=3D"https://link.thetimes.=
+com/click/49010633.37878/aHR0cHM6Ly9ob21lLnRoZXRpbWVzLmNvbS9uZXdzbGV0dGVycw=
+/6a464fcf7d55e1fcfb02eb9cEd7436908" target=3D"_blank" style=3D"text-decorat=
+ion: underline; color: #696969;" rel=3D"noopener">unsubscribe here</a> you =
+will still receive offers, promotions and market research emails, unless yo=
+u have also unsubscribed from these communications.&nbsp;This email is from=
+ a member of the News UK group. News Corp UK & Ireland Limited, with its re=
+gistered office at&nbsp;1 London Bridge Street, London, SE1 9GF, UK,&nbsp;i=
+s the holding company for the News UK Group and is registered in England, n=
+o. 81701. VAT number GB 243 8054 69.</span>
+</p></div></div></td></tr></table></td></tr></tbody></table></td></tr></tbo=
+dy></table></td></tr></tbody></table><!-- End --></body></html>
+------=_Part_29416016_1811076503.1797872521802--

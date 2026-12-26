@@ -1,0 +1,646 @@
+Delivered-To: mike.mcconigley@gmail.com
+Received: by 2002:a05:6504:9996:10b0:322:ebb3:6db6 with SMTP id c22-n1csp659765lta;
+        Tue, 22 Dec 2026 09:03:58 -0800 (PST)
+X-Received: by 2002:a05:6000:220a:b0:4ef:9836:2790 with SMTP id ffacd0b85a97d-4f00deef10amr5505142f8f.35.1797959038306;
+        Tue, 22 Dec 2026 09:03:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797959038; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DenwrTwd51f16V1AcJv20VTujv5m66p4Ig73CN1J8ZZyLRrjPT2vgehhRT2vpNHG5V
+         S17qqHqBfq13y7JwK5D2PWuvyzcbGuf3xGW/a9Qa3s/W5EYQHcOrOC62wpiBuSivQnSs
+         K4OxSo5uB23hjfZisNlgXXpejB5RByrYV4Vv8F0GowU5KlLFt13AYAUwdYd/BgVc4TrQ
+         Jaszgo5KMlBnyT1K8IeJAlohQCEqSg7j8wbv+dVeuNMk8Q5rZJim+hxHRM+9KUWl4hlH
+         iqre+hqws3vBYEvrVde0Qzv5GRx2zF8CbtU6jm2afw8P3w2qE0WJk7zGstGB6m+PUsfO
+         bmPw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:date:list-unsubscribe:list-unsubscribe-post
+         :content-transfer-encoding:mime-version:subject:message-id:to
+         :reply-to:from:dkim-signature:dkim-signature;
+        bh=e3JVgysFhebDaSmhPos0611QU7Mujh1d2lB+PwFaGhU=;
+        fh=tUTYCbTOUI69DxYKXGXRz08XnPP7jEKRU6E5rS0DFR4=;
+        b=rr2FLwBMQZPKtEXIsyzD0/XjGvmd3uceOEVxQyIkWLnuAbQei6n+YKXhxn0enfwiZn
+         vfx1eBPxwFWYj6wxKvrlxEOMODZvblaXGjF/FFSXG3klPayDmTo9LVrFU/bV10Ol8dkF
+         9Ipbu5D7fl7EMiuvZdWXMyxAmlFoCmh9gUqgniWWiq+8NEm2cI3eUzETChy7qAVKQqMT
+         7BApH+EY5HO0eONwIBgdSvy9MEiPkID8Hsnzzw2fxvn0HX0Pqs3/uJzMOjzIvBwqTIMt
+         2ujuWPN+PuuLu2YsIanZCtqXx4RMgffS2h8Ox67eV2d167ladQpjzVsbaJ0G/3FQPrFi
+         qNwg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@unitedinfocus.com header.s=qwv3dgwji4t7t6impltxakpd75pytzv7 header.b=p5L0m2HZ;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Pr0ACgT9;
+       spf=pass (google.com: domain of 010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com designates 54.240.106.146 as permitted sender) smtp.mailfrom=010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=unitedinfocus.com
+Return-Path: <010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com>
+Received: from a106-146.smtp-out.eu-west-1.amazonses.com (a106-146.smtp-out.eu-west-1.amazonses.com. [54.240.106.146])
+        by mx.google.com with ESMTPS id ffacd0b85a97d-4efc7b2c691si12542897f8f.471.2026.12.22.09.03.58
+        for <mike.mcconigley@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 22 Dec 2026 09:03:58 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com designates 54.240.106.146 as permitted sender) client-ip=54.240.106.146;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@unitedinfocus.com header.s=qwv3dgwji4t7t6impltxakpd75pytzv7 header.b=p5L0m2HZ;
+       dkim=pass header.i=@amazonses.com header.s=shh3fegwg5fppqsuzphvschd53n6ihuv header.b=Pr0ACgT9;
+       spf=pass (google.com: domain of 010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com designates 54.240.106.146 as permitted sender) smtp.mailfrom=010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=unitedinfocus.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=qwv3dgwji4t7t6impltxakpd75pytzv7; d=unitedinfocus.com;
+	t=1797959038;
+	h=From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:List-Unsubscribe-Post:List-Unsubscribe:Date;
+	bh=e3JVgysFhebDaSmhPos0611QU7Mujh1d2lB+PwFaGhU=;
+	b=p5L0m2HZYfCDISLS8Ka7FN0Yy+ii2l7S2SivwxwlULE++VrIQXawQ3Tdxk+wE9yq
+	VMCO+XVkLuorkvgEzhvUVGwCZT27ah9dE5qo2i0Db7JkJ9mwVvsQyjJtJWTDUoY+hCh
+	Qvmqy8lqakDlvpW+RhUkarTLdZJl4YAPPL/QMYvqf9cPTLmyJwaSUKexLf2kezpcTFW
+	S5eQ42cTvWU0fxNV0M21K7/hlffM1UDEHREr/eZCOO8a61GIonF4sXiTPbMPJN23tC/
+	gUeJEaSSbrnl7A3M+zAYzCIrWDXtYrJRDCyEKAE7rv4c0U+v2WRlkZ6uH+ywYM9m8JH
+	na4xeKzU4Q==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=shh3fegwg5fppqsuzphvschd53n6ihuv; d=amazonses.com; t=1797959038;
+	h=From:Reply-To:To:Message-ID:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:List-Unsubscribe-Post:List-Unsubscribe:Date:Feedback-ID;
+	bh=e3JVgysFhebDaSmhPos0611QU7Mujh1d2lB+PwFaGhU=;
+	b=Pr0ACgT9Nvv53SIDilEGvP0TkGlEUBRAOnc454O4jiHcLwgBCp58QQWrCfz8o4i2
+	cfaE3oo5Nx3wWL/aPMS8SE4VIN6JUjmCAN/Okvt5AHQHT68KKVd0OejAOUIbgAkkrKq
+	QYnrjRWsOYEU83KWXBzsK0NhQj8f/zyMWVKOlGzg=
+From: United In Focus <newsletter@unitedinfocus.com>
+Reply-To: newsletter@unitedinfocus.com
+To: mike.mcconigley@gmail.com
+Message-ID: <010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000@eu-west-1.amazonses.com>
+Subject: Man Utd have 22 games to prove Bruno Fernandes right, and the
+ striker hunt heats up - Dale's Daily Digest
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://subscribe.campaign-list.com/v1/public/campaigns/unsubscribe?campaignURN=urn:newsletter:campaign:365ad3e2-adfa-46d5-9a59-2f7725b12dae&email=mike.mcconigley@gmail.com>
+Date: Tue, 22 Dec 2026 17:03:57 +0000
+Feedback-ID: ::1.eu-west-1.CDSMG+3JxfRXDGlk5uN6eX7Dt9wqy4oSiScyGWRJN2c=:AmazonSES
+X-SES-Outgoing: 2026.12.22-54.240.106.146
+
+<!doctype html> <html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn=
+:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:off=
+ice"> <head> <title>Man Utd have 22 games to prove Bruno Fernandes right, a=
+nd the striker hunt heats up - Dale's Daily Digest</title> <!--[if !mso]><m=
+eta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><![endif]--> <meta=
+ http-equiv=3D"Content-Type" content=3D"text/html;charset=3DUTF-8"> <meta n=
+ame=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1"> <styl=
+e type=3D"text/css">#outlook a{padding:0}body{margin:0;padding:0;-webkit-te=
+xt-size-adjust:100%;-ms-text-size-adjust:100%}table,td{border-collapse:coll=
+apse;mso-table-lspace:0;mso-table-rspace:0}img{border:0;height:auto;line-he=
+ight:100%;outline:0;text-decoration:none;-ms-interpolation-mode:bicubic}p{d=
+isplay:block;margin:0}p+p{margin-top:13px}table,td,p,a,li,blockquote{-webki=
+t-text-size-adjust:100%;-ms-text-size-adjust:100%}</style> <!--[if mso]><st=
+yle type=3D"text/css">p{margin-top:13px}</style><![endif]--> <!--[if mso]><=
+noscript> <xml> <o:OfficeDocumentSettings> <o:AllowPNG/> <o:PixelsPerInch>9=
+6</o:PixelsPerInch> </o:OfficeDocumentSettings> </xml> </noscript><![endif]=
+--> <!--[if lte mso 11]><style type=3D"text/css">.mj-outlook-group-fix{widt=
+h:100%!important}</style><![endif]--> <style type=3D"text/css">@media only =
+screen and (min-width:611px){.mj-column-per-100{width:100%!important;max-wi=
+dth:100%}.mj-column-per-50{width:50%!important;max-width:50%}}</style> <sty=
+le type=3D"text/css">@import url('https://fonts.googleapis.com/css2?family=
+=3DDM+Sans:wght@300;400;500;600;700;800&display=3Dswap');@import url('https=
+://fonts.googleapis.com/css2?family=3D:wght@300;400;500;600;700;800&display=
+=3Dswap');.link-no-style{color:inherit!important;text-decoration:none}.text=
+-block p span{font-size:16px!important;font-family:Helvetica!important;colo=
+r:#222000!important}.text-block a,.text-block a:link,.custom-text-block a,.=
+editorial-note a{text-decoration:none!important;color:#000!important}.custo=
+m-html img{height:auto;max-width:100%}@media(max-width:610px){.article-imag=
+e-size>table{width:100%!important}.article-text-width,.article-image-width,=
+.mobile-image-column-100,.image-width-100-percent{width:100%!important;max-=
+width:100%!important}.cta-width-auto,.cta-mobile-width-auto{width:auto!impo=
+rtant}.cta-mobile-width-100{width:100%!important}.mobile-text-column-0{widt=
+h:0!important;max-width:0!important}.mobile-image-column-5,.mobile-text-col=
+umn-5,.image-width-5-percent{width:5%!important;max-width:5%!important}.mob=
+ile-image-column-10,.mobile-text-column-10,.image-width-10-percent{width:10=
+%!important;max-width:10%!important}.mobile-image-column-15,.mobile-text-co=
+lumn-15,.image-width-15-percent{width:15%!important;max-width:15%!important=
+}.mobile-image-column-20,.mobile-text-column-20,.image-width-20-percent{wid=
+th:20%!important;max-width:20%!important}.mobile-image-column-25,.mobile-te=
+xt-column-25,.image-width-25-percent{width:25%!important;max-width:25%!impo=
+rtant}.mobile-image-column-30,.mobile-text-column-30,.image-width-30-percen=
+t{width:30%!important;max-width:30%!important}.mobile-image-column-35,.mobi=
+le-text-column-35,.image-width-35-percent{width:35%!important;max-width:35%=
+!important}.mobile-image-column-40,.mobile-text-column-40,.image-width-40-p=
+ercent{width:40%!important;max-width:40%!important}.mobile-image-column-45,=
+.mobile-text-column-45,.image-width-45-percent{width:45%!important;max-widt=
+h:45%!important}.mobile-image-column-50,.mobile-text-column-50,.image-width=
+-50-percent{width:50%!important;max-width:50%!important}.mobile-image-colum=
+n-55,.mobile-text-column-55,.image-width-55-percent{width:55%!important;max=
+-width:55%!important}.mobile-image-column-60,.mobile-text-column-60,.image-=
+width-60-percent{width:60%!important;max-width:60%!important}.mobile-image-=
+column-65,.mobile-text-column-65,.image-width-65-percent{width:65%!importan=
+t;max-width:65%!important}.mobile-image-column-70,.mobile-text-column-70,.i=
+mage-width-70-percent{width:70%!important;max-width:70%!important}.mobile-i=
+mage-column-75,.mobile-text-column-75,.image-width-75-percent{width:75%!imp=
+ortant;max-width:75%!important}.mobile-image-column-80,.mobile-text-column-=
+80,.image-width-80-percent{width:80%!important;max-width:80%!important}.mob=
+ile-image-column-85,.mobile-text-column-85,.image-width-85-percent{width:85=
+%!important;max-width:85%!important}.mobile-image-column-90,.mobile-text-co=
+lumn-90,.image-width-90-percent{width:90%!important;max-width:90%!important=
+}.mobile-image-column-95,.mobile-text-column-95,.image-width-95-percent{wid=
+th:95%!important;max-width:95%!important}.mobile-stack{width:100%!important=
+;max-width:100%!important;display:block!important}}table{border-collapse:se=
+parate}a,a:link,a:visited{text-decoration:none;color:#00788a}a:hover{text-d=
+ecoration:underline}h2,h2 a,h2 a:visited,h3,h3 a,h3 a:visited,h4,h5,h6,.t_c=
+ht{color:#000!important}.video-wrapper{display:none}@media(-webkit-min-devi=
+ce-pixel-ratio:0) and (min-device-width:1024px){.video-wrapper{display:bloc=
+k!important}.video-fallback{display:none!important}}@supports(-webkit-overf=
+low-scrolling:touch) and (color:#fffff){div[class^=3Dvideo-wrapper]{display=
+:block!important}div[class^=3Dvideo-fallback]{display:none!important}}#Mess=
+ageViewBody .video-wrapper{display:block!important}#MessageViewBody .video-=
+fallback{display:none!important}</style> <style type=3D"text/css">@media on=
+ly screen and (max-width:600px){.mobile-only{display:block!important}.deskt=
+op-only{display:none!important}}</style> <style type=3D"text/css">@media on=
+ly screen and (min-width:601px){.mobile-only{display:none!important}.deskto=
+p-only{display:block!important}}@media only screen and (min-width:611px){.a=
+rticle-container .article-image-left-container{padding-right:0!important}.a=
+rticle-container .article-image-right-container{padding-left:0!important}}<=
+/style> <!--[if mso]><style type=3D"text/css">.article-image-left-container=
+{padding-right:0!important}.article-image-right-container{padding-left:0!im=
+portant}</style><![endif]--> </head> <body dir=3D"ltr" style=3D"word-spacin=
+g:normal;background-color:#F4F4F4"> <div dir=3D"ltr" style=3D"background-co=
+lor:#F4F4F4"> <div style=3D"display:none !important;visibility:hidden;mso-h=
+ide:all;font-size:0;color:#ffffff;line-height:1px;max-height:0;max-width:0;=
+opacity:0;overflow:hidden;position:fixed;height:0;font-size:0"> There are s=
+ome legitimate statistical reasons to believe Man Utd can improve... </div>=
+ <div style=3D"display:none !important;visibility:hidden;mso-hide:all;font-=
+size:0;color:#ffffff;line-height:1px;max-height:0;max-width:0;opacity:0;ove=
+rflow:hidden;position:fixed;height:0;font-size:0"> &#847; &#847; &#847; &#8=
+47; &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#=
+847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &=
+#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &#847; =
+&#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &#847; &#847;=
+ &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847=
+; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#84=
+7; &#847;&#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#8=
+47;&#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;&#8=
+47; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#=
+847; &#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &=
+#847; &#847; &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; =
+&#847; &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847;=
+ &#847; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847=
+; &#847; &#847; &#847; &#847; &#847;&#847; &#847; &#847; &#847; &#847; &#84=
+7; &#847; &#847; &#847; &#847; </div> <!--[if mso | IE]><table align=3D"cen=
+ter" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation"=
+ style=3D"width:600px" width=3D"600" bgcolor=3D"#4f0101"><tr><td style=3D"l=
+ine-height:0px;font-size:0px;mso-line-height-rule:exactly"><![endif]--> <di=
+v style=3D"background-color:#4f0101;margin:0px auto;max-width:600px;width:1=
+00%;border-radius:0px;overflow:hidden"> <table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backgr=
+ound-color:#4f0101;width:100%;border-radius:0px"> <tbody> <tr> <td style=3D=
+"border:0px;font-size:0px;text-align:center"> <!--[if mso | IE]><table role=
+=3D"presentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td =
+style=3D"vertical-align:top;width:600px"><![endif]--> <div class=3D"mj-colu=
+mn-per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;dis=
+play:inline-block;vertical-align:top;width:100%"> <table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"vertical-alig=
+n:top" width=3D"100%"> <tbody> <tr> <td align=3D"left" style=3D"font-size:0=
+px;padding:0px 0px 0px 0px;word-break:break-word"> <table border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" role=3D"presentation" class=3D"article-imag=
+e-width" style=3D"border-collapse:collapse;border-spacing:0px;width:100%;ma=
+x-width:600px" width=3D"600"> <tbody> <tr> <td align=3D"left"> <a href=3D"h=
+ttps://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfocus.co=
+m%2F/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/TNIPC4c=
+3FzwRvmeMKYKq8_sPuVs=3D473" target=3D"_blank" title=3D"Dale's Daily Digest"=
+> <img alt=3D"Dale's Daily Digest" src=3D"https://assets.echobox.com/urn:pr=
+operty:19831/a3666a49-cca8-45bd-b18e-affdeba833f3.png" style=3D"border:0;di=
+splay:block;outline:none;text-decoration:none;height:auto;width:100%;max-wi=
+dth:600px;font-size:13px;border-radius:0px" title=3D"Dale's Daily Digest" w=
+idth=3D"600" class=3D"image-width-100-percent"/> </a> </td> </tr> </tbody> =
+</table> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr><=
+/table><![endif]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]>=
+</td></tr></table><![endif]--> <!--[if mso | IE]><table align=3D"center" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"width:600px" width=3D"600" bgcolor=3D"#FFFFFF"><tr><td style=3D"line-he=
+ight:0px;font-size:0px;mso-line-height-rule:exactly"><![endif]--> <div styl=
+e=3D"background-color:#FFFFFF;margin:0px auto;width:100%;max-width:600px;bo=
+rder-top-left-radius:0px;border-top-right-radius:0px;border-bottom-left-rad=
+ius:0px;border-bottom-right-radius:0px"> <table align=3D"center" border=3D"=
+0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"backg=
+round-color:#FFFFFF;width:100%;border-top-left-radius:0px;border-top-right-=
+radius:0px;border-bottom-left-radius:0px;border-bottom-right-radius:0px"> <=
+tbody> <tr> <td style=3D"border:0px;font-size:0px;padding:10px 25px 10px 25=
+px;text-align:center"> <!--[if mso | IE]><table role=3D"presentation" borde=
+r=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"vertical-align=
+:top;width:600px"><![endif]--> <div class=3D"mj-column-per-100 mj-outlook-g=
+roup-fix" style=3D"font-size:0px;text-align:left;display:inline-block;verti=
+cal-align:top;width:100%"> <table border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"vertical-align:top" width=3D"100%"> =
+<tbody class=3D"editorial-note"> <tr> <td align=3D"left" style=3D"font-size=
+:0px;padding:0px;word-break:break-word"> <div style=3D"font-family:DM Sans,=
+ Arial, sans-serif;font-size:18px;font-weight:400.0;letter-spacing:0.2px;li=
+ne-height:24px;text-align:left;color:#222000 !important"><h4>Actions speak =
+louder than words</h4><p></p></div> </td> </tr> <tr> <td style=3D"font-size=
+:0px;word-break:break-word"> <div style=3D"height:0px;line-height:0px">&#82=
+02;</div> </td> </tr> <tr> <td align=3D"left" style=3D"font-size:0px;paddin=
+g:0px;word-break:break-word"> <div style=3D"font-family:Arial, sans-serif;f=
+ont-size:14px;font-weight:400.0;letter-spacing:0.2px;line-height:24px;text-=
+align:left;color:#222000 !important"><p>Bruno Fernandes says Manchester Uni=
+ted won=E2=80=99t get relegated. Good. You would hardly want your captain t=
+o say anything else, but the Premier League table doesn=E2=80=99t take stat=
+ements. It takes points, and with 22 games to go, the Reds need far more of=
+ them than they have been collecting.</p><p>=E2=80=9CIt won=E2=80=99t happe=
+n to Manchester United,=E2=80=9D Fernandes said of relegation. =E2=80=9CWe=
+=E2=80=99re going to get out of this situation.=E2=80=9D</p><p>A dressing r=
+oom at the bottom of the table and short on confidence needs someone who st=
+ill believes. Fernandes put his name to it after United=E2=80=99s 3-2 defea=
+t to Arsenal on Sunday. It=E2=80=99s probably the boldest thing he=E2=80=99=
+s said since becoming club captain.</p><p>Fernandes said things will start =
+to pick up for the Reds after Christmas; therefore, all eyes are on the nex=
+t two fixtures, against Nottingham Forest and Sunderland.</p><p>The Portuga=
+l international is experienced enough to know that actions speak louder tha=
+n words. United have three ways to make their captain heard.</p><p><strong>=
+Take the chances created in front of goal</strong></p><p>Creating chances i=
+s only half the job. United have created more chances than any other team i=
+n the Premier League, but they=E2=80=99ve struggled to put the ball in the =
+back of the net. It=E2=80=99s time to start taking them, as survival will n=
+eed forwards and midfielders, especially Fernandes, to be ruthless in front=
+ of goal.</p><p><strong>Stop conceding so many goals</strong></p><p>Another=
+ problem for the forward players is that the defence is leaking so many goa=
+ls that three, four or more have been required to draw or win matches. Senn=
+e Lammens is still waiting for his first Premier League clean sheet of the =
+season after 16 matches. This is not sustainable.</p><p><strong>Get back to=
+ winning ways</strong></p><p>Finally, it sounds obvious, but winning footba=
+ll matches is the only way United are going to get out of the relegation zo=
+ne. They deserved a point against Arsenal but came away with nothing.</p><p=
+>United must beat Nottingham Forest on Sunday, and Sunderland three days la=
+ter. No excuses. Luckily, both games are at Old Trafford, because United ar=
+e still waiting for their first away win in the league.</p></div> </td> </t=
+r> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table><![endif]--=
+> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table>=
+<![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:600px" wi=
+dth=3D"600" bgcolor=3D"#FFFFFF"><tr><td style=3D"line-height:0px;font-size:=
+0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"background-col=
+or:#FFFFFF;margin:0px auto;max-width:600px;width:100%;border-radius:0px;ove=
+rflow:hidden"> <table align=3D"center" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"background-color:#FFFFFF;width:=
+100%;border-radius:0px"> <tbody> <tr> <td style=3D"border:0px;font-size:0px=
+;text-align:center"> <!--[if mso | IE]><table role=3D"presentation" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"vertical-align:=
+top;width:600px"><![endif]--> <div class=3D"mj-column-per-100 mj-outlook-gr=
+oup-fix" style=3D"font-size:0px;text-align:left;display:inline-block;vertic=
+al-align:top;width:100%"> <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"vertical-align:top" width=3D"100%"> <=
+tbody> <tr> <td align=3D"left" style=3D"font-size:0px;padding:10px 0px 10px=
+ 0px;word-break:break-word"> <table border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" role=3D"presentation" class=3D"article-image-width" style=3D"bord=
+er-collapse:collapse;border-spacing:0px;width:100%;max-width:600px" width=
+=3D"600"> <tbody> <tr> <td align=3D"left" class=3D"article-image-width"> <i=
+mg alt=3D"Dale's Top Picks" src=3D"https://assets.echobox.com/urn:property:=
+19831/d15a7c3f-c28d-40fc-8879-bf09ed4d13cc.png" style=3D"border:0;display:b=
+lock;outline:none;text-decoration:none;height:auto;width:100%;max-width:600=
+px;font-size:13px;border-radius:0px" title=3D"Dale's Top Picks" width=3D"60=
+0" class=3D"image-width-100-percent"/> </td> </tr> </tbody> </table> </td> =
+</tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table><![endif=
+]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></tab=
+le><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:600px"=
+ width=3D"600" bgcolor=3D"#FFFFFF"><tr><td style=3D"line-height:0px;font-si=
+ze:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"background-=
+color:#FFFFFF;margin:0px auto;width:100%;max-width:600px;border-top-left-ra=
+dius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;border-b=
+ottom-right-radius:0px"> <table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background-color:#F=
+FFFFF;width:100%;border-top-left-radius:0px;border-top-right-radius:0px;bor=
+der-bottom-left-radius:0px;border-bottom-right-radius:0px"> <tbody> <tr> <t=
+d style=3D"border:0px;font-size:0px;padding:0px;text-align:center"> <!--[if=
+ mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td style=3D"vertical-align:top;width:600px"><![endif]-->=
+ <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0=
+px;text-align:left;display:inline-block;vertical-align:top;width:100%"> <ta=
+ble border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" =
+style=3D"vertical-align:top" width=3D"100%"> <tbody> <tr> <td align=3D"cent=
+er" style=3D"font-size:0px;padding:10px 25px 10px 25px;word-break:break-wor=
+d"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"present=
+ation" style=3D"border-collapse:collapse;border-spacing:0px"> <tbody> <tr> =
+<td class=3D"article-image-width" style=3D"max-width:550.0px" width=3D"550.=
+0"> <a href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.=
+unitedinfocus.com%2Fnews%2Fbruno-fernandes-insists-man-utd-will-stay-up-but=
+-22-games-demand-a-turnaround%2F%3Futm_campaign=3Ddale-s-daily-digest%26utm=
+_medium=3Demail%26utm_edition=3D202612220500%26utm_source=3Dnewsletter/1/01=
+0201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/YtZr0Ghm-hRb_6UY=
+9_rqCNpgtbM=3D473" target=3D"_blank"> <img src=3D"https://cdn1.unitedinfocu=
+s.com/uploads/14/2026/12/GettyImages-2310877416-2048x1365.jpg" style=3D"bor=
+der:0;border-top-left-radius:0px;border-top-right-radius:0px;display:block;=
+outline:none;text-decoration:none;height:auto;width:100%;font-size:13px" wi=
+dth=3D"550.0"/> </a> </td> </tr> </tbody> </table> </td> </tr> <tr> <td ali=
+gn=3D"center" style=3D"font-size:0px;padding:10px 25px 10px 25px;word-break=
+:break-word" height=3D""> <div style=3D"font-family:DM Sans, Arial, sans-se=
+rif;font-size:18px;font-style:normal;font-weight:700;letter-spacing:0.2px;l=
+ine-height:24px;text-align:center;color:#000000 !important"> <a class=3D"li=
+nk-no-style" href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%=
+2Fwww.unitedinfocus.com%2Fnews%2Fbruno-fernandes-insists-man-utd-will-stay-=
+up-but-22-games-demand-a-turnaround%2F%3Futm_campaign=3Ddale-s-daily-digest=
+%26utm_medium=3Demail%26utm_edition=3D202612220500%26utm_source=3Dnewslette=
+r/2/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/A-_oaepjcv=
+dYl-LNis5vIKT7xk8=3D473" target=3D"_blank" style=3D"text-decoration:none;co=
+lor:#000000">Man Utd have 22 games to prove Bruno Fernandes right</a> </div=
+> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table>=
+<![endif]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></=
+tr></table><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"widt=
+h:600px" width=3D"600" bgcolor=3D"#FFFFFF"><tr><td style=3D"line-height:0px=
+;font-size:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"bac=
+kground-color:#FFFFFF;margin:0px auto;width:100%;max-width:600px;border-top=
+-left-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;=
+border-bottom-right-radius:0px"> <table align=3D"center" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background-co=
+lor:#FFFFFF;width:100%;border-top-left-radius:0px;border-top-right-radius:0=
+px;border-bottom-left-radius:0px;border-bottom-right-radius:0px"> <tbody> <=
+tr> <td style=3D"border:0px;font-size:0px;padding:0px 12.5px;text-align:cen=
+ter"> <!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tr><![endif]--> <!--[if mso | IE]><td style=3D"=
+vertical-align:top;width:275.0px"><![endif]--> <div class=3D"mj-column-per-=
+50 mj-outlook-group-fix mobile-stack" style=3D"font-size:0px;text-align:lef=
+t;display:inline-block;vertical-align:top;width:100%;max-width:100%"> <tabl=
+e border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" st=
+yle=3D"vertical-align:top" width=3D"100%"> <tbody> <tr> <td align=3D"center=
+" class=3D"article-image-top-container" style=3D"font-size:0px;padding:10px=
+ 12px 10px 12px;word-break:break-word"> <table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border=
+-collapse:collapse;border-spacing:0px;margin:0 auto"> <tbody> <tr> <td clas=
+s=3D"article-image-width article-image-top" style=3D"width:100%;max-width:2=
+20px" width=3D"220"> <a href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0=
+/https:%2F%2Fwww.unitedinfocus.com%2Ftransfer-news%2Fman-utd-transfer-round=
+-up-setback-for-reds-as-ollie-watkins-rules-out-move%2F%3Futm_campaign=3Dda=
+le-s-daily-digest%26utm_edition=3D202612220500%26utm_medium=3Demail%26utm_s=
+ource=3Dnewsletter/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-=
+000000/bdVuNbTUetI3oFo0YyHdKY1DQQI=3D473" target=3D"_blank"> <img src=3D"ht=
+tps://cdn1.unitedinfocus.com/uploads/14/2026/12/GettyImages-2308201425-2048=
+x1365.jpg" style=3D"border:0;display:block;margin:0 auto;outline:none;text-=
+decoration:none;height:auto;width:100%;font-size:13px" width=3D"220"/> </a>=
+ </td> </tr> </tbody> </table> </td> </tr> <tr> <td align=3D"center" style=
+=3D"font-size:0px;padding:10px 12px 10px 12px;word-break:break-word" height=
+=3D""> <div style=3D"font-family:DM Sans, Arial, sans-serif;font-size:18px;=
+font-style:normal;font-weight:700;letter-spacing:0.2px;line-height:24px;tex=
+t-align:center;color:#000000 !important"> <a class=3D"link-no-style" href=
+=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfoc=
+us.com%2Ftransfer-news%2Fman-utd-transfer-round-up-setback-for-reds-as-olli=
+e-watkins-rules-out-move%2F%3Futm_campaign=3Ddale-s-daily-digest%26utm_edit=
+ion=3D202612220500%26utm_medium=3Demail%26utm_source=3Dnewsletter/2/010201a=
+29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/aC0MERH373R5cZBggtsXu=
+n9TBwc=3D473" target=3D"_blank" style=3D"text-decoration:none;color:#000000=
+">Man Utd transfer round-up: Ollie Watkins provides update</a> </div> </td>=
+ </tr> </tbody> </table> </div> <!--[if mso | IE]></td><![endif]--> <!--[if=
+ mso | IE]><td style=3D"vertical-align:top;width:275.0px"><![endif]--> <div=
+ class=3D"mj-column-per-50 mj-outlook-group-fix mobile-stack" style=3D"font=
+-size:0px;text-align:left;display:inline-block;vertical-align:top;width:100=
+%;max-width:100%"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"vertical-align:top" width=3D"100%"> <tbody> =
+<tr> <td align=3D"center" class=3D"article-image-top-container" style=3D"fo=
+nt-size:0px;padding:10px 12px 10px 12px;word-break:break-word"> <table alig=
+n=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style=3D"border-collapse:collapse;border-spacing:0px;margin:0 auto=
+"> <tbody> <tr> <td class=3D"article-image-width article-image-top" style=
+=3D"width:100%;max-width:220px" width=3D"220"> <a href=3D"https://sgdbs6pn.=
+r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfocus.com%2Fnews%2Fman-u=
+tds-bizarre-season-top-for-chances-bottom-of-the-table%2F%3Futm_campaign=3D=
+dale-s-daily-digest%26utm_edition=3D202612220500%26utm_medium=3Demail%26utm=
+_source=3Dnewsletter/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e13=
+5-000000/8kk9kgWLVa7Pgp3WNNus0EQuDL4=3D473" target=3D"_blank"> <img src=3D"=
+https://cdn1.unitedinfocus.com/uploads/14/2026/12/GettyImages-2310885120-20=
+48x1431.jpg" style=3D"border:0;display:block;margin:0 auto;outline:none;tex=
+t-decoration:none;height:auto;width:100%;font-size:13px" width=3D"220"/> </=
+a> </td> </tr> </tbody> </table> </td> </tr> <tr> <td align=3D"center" styl=
+e=3D"font-size:0px;padding:10px 12px 10px 12px;word-break:break-word" heigh=
+t=3D""> <div style=3D"font-family:DM Sans, Arial, sans-serif;font-size:18px=
+;font-style:normal;font-weight:700;letter-spacing:0.2px;line-height:24px;te=
+xt-align:center;color:#000000 !important"> <a class=3D"link-no-style" href=
+=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfoc=
+us.com%2Fnews%2Fman-utds-bizarre-season-top-for-chances-bottom-of-the-table=
+%2F%3Futm_campaign=3Ddale-s-daily-digest%26utm_edition=3D202612220500%26utm=
+_medium=3Demail%26utm_source=3Dnewsletter/2/010201a29eb5b3a3-73b79e03-c032-=
+4607-9573-9f509e76e135-000000/Xya8uUnZ4aBDyAUQ6q524AUVPRU=3D473" target=3D"=
+_blank" style=3D"text-decoration:none;color:#000000">Man Utd top for chance=
+s, bottom of the Premier League table</a> </div> </td> </tr> </tbody> </tab=
+le> </div> <!--[if mso | IE]></td><![endif]--> <!--[if mso | IE]></tr></tab=
+le><![endif]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td=
+></tr></table><![endif]--> <!--[if mso | IE]><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"w=
+idth:600px" width=3D"600" bgcolor=3D"#FFFFFF"><tr><td style=3D"line-height:=
+0px;font-size:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"=
+background-color:#FFFFFF;margin:0px auto;width:100%;max-width:600px;border-=
+top-left-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:0=
+px;border-bottom-right-radius:0px"> <table align=3D"center" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background=
+-color:#FFFFFF;width:100%;border-top-left-radius:0px;border-top-right-radiu=
+s:0px;border-bottom-left-radius:0px;border-bottom-right-radius:0px"> <tbody=
+> <tr> <td style=3D"border:0px;font-size:0px;padding:0px 12.5px;text-align:=
+center"> <!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0"><tr><![endif]--> <!--[if mso | IE]><td style=
+=3D"vertical-align:top;width:275.0px"><![endif]--> <div class=3D"mj-column-=
+per-50 mj-outlook-group-fix mobile-stack" style=3D"font-size:0px;text-align=
+:left;display:inline-block;vertical-align:top;width:100%;max-width:100%"> <=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+" style=3D"vertical-align:top" width=3D"100%"> <tbody> <tr> <td align=3D"ce=
+nter" class=3D"article-image-top-container" style=3D"font-size:0px;padding:=
+10px 12px 10px 12px;word-break:break-word"> <table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"b=
+order-collapse:collapse;border-spacing:0px;margin:0 auto"> <tbody> <tr> <td=
+ class=3D"article-image-width article-image-top" style=3D"width:100%;max-wi=
+dth:220px" width=3D"220"> <a href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.=
+me/L0/https:%2F%2Fwww.unitedinfocus.com%2Fnews%2Fman-utd-suffer-worst-defen=
+sive-start-in-96-years-after-arsenal-defeat%2F%3Futm_campaign=3Ddale-s-dail=
+y-digest%26utm_medium=3Demail%26utm_edition=3D202612220500%26utm_source=3Dn=
+ewsletter/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/oz=
+LT7TG7--MyPbEFjVf3RFlADe4=3D473" target=3D"_blank"> <img src=3D"https://cdn=
+1.unitedinfocus.com/uploads/14/2026/12/GettyImages-2310871332-2048x1342.jpg=
+" style=3D"border:0;display:block;margin:0 auto;outline:none;text-decoratio=
+n:none;height:auto;width:100%;font-size:13px" width=3D"220"/> </a> </td> </=
+tr> </tbody> </table> </td> </tr> <tr> <td align=3D"center" style=3D"font-s=
+ize:0px;padding:10px 12px 10px 12px;word-break:break-word" height=3D""> <di=
+v style=3D"font-family:DM Sans, Arial, sans-serif;font-size:18px;font-style=
+:normal;font-weight:700;letter-spacing:0.2px;line-height:24px;text-align:ce=
+nter;color:#000000 !important"> <a class=3D"link-no-style" href=3D"https://=
+sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfocus.com%2Fnew=
+s%2Fman-utd-suffer-worst-defensive-start-in-96-years-after-arsenal-defeat%2=
+F%3Futm_campaign=3Ddale-s-daily-digest%26utm_medium=3Demail%26utm_edition=
+=3D202612220500%26utm_source=3Dnewsletter/2/010201a29eb5b3a3-73b79e03-c032-=
+4607-9573-9f509e76e135-000000/ZSTZNw7Lfc4CVb8JqhJ5kjZ1sS0=3D473" target=3D"=
+_blank" style=3D"text-decoration:none;color:#000000">Man Utd's worst defens=
+ive tally in 96 years</a> </div> </td> </tr> </tbody> </table> </div> <!--[=
+if mso | IE]></td><![endif]--> <!--[if mso | IE]><td style=3D"vertical-alig=
+n:top;width:275.0px"><![endif]--> <div class=3D"mj-column-per-50 mj-outlook=
+-group-fix mobile-stack" style=3D"font-size:0px;text-align:left;display:inl=
+ine-block;vertical-align:top;width:100%;max-width:100%"> <table border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"vertic=
+al-align:top" width=3D"100%"> <tbody> <tr> <td align=3D"center" class=3D"ar=
+ticle-image-top-container" style=3D"font-size:0px;padding:10px 12px 10px 12=
+px;word-break:break-word"> <table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:col=
+lapse;border-spacing:0px;margin:0 auto"> <tbody> <tr> <td class=3D"article-=
+image-width article-image-top" style=3D"width:100%;max-width:220px" width=
+=3D"220"> <a href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%=
+2Fwww.unitedinfocus.com%2Fopinion%2Fthree-potential-destinations-for-chido-=
+obi-as-man-utd-consider-recall%2F%3Futm_campaign=3Ddale-s-daily-digest%26ut=
+m_edition=3D202612220500%26utm_medium=3Demail%26utm_source=3Dnewsletter/1/0=
+10201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/ymsCNw9yExN4Fp-=
+EEnGG6o4y-58=3D473" target=3D"_blank"> <img src=3D"https://cdn1.unitedinfoc=
+us.com/uploads/14/2026/11/GettyImages-2293223606-2048x1365.jpg" style=3D"bo=
+rder:0;display:block;margin:0 auto;outline:none;text-decoration:none;height=
+:auto;width:100%;font-size:13px" width=3D"220"/> </a> </td> </tr> </tbody> =
+</table> </td> </tr> <tr> <td align=3D"center" style=3D"font-size:0px;paddi=
+ng:10px 12px 10px 12px;word-break:break-word" height=3D""> <div style=3D"fo=
+nt-family:DM Sans, Arial, sans-serif;font-size:18px;font-style:normal;font-=
+weight:700;letter-spacing:0.2px;line-height:24px;text-align:center;color:#0=
+00000 !important"> <a class=3D"link-no-style" href=3D"https://sgdbs6pn.r.eu=
+-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfocus.com%2Fopinion%2Fthree-=
+potential-destinations-for-chido-obi-as-man-utd-consider-recall%2F%3Futm_ca=
+mpaign=3Ddale-s-daily-digest%26utm_edition=3D202612220500%26utm_medium=3Dem=
+ail%26utm_source=3Dnewsletter/2/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f=
+509e76e135-000000/a8EiZ75vFnU-BkULG_hBmYlrnA8=3D473" target=3D"_blank" styl=
+e=3D"text-decoration:none;color:#000000">Three potential destinations for C=
+hido Obi after Willem II spell</a> </div> </td> </tr> </tbody> </table> </d=
+iv> <!--[if mso | IE]></td><![endif]--> <!--[if mso | IE]></tr></table><![e=
+ndif]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr><=
+/table><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" =
+cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:60=
+0px" width=3D"600" bgcolor=3D"#F4F4F4"><tr><td style=3D"line-height:0px;fon=
+t-size:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"backgro=
+und-color:#F4F4F4;margin:0px auto;max-width:600px;width:100%;border-radius:=
+0px;overflow:hidden"> <table align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" role=3D"presentation" style=3D"background-color:#F4F4F4=
+;width:100%;border-radius:0px"> <tbody> <tr> <td style=3D"border:0px;font-s=
+ize:0px;text-align:center"> <!--[if mso | IE]><table role=3D"presentation" =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td style=3D"vertical-=
+align:top;width:600px"><![endif]--> <div class=3D"mj-column-per-100 mj-outl=
+ook-group-fix" style=3D"font-size:0px;text-align:left;display:inline-block;=
+vertical-align:top;width:100%"> <table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" role=3D"presentation" style=3D"vertical-align:top" width=3D"10=
+0%"> <tbody> <tr> <td align=3D"left" style=3D"font-size:0px;padding:0px 0px=
+ 0px 0px;word-break:break-word"> <table border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" class=3D"article-image-width" style=3D"=
+border-collapse:collapse;border-spacing:0px;width:100%;max-width:600px" wid=
+th=3D"600"> <tbody> <tr> <td align=3D"left"> <a href=3D"https://sgdbs6pn.r.=
+eu-west-1.awstrack.me/L0/https:%2F%2Fwww.unitedinfocus.com%2F/2/010201a29eb=
+5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/MnaBsgeCX2KqOXMeoGS4CIH63=
+jw=3D473" target=3D"_blank" title=3D"United In Focus footer"> <img alt=3D"U=
+nited In Focus footer" src=3D"https://assets.echobox.com/urn:property:19831=
+/0a245b31-8ced-43e9-88ce-2cf4583348ab.png" style=3D"border:0;display:block;=
+outline:none;text-decoration:none;height:auto;width:100%;max-width:600px;fo=
+nt-size:13px;border-radius:0px" title=3D"United In Focus footer" width=3D"6=
+00" class=3D"image-width-100-percent"/> </a> </td> </tr> </tbody> </table> =
+</td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table><!=
+[endif]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr=
+></table><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0=
+" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:=
+600px" width=3D"600" bgcolor=3D"#000000"><tr><td style=3D"line-height:0px;f=
+ont-size:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"backg=
+round-color:#000000;margin:0px auto;width:100%;max-width:600px;border-top-l=
+eft-radius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;bo=
+rder-bottom-right-radius:0px"> <table align=3D"center" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background-colo=
+r:#000000;width:100%;border-top-left-radius:0px;border-top-right-radius:0px=
+;border-bottom-left-radius:0px;border-bottom-right-radius:0px"> <tbody> <tr=
+> <td style=3D"border:0px;font-size:0px;padding:0px;text-align:center"> <!-=
+-[if mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0"><tr><td style=3D"vertical-align:top;width:600px"><![endif=
+]--> <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-si=
+ze:0px;text-align:center;display:inline-block;vertical-align:top;width:100%=
+"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presenta=
+tion" style=3D"vertical-align:top" width=3D"100%"> <tbody> <tr> <td align=
+=3D"center" style=3D"font-size:0px;padding:10px 25px 10px 25px;word-break:b=
+reak-word"> <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D=
+"presentation" style=3D"vertical-align:top"> <tbody> <tr> <td width=3D"32" =
+style=3D"width:32px;font-size:0px;padding:0px;word-break:break-word"> <a hr=
+ef=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fwww.facebook.=
+com%2FUnitedInFocus/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135=
+-000000/jhcfEEWBSytsd3sYFAh_oeghADE=3D473" target=3D"_blank" title=3D"Faceb=
+ook"> <img alt=3D"Facebook" src=3D"https://cdn1.67hailhail.com/uploads/18/2=
+025/10/Facebook-1.png" style=3D"border:0;display:block;outline:none;text-de=
+coration:none;height:auto;width:32px;font-size:13px" title=3D"Facebook" wid=
+th=3D"32"/> </a> </td> <td width=3D"32" style=3D"font-size:0px;padding:0px;=
+word-break:break-word;width:12px"></td> <td width=3D"32" style=3D"width:32p=
+x;font-size:0px;padding:0px;word-break:break-word"> <a href=3D"https://sgdb=
+s6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fx.com%2Funitedinfocus/1/010201a=
+29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-000000/pkpZThb-rBVAicKazZFYY=
+KsVPTg=3D473" target=3D"_blank" title=3D"X"> <img alt=3D"X" src=3D"https://=
+cdn1.67hailhail.com/uploads/18/2025/10/X-1.png" style=3D"border:0;display:b=
+lock;outline:none;text-decoration:none;height:auto;width:32px;font-size:13p=
+x" title=3D"X" width=3D"32"/> </a> </td> <td width=3D"32" style=3D"font-siz=
+e:0px;padding:0px;word-break:break-word;width:12px"></td> <td width=3D"32" =
+style=3D"width:32px;font-size:0px;padding:0px;word-break:break-word"> <a hr=
+ef=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fbsky.app%2Fpr=
+ofile%2Funitedinfocus.com/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e=
+76e135-000000/jALTpDmvqdoatl8prWoj2azJ4-A=3D473" target=3D"_blank" title=3D=
+"Bluesky"> <img alt=3D"Bluesky" src=3D"https://cdn1.67hailhail.com/uploads/=
+18/2025/10/Bluesky.png" style=3D"border:0;display:block;outline:none;text-d=
+ecoration:none;height:auto;width:32px;font-size:13px" title=3D"Bluesky" wid=
+th=3D"32"/> </a> </td> <td width=3D"32" style=3D"font-size:0px;padding:0px;=
+word-break:break-word;width:12px"></td> <td width=3D"32" style=3D"width:32p=
+x;font-size:0px;padding:0px;word-break:break-word"> <a href=3D"https://sgdb=
+s6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fnews.google.com%2Fpublications%=
+2FCAAqLQgKIidDQklTRndnTWFoTUtFWFZ1YVhSbFpHbHVabTlqZFhNdVkyOXRLQUFQAQ%3Fhl=
+=3Den-GB%26gl=3DGB%26ceid=3DGB:en/1/010201a29eb5b3a3-73b79e03-c032-4607-957=
+3-9f509e76e135-000000/JCx6qeqQAbKwVZophNuT9mjoE1c=3D473" target=3D"_blank" =
+title=3D"Google News"> <img alt=3D"Google News" src=3D"https://cdn1.67hailh=
+ail.com/uploads/18/2025/10/GoogleNews.png" style=3D"border:0;display:block;=
+outline:none;text-decoration:none;height:auto;width:32px;font-size:13px" ti=
+tle=3D"Google News" width=3D"32"/> </a> </td> </tr> </tbody> </table> </td>=
+ </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table><![endi=
+f]--> </td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></ta=
+ble><![endif]--> <!--[if mso | IE]><table align=3D"center" border=3D"0" cel=
+lpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:600px=
+" width=3D"600" bgcolor=3D"#960000"><tr><td style=3D"line-height:0px;font-s=
+ize:0px;mso-line-height-rule:exactly"><![endif]--> <div style=3D"background=
+-color:#960000;margin:0px auto;width:100%;max-width:600px;border-top-left-r=
+adius:0px;border-top-right-radius:0px;border-bottom-left-radius:0px;border-=
+bottom-right-radius:0px"> <table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background-color:#9=
+60000;width:100%;border-top-left-radius:0px;border-top-right-radius:0px;bor=
+der-bottom-left-radius:0px;border-bottom-right-radius:0px"> <tbody> <tr> <t=
+d style=3D"border:0px;font-size:0px;padding:0px;text-align:center"> <!--[if=
+ mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0"><tr><td style=3D"vertical-align:top;width:600px"><![endif]-->=
+ <div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0=
+px;text-align:center;display:inline-block;vertical-align:top;width:100%"> <=
+table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation=
+" style=3D"vertical-align:top" width=3D"100%"> <tbody> <tr> <td align=3D"ce=
+nter" style=3D"font-size:0px;padding:10px 25px 10px 25px;word-break:break-w=
+ord"> <div style=3D"font-size:0px;line-height:0px;text-align:center"> <span=
+ style=3D"display:inline-block;white-space:nowrap;;font-family:DM Sans, Ari=
+al, sans-serif;font-size:14px;line-height:24px;color:#FFFFFF !important"> <=
+a href=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fsubscribe=
+.campaign-list.com%2Fv1%2Fpublic%2Fcampaigns%2Funsubscribe%3FcampaignURN=3D=
+urn:newsletter:campaign:365ad3e2-adfa-46d5-9a59-2f7725b12dae%26email=3Dmike=
+.mcconigley@gmail.com/1/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e1=
+35-000000/7fct3kGkKrZmxCvQb4rgwxKH6ME=3D473" target=3D"_blank" title=3D"Uns=
+ubscribe" style=3D"display:inline-block;white-space:nowrap;padding:0 6px;fo=
+nt-family:DM Sans, Arial, sans-serif;font-size:14px;font-style:normal;font-=
+weight:400.0;letter-spacing:0.2px;line-height:24px;color:#FFFFFF;text-decor=
+ation:none">Unsubscribe</a> </span> <span style=3D"display:inline-block;whi=
+te-space:nowrap;;font-family:DM Sans, Arial, sans-serif;font-size:14px;line=
+-height:24px;color:#FFFFFF !important"> <a href=3D"${privacyPolicy}" target=
+=3D"_blank" title=3D"Privacy Policy" style=3D"display:inline-block;white-sp=
+ace:nowrap;padding:0 6px;font-family:DM Sans, Arial, sans-serif;font-size:1=
+4px;font-style:normal;font-weight:400.0;letter-spacing:0.2px;line-height:24=
+px;color:#FFFFFF;text-decoration:none">Privacy Policy</a> </span> <span sty=
+le=3D"display:inline-block;white-space:nowrap;;font-family:DM Sans, Arial, =
+sans-serif;font-size:14px;line-height:24px;color:#FFFFFF !important"> <a hr=
+ef=3D"https://sgdbs6pn.r.eu-west-1.awstrack.me/L0/https:%2F%2Fview-mail.ech=
+obox.com%2Fviewinbrowser%3Ftoken=3DeyJraWQiOiJ2MSIsInR5cCI6IkpXVCIsImFsZyI6=
+IlJTMjU2In0.eyJpc3MiOiJwcm9kLmVtYWlsLnNlcnZpY2UuZWNob2JveC5jb20iLCJjdXN0b20=
+6a2V5IjoiMzY1YWQzZTItYWRmYS00NmQ1LTlhNTktMmY3NzI1YjEyZGFlL2UzNWYwOTJmLTQ2YT=
+UtNDU5MS04ZjhhLTczYmFjYzVmZTBmNS9mMGM3MzcwOC1lODg1LTQ2YTktYmI4Zi1iYmZhYTc5M=
+TQxYjgvcmVjaXBpZW50cy5wYXJxdWV0LmVtYWlsX3NlcnZpY2UiLCJleHAiOjE4MDA1NTEwMzUs=
+ImN1c3RvbTpidWNrZXQiOiJlY2hvYm94LWVtYWlsLXNlcnZpY2UtbWFzdGVyLXNlbmQiLCJpYXQ=
+iOjE3OTc5NTkwMzUsImVtYWlsIjoibWlrZS5tY2NvbmlnbGV5QGdtYWlsLmNvbSJ9.PhWmgWg0o=
+Qxr-gmJj6idDrJdqUHVMNH_r-BecTh5b614Ke_JX8V_D_koyWUtU2KBrexfKV8KC9XP3hhl42bM=
+SGNGl8tVhcUZj_0qr18ce0ouq1cJLpAuluznHlOTn2mdzzlnqz-_yGMqoxgS0cvS_Y1ERxilm98=
+jU0s3fgZmOz3S3zGS9HbW3b4Dg0ZGGWH81ikOWHjuuMwRSkn1AJyo2ssdyGWYHiNhaMh5ZqNxLT=
+5MDtms1MWiiZj7oLdpTtehBaZUibSwhGVEotveZC_w0V-w35k6zMPdtLq9F9a7kaGoEDmhVJ4Z2=
+xea2Uqnw8-RxzEMZzX9a8excquRMw6aug/1/010201a29eb5b3a3-73b79e03-c032-4607-957=
+3-9f509e76e135-000000/ePxUfuB4iRaKxp-BJoSHI2g9yzk=3D473" target=3D"_blank" =
+title=3D"View In Browser" style=3D"display:inline-block;white-space:nowrap;=
+padding:0 6px;font-family:DM Sans, Arial, sans-serif;font-size:14px;font-st=
+yle:normal;font-weight:400.0;letter-spacing:0.2px;line-height:24px;color:#F=
+FFFFF;text-decoration:none">View In Browser</a> </span> </div> </td> </tr> =
+</tbody> </table> </div> <!--[if mso | IE]></td></tr></table><![endif]--> <=
+/td> </tr> </tbody> </table> </div> <!--[if mso | IE]></td></tr></table><![=
+endif]--> </div> <div style=3D"display:none;white-space:nowrap;font-size:15=
+px;font-family:Arial;line-height:0"> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nb=
+sp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
+nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
+ &nbsp; &nbsp; &nbsp; </div> <img alt=3D"" src=3D"https://sgdbs6pn.r.eu-wes=
+t-1.awstrack.me/I0/010201a29eb5b3a3-73b79e03-c032-4607-9573-9f509e76e135-00=
+0000/g0n83-XduUHOrbGxi3sxRObK4-A=3D473" style=3D"display: none; width: 1px;=
+ height: 1px;">
+</body> </html>
